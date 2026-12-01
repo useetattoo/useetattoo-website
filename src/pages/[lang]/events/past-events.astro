@@ -10,6 +10,13 @@ const { lang } = Astro.params;
 const base = `/${lang}`;
 
 const tabs = [
+  { folder: 'BikeDays', title: 'BIKE DAYS BERLIN', date: 'November 27–29, 2026 · Messe Berlin',
+    de: 'Drei Tage lang hat Usee Tattoo auf den BIKE DAYS BERLIN tätowiert: zwei Stationen, eine eigene Flash-Kollektion für das Wochenende und dieselben Artists wie in der Neuen Kantstraße. Gestochen wurde ohne Termin, direkt am Stand. Viele kamen zu zweit und gingen mit demselben Motiv, als gemeinsame Erinnerung an das Wochenende. Andere erzählten uns von einer größeren Idee, die sie schon lange mit sich tragen; diese Projekte führen wir jetzt in der Beratung im Studio weiter. Ein Tattoo von einem Event ist kein Souvenir, es ist der Beweis: Ich war dabei. Danke an alle, die uns in Halle 26c besucht haben.',
+    en: 'For three days, Usee Tattoo tattooed at BIKE DAYS BERLIN: two stations, a flash collection made for the weekend, and the same artists who work in Neue Kantstraße. Walk-ins only, right at the stand. Many came in pairs and left with the same motif, a shared memory of the weekend. Others told us about a bigger idea they had carried for a long time; we are now continuing those projects in consultations at the studio. A tattoo from an event isn’t a souvenir, it’s proof: I was there. Thank you to everyone who found us in Hall 26c.',
+    links: [
+      { de: 'Bring das Studio zu deinem Event', en: 'Bring the studio to your event', href: `${base}/events/event-activations/` },
+      { de: 'Beratung buchen', en: 'Book a consultation', href: `${base}/consultation/` },
+    ] },
   { folder: 'PopInBerlin', title: 'Pop In Berlin', date: 'October 10, 2026',
     de: 'Als exklusiver Tattoo-Partner des ersten Pop In Berlin haben wir die Tattoo-Challenge für Pop in the City ausgerichtet, das urbane Abenteuer für Frauen, bei dem Teams kreative Aufgaben in der ganzen Stadt meistern. Im Laufe des Tages griffen 107 Teams in unserem Studio selbst zur Maschine und probierten das Tätowieren auf Übungshaut aus, Schritt für Schritt begleitet von unseren Artists. Ein Tag voller Mut, Lachen und oranger Energie.',
     en: 'As the exclusive tattoo partner of the first Pop In Berlin, we hosted the Tattoo Challenge for Pop in the City, the women’s urban adventure where teams take on creative challenges across the city. Over the day, 107 teams stepped behind the machine at our studio and tried tattooing for themselves on practice skin, guided step by step by our artists. A day full of courage, laughter and orange energy.' },
@@ -66,6 +73,13 @@ const c = {
             <h2>{tb.title}</h2>
             <div class="pe-panel-date">{tb.date}</div>
             <p>{tb[lang]}</p>
+            {tb.links && (
+              <div class="pe-links">
+                {tb.links.map((l) => (
+                  <a class="link-underline" href={l.href}>{l[lang]} &rarr;</a>
+                ))}
+              </div>
+            )}
             {tb.imgs.length > 0 && (
               <div class="pe-grid">
                 {tb.imgs.map((src) => (
@@ -92,6 +106,8 @@ const c = {
     .pe-panel h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(30px,4vw,44px)}
     .pe-panel-date{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze-dk);margin:10px 0 18px}
     .pe-panel p{color:var(--ink-soft);font-size:16px;line-height:1.85;max-width:640px;margin-bottom:30px}
+    .pe-links{display:flex;flex-wrap:wrap;gap:12px 30px;margin:-14px 0 32px}
+    .pe-links a{font-size:13px}
     .pe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
     .pe-cell{aspect-ratio:1;overflow:hidden;background:var(--paper-2);cursor:zoom-in;display:block}
     .pe-cell img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
