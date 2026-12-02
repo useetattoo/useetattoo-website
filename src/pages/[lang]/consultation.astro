@@ -89,11 +89,7 @@ const c = {
     ],
     depositTitle: 'Zur Anzahlung',
     depositIntro: 'Am Ende hast du einen Entwurf und einen Festpreis. Bezahlt wird ab dem Tattoo-Termin, nicht ab dem Gespräch.',
-    deposit: [
-      ['Du kommst', 'die volle Anzahlung wird von deinem Endpreis abgezogen.'],
-      ['Du verschiebst mindestens 48 Stunden vorher', 'sie bleibt vollständig auf deinen neuen Termin gutgeschrieben.'],
-      ['Du sagst ab oder erscheinst nicht', 'sie verfällt. Dein Artist hat bereits echte Zeit in dein Design gesteckt, und der Tag war für dich reserviert.'],
-    ],
+    depositText: 'Die Anzahlung reserviert deinen Termin und die Zeit, die dein Artist schon vorher in deinen Entwurf steckt; sie wird mit dem Endpreis verrechnet. Musst du verschieben, sag rechtzeitig Bescheid. Bei einer Absage kann sie als Guthaben für ein anderes Projekt bleiben; bei kurzfristiger Absage oder Nichterscheinen wird sie nicht erstattet. Die Details bespricht dein Artist mit dir in der Beratung.',
     depositNote: 'Wenn deine Idee über deinem geplanten Budget liegt, ist das ein normaler Teil des Gesprächs, wir schauen, was sich realistisch anpassen lässt (Größe, Detail, Anzahl der Sitzungen), ohne das Stück zu kompromittieren.',
     faqTitle: 'Häufige Fragen',
     faq: [
@@ -180,11 +176,7 @@ const c = {
     ],
     depositTitle: 'About the deposit',
     depositIntro: 'You leave with a design and a fixed price. Billing starts with the tattoo appointment, not with the conversation.',
-    deposit: [
-      ['You show up', 'the full deposit comes off your final price.'],
-      ['You reschedule at least 48 hours ahead', 'it stays fully credited to your new date.'],
-      ["You cancel or don't show up", 'it is forfeited. Your artist has already put real time into your design, and the day was reserved for you.'],
-    ],
+    depositText: "Your deposit reserves your appointment and the time your artist puts into your design beforehand; it is deducted from the final price. If you need to reschedule, let us know in good time. If you cancel, it can stay as credit for another project; if you cancel at short notice or don't show up, it is not refunded. Your artist will go through the details with you in the consultation.",
     depositNote: "If your idea comes in above what you'd planned to spend, that's a normal part of the conversation, we'll look at what can realistically flex (size, detail, number of sessions) without compromising the piece.",
     faqTitle: 'Common questions',
     faq: [
@@ -297,7 +289,7 @@ const c = {
     <div class="wrap cs-narrow">
       <h2 class="cs-h2 reveal">{c.depositTitle}</h2>
       <p class="cs-p reveal">{c.depositIntro}</p>
-      <ul class="cs-prep reveal">{c.deposit.map(([t, d]) => <li><strong>{t}:</strong> {d}</li>)}</ul>
+      <p class="cs-p reveal">{c.depositText}</p>
       <p class="cs-note reveal">{c.depositNote}</p>
     </div>
   </section>
