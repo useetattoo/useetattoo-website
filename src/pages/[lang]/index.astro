@@ -359,6 +359,29 @@ const homeGallery = [
     </div>
   </section>
 
+  <!-- GIFT CARDS (ND-542 / ND-577) — XMAS26 sentence = ND-577; hidden automatically after 24.12.2026 (Europe/Berlin) -->
+  <section class="giftcards" id="giftcards" data-until="2026-12-24">
+    <div class="wrap gc-box reveal">
+      <div class="eyebrow">{lang === 'de' ? 'Gutscheine' : 'Gift cards'}</div>
+      <h2>{lang === 'de' ? 'Verschenke einen Termin bei Usee Tattoo.' : 'Give an appointment at Usee Tattoo.'}</h2>
+      <p>{lang === 'de'
+        ? `Gutscheine gibt es im Studio in der ${site.address.street}, Mo–Sa 11–19 Uhr.`
+        : `Gift cards are available at the studio, ${site.address.street}, Mon–Sat 11 am–7 pm.`}</p>
+      <p class="gc-code">{lang === 'de'
+        ? <>Bis 24. Dezember 2026 mit dem Code <b>XMAS26</b>: 20 € Rabatt ab einem Gutscheinwert von 100 €.</>
+        : <>Until 24 December 2026 with the code <b>XMAS26</b>: €20 off gift cards from €100.</>}</p>
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      try {
+        var s = document.getElementById('giftcards');
+        var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+        if (s && today > s.getAttribute('data-until')) s.hidden = true;
+      } catch (e) {}
+    })();
+  </script>
+
   <!-- VISIT -->
   <section class="visit" id="visit">
     <div class="wrap visit-grid">
@@ -392,6 +415,16 @@ const homeGallery = [
   <style>
     .hero-logo{display:block;height:82px;width:auto;margin:0 auto 26px;opacity:.96}
     @media(max-width:640px){ .hero-logo{height:60px;margin-bottom:18px} }
+
+    /* Gift cards (ND-542) */
+    .giftcards{padding:20px 0 0}
+    .giftcards[hidden]{display:none}
+    .gc-box{border:1px solid var(--line);background:var(--paper-2);padding:44px 40px;text-align:center}
+    .gc-box .eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--bronze);margin-bottom:18px}
+    .gc-box h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);margin:0 0 18px}
+    .gc-box p{font-family:'Inter',sans-serif;font-size:15px;line-height:1.7;color:var(--ink-soft);margin:0 auto 8px;max-width:640px}
+    .gc-box .gc-code b{color:var(--ink);letter-spacing:.06em}
+    @media(max-width:640px){ .gc-box{padding:32px 20px} }
 
     /* Google reviews carousel */
     .reviews-home{padding:20px 0}
