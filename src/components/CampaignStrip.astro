@@ -1,0 +1,43 @@
+---
+// Seasonal campaign strip inside the homepage hero (under the booking buttons, so the
+// first booking button never moves). Shows only the campaign running today (Europe/Berlin);
+// shows nothing outside campaign dates. Preview: /de/?campaign=<slug>
+// Data: src/data/campaigns.js
+import { campaigns } from '../data/campaigns.js';
+const { lang = 'de' } = Astro.props;
+const more = lang === 'de' ? 'Mehr erfahren' : 'Learn more';
+---
+<div class="cs-wrap" id="campaignStrip">
+  {campaigns.map((c) => (
+    <a class="cs-item" href={`/${c.slug}`} data-slug={c.slug} data-start={c.start} data-end={c.end} hidden>
+      <span class="cs-dot" style={`background:${c.accentText || c.accent}`}></span>
+      <span class="cs-text">{c.banner[lang]}</span>
+      <span class="cs-more">{more} →</span>
+    </a>
+  ))}
+</div>
+<script is:inline>
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search).get('campaign');
+      var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      var items = document.querySelectorAll('#campaignStrip .cs-item');
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        var on = q ? it.getAttribute('data-slug') === q : (today >= it.getAttribute('data-start') && today <= it.getAttribute('data-end'));
+        if (on) { it.hidden = false; break; }
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  .cs-wrap{margin-top:22px}
+  .cs-item{display:inline-flex;align-items:center;gap:12px;max-width:100%;padding:12px 18px;border:1px solid rgba(244,241,234,.35);
+    border-radius:3px;background:rgba(10,9,9,.45);color:#f4f1ea;text-decoration:none;font-family:'Inter',sans-serif;font-size:14px;line-height:1.4;
+    transition:background .3s ease,border-color .3s ease}
+  .cs-item[hidden]{display:none}
+  .cs-item:hover{background:rgba(10,9,9,.7);border-color:rgba(244,241,234,.6)}
+  .cs-dot{flex:none;width:9px;height:9px;border-radius:50%}
+  .cs-more{flex:none;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(244,241,234,.8)}
+  @media(max-width:720px){ .cs-item{font-size:13px;flex-wrap:wrap} }
+</style>
