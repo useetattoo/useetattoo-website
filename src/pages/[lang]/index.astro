@@ -6,6 +6,7 @@ import { artists } from '../../data/artists.js';
 import { styles } from '../../data/styles.js';
 import { gallery } from '../../lib/gallery.js';
 import { googleReviews } from '../../data/reviews.js';
+import CampaignStrip from '../../components/CampaignStrip.astro';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -67,6 +68,7 @@ const homeGallery = [
           <a class={`cta ${i === 0 ? 'primary' : 'ghost'}`} data-service={s.service} href={s.url} target="_blank" rel="noopener">{s[lang]}</a>
         ))}
       </div>
+      <CampaignStrip lang={lang} />
     </div>
     <a class="scrolldown" href={`${base}/#studio`}>{L.discover}<span class="line"></span></a>
   </section>
