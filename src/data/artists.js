@@ -20,7 +20,7 @@ export const artists = [
           'Vor Ort in Charlottenburg oder per Video, wenn du nicht in Berlin bist.',
           'Die Skizze entsteht im Gespräch, vor deinen Augen. Nicht später per Mail.',
           'Am Ende kennst du Preisrahmen und Zahl der Sitzungen.',
-          'Die Anzahlung kommt erst nach dem Entwurf und wird von deinem Endpreis abgezogen.',
+          'Die Anzahlung kommt mit dem Tattoo-Termin, nicht mit der Beratung, und wird von deinem Endpreis abgezogen.',
         ],
         cta: 'Beratung anfragen',
       },
