@@ -239,7 +239,12 @@ const localBusinessSchema = {
         });
       }
       function loadGtm(){
-        if (gtmLoaded) return; gtmLoaded = true;
+        if (gtmLoaded) return;
+        // ND-546.1 / ND-616: GTM (GA4, Ads, Meta) only on the production host, never on
+        // *.pages.dev previews, so preview tests do not reach the real GA4/Ads data.
+        var h = location.hostname;
+        if (h !== 'useetattoo.com' && h !== 'www.useetattoo.com') return;
+        gtmLoaded = true;
         window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
         var j = document.createElement('script'); j.async = true;
         j.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
