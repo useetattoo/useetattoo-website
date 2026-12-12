@@ -158,6 +158,17 @@ const localBusinessSchema = {
     .ck-row b{display:block;color:var(--paper);font-weight:600}
     .ck-prefs .ck-actions{margin-top:12px}
     .ck-note{margin:0}
+    /* CRO H-3 (proposal, needs niloo OK per ND-379): on desktop the full-width bar
+       covered the hero CTAs. From 1024px it becomes a compact card at the bottom right,
+       over the image column, left of the floating contact buttons. Text, consent logic and equal button size (ND-390) unchanged. */
+    @media(min-width:1024px){
+      .cookie-banner{left:auto;right:96px;bottom:20px;width:400px;max-height:calc(100vh - 48px);overflow-y:auto;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+      .ck-inner{padding:20px 22px;gap:16px;flex-direction:column;align-items:stretch}
+      .ck-text{max-width:none;font-size:13px}
+      .ck-actions{flex-direction:column;gap:8px}
+      .ck-btn{min-width:0;width:100%;padding:11px 16px}
+      .ck-prefs{padding:0 22px 20px}
+    }
     @media(max-width:640px){.ck-inner{padding:16px 18px;gap:14px}.ck-prefs{padding:0 18px 16px}.ck-actions{width:100%;gap:8px}.ck-btn{flex:1 1 100%;min-width:0;padding:12px 10px}
       .cookie-banner{max-height:100vh;overflow-y:auto}}
     /* Footer legal links */
