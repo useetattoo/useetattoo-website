@@ -16,13 +16,13 @@ export const privacySections = {
     {
       "h": "7. Speicherung durch diese Website selbst",
       "body": [
-        "<ul class=\"lg-list\"><li><b>usee-consent-v2</b> (localStorage, Kategorie Notwendig): speichert deine Auswahl im Banner und den Zeitpunkt. Ohne diesen Eintrag würde das Banner bei jedem Seitenaufruf erneut erscheinen. Er bleibt gespeichert, bis du ihn im Browser löschst oder deine Auswahl änderst.</li><li><b>usee-visit</b> (sessionStorage): wird erst nach deiner Einwilligung in Statistik oder Marketing angelegt. Er speichert den Pfad der ersten Seite deines Besuchs (ohne Parameter) und – nur mit Einwilligung in Marketing – eine Google-Klick-Kennung (gclid, gbraid oder wbraid), falls du über eine Google-Anzeige gekommen bist. Der Eintrag wird beim Schließen des Tabs automatisch gelöscht. Zweck: Wenn du uns ein Formular sendest, sehen wir, über welche Seite du gekommen bist (siehe Abschnitt 14).</li></ul>"
+        "<ul class=\"lg-list\"><li><b>usee-consent-v2</b> (localStorage, Kategorie Notwendig): speichert deine Auswahl im Banner und den Zeitpunkt. Ohne diesen Eintrag würde das Banner bei jedem Seitenaufruf erneut erscheinen. Er bleibt gespeichert, bis du ihn im Browser löschst oder deine Auswahl änderst.</li><li><b>usee-visit</b> (sessionStorage): wird erst nach deiner Einwilligung in Statistik oder Marketing angelegt. Er speichert den Pfad der ersten Seite deines Besuchs (ohne Parameter) und, nur mit Einwilligung in Marketing, eine Google-Klick-Kennung (gclid, gbraid oder wbraid), falls du über eine Google-Anzeige gekommen bist. Der Eintrag wird beim Schließen des Tabs automatisch gelöscht. Zweck: Wenn du uns ein Formular sendest, sehen wir, über welche Seite du gekommen bist (siehe Abschnitt 14).</li></ul>"
       ]
     },
     {
       "h": "8. Google Tag Manager",
       "body": [
-        "Nach deiner Einwilligung in Statistik oder Marketing laden wir den Google Tag Manager (Container GTM-TFXZ2D2F) der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Der Tag Manager verwaltet die Einbindung der in den Abschnitten 9–11 genannten Dienste und lädt nur die Dienste, denen du zugestimmt hast. Beim Laden wird deine IP-Adresse an Google übertragen. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG."
+        "Nach deiner Einwilligung in Statistik oder Marketing laden wir den Google Tag Manager (Container GTM-TFXZ2D2F) der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Der Tag Manager verwaltet die Einbindung der in den Abschnitten 9-11 genannten Dienste und lädt nur die Dienste, denen du zugestimmt hast. Beim Laden wird deine IP-Adresse an Google übertragen. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG."
       ]
     },
     {
@@ -68,13 +68,13 @@ export const privacySections = {
     {
       "h": "14. Kontaktaufnahme und Formulare",
       "body": [
-        "Wenn du uns über ein Formular dieser Website schreibst (Beratung, Walk-In, Kontakt, Cover-Up, Events), verarbeiten wir die Angaben, die du einträgst – z. B. Name, E-Mail-Adresse, Telefonnummer und Nachricht –, um deine Anfrage zu beantworten und einen Termin vorzubereiten.",
+        "Wenn du uns über ein Formular dieser Website schreibst (Beratung, Walk-In, Kontakt, Cover-Up, Events), verarbeiten wir die Angaben, die du einträgst (z. B. Name, E-Mail-Adresse, Telefonnummer und Nachricht), um deine Anfrage zu beantworten und einen Termin vorzubereiten.",
         "Mit jeder Anfrage senden wir zusätzlich technische Angaben mit, die du nicht siehst:",
         "<ul class=\"lg-list\"><li>die Seite, von der aus du das Formular sendest (immer);</li><li>die erste Seite deines Besuchs (nur mit Einwilligung in Statistik oder Marketing);</li><li>eine Google-Klick-Kennung (gclid, gbraid oder wbraid), falls du über eine Google-Anzeige gekommen bist (nur mit Einwilligung in Marketing).</li></ul>",
         "So erkennen wir, welche Seite oder Anzeige zu deiner Anfrage geführt hat.",
         "Für den Versand nutzen wir Web3Forms, betrieben von Web3Creative (Indien). Web3Forms leitet die Angaben an unser E-Mail-Postfach weiter und verarbeitet sie dabei in unserem Auftrag. Die Datenübermittlung nach Indien erfolgt auf Grundlage der EU-Standardvertragsklauseln (Durchführungsbeschluss (EU) 2021/914). Nach Angaben des Anbieters werden Übermittlungen dort bis zu drei Jahre gespeichert.",
         "Ein unsichtbares Feld dient als Spam-Schutz. Dafür werden keine Daten an weitere Dienste übertragen.",
-        "Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Anbahnung eines Vertrags), für die technischen Angaben Art. 6 Abs. 1 lit. f DSGVO (unser Interesse, nachzuvollziehen, über welche Seite Anfragen entstehen) bzw. – für die Klick-Kennung – deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Wir löschen deine Anfrage, sobald sie für die Bearbeitung nicht mehr erforderlich ist und keine gesetzlichen Aufbewahrungspflichten bestehen."
+        "Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Anbahnung eines Vertrags), für die technischen Angaben Art. 6 Abs. 1 lit. f DSGVO (unser Interesse, nachzuvollziehen, über welche Seite Anfragen entstehen) bzw., für die Klick-Kennung, deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Wir löschen deine Anfrage, sobald sie für die Bearbeitung nicht mehr erforderlich ist und keine gesetzlichen Aufbewahrungspflichten bestehen."
       ]
     },
     {
@@ -97,7 +97,7 @@ export const privacySections = {
       ]
     },
     {
-      "h": "18. Übermittlung in Drittländer – Überblick",
+      "h": "18. Übermittlung in Drittländer: Überblick",
       "body": [
         "<div class=\"lg-table\"><table><thead><tr><th scope=\"col\">Dienst</th><th scope=\"col\">Land</th><th scope=\"col\">Grundlage</th></tr></thead><tbody><tr><td>Cloudflare (Hosting)</td><td>USA</td><td>EU-US Data Privacy Framework bzw. EU-Standardvertragsklauseln</td></tr><tr><td>Google (Tag Manager, Analytics, Ads, Maps)</td><td>USA</td><td>EU-US Data Privacy Framework</td></tr><tr><td>Meta Pixel</td><td>USA</td><td>EU-US Data Privacy Framework</td></tr><tr><td>Web3Forms</td><td>Indien</td><td>EU-Standardvertragsklauseln</td></tr><tr><td>Cloudinary</td><td>USA, Großbritannien, Israel, Singapur</td><td>EU-US Data Privacy Framework, Angemessenheitsbeschlüsse, EU-Standardvertragsklauseln</td></tr></tbody></table></div>"
       ]
@@ -123,13 +123,13 @@ export const privacySections = {
     {
       "h": "7. Storage by this website itself",
       "body": [
-        "<ul class=\"lg-list\"><li><b>usee-consent-v2</b> (localStorage, Necessary): stores your banner choice and its time. Without it, the banner would reappear on every page. It remains until you delete it in your browser or change your choice.</li><li><b>usee-visit</b> (sessionStorage): created only after you consent to Statistics or Marketing. It stores the path of the first page of your visit (without parameters) and — only with Marketing consent — a Google click ID (gclid, gbraid or wbraid) if you arrived via a Google ad. It is deleted automatically when you close the tab. Purpose: when you send us a form, we can see which page brought you to us (see section 14).</li></ul>"
+        "<ul class=\"lg-list\"><li><b>usee-consent-v2</b> (localStorage, Necessary): stores your banner choice and its time. Without it, the banner would reappear on every page. It remains until you delete it in your browser or change your choice.</li><li><b>usee-visit</b> (sessionStorage): created only after you consent to Statistics or Marketing. It stores the path of the first page of your visit (without parameters) and, only with Marketing consent, a Google click ID (gclid, gbraid or wbraid) if you arrived via a Google ad. It is deleted automatically when you close the tab. Purpose: when you send us a form, we can see which page brought you to us (see section 14).</li></ul>"
       ]
     },
     {
       "h": "8. Google Tag Manager",
       "body": [
-        "After you consent to Statistics or Marketing, we load Google Tag Manager (container GTM-TFXZ2D2F) provided by Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Tag Manager handles the services listed in sections 9–11 and loads only those you have consented to. When it loads, your IP address is transmitted to Google. Legal basis: Art. 6(1)(a) GDPR, Section 25(1) TDDDG."
+        "After you consent to Statistics or Marketing, we load Google Tag Manager (container GTM-TFXZ2D2F) provided by Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Tag Manager handles the services listed in sections 9-11 and loads only those you have consented to. When it loads, your IP address is transmitted to Google. Legal basis: Art. 6(1)(a) GDPR, Section 25(1) TDDDG."
       ]
     },
     {
@@ -204,7 +204,7 @@ export const privacySections = {
       ]
     },
     {
-      "h": "18. Transfers to third countries — overview",
+      "h": "18. Transfers to third countries: overview",
       "body": [
         "<div class=\"lg-table\"><table><thead><tr><th scope=\"col\">Service</th><th scope=\"col\">Country</th><th scope=\"col\">Basis</th></tr></thead><tbody><tr><td>Cloudflare (hosting)</td><td>USA</td><td>EU-US Data Privacy Framework or EU Standard Contractual Clauses</td></tr><tr><td>Google (Tag Manager, Analytics, Ads, Maps)</td><td>USA</td><td>EU-US Data Privacy Framework</td></tr><tr><td>Meta Pixel</td><td>USA</td><td>EU-US Data Privacy Framework</td></tr><tr><td>Web3Forms</td><td>India</td><td>EU Standard Contractual Clauses</td></tr><tr><td>Cloudinary</td><td>USA, United Kingdom, Israel, Singapore</td><td>EU-US Data Privacy Framework, adequacy decisions, EU Standard Contractual Clauses</td></tr></tbody></table></div>"
       ]

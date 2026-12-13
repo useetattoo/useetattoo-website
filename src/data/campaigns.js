@@ -25,7 +25,7 @@ export const campaigns = [
     offer: {
       label: { de: 'Dein Code', en: 'Your code' }, code: 'NEWINK27',
       de: '10 % auf deine Januar-Buchung.', en: '10% off when you book in January.',
-      small: { de: 'Gültig für Buchungen vom 01.–31.01.2027, Termine bis 31.03.2027.', en: 'Valid for bookings from 1–31 Jan 2027, appointments until 31 Mar 2027.' },
+      small: { de: 'Gültig für Buchungen vom 01.-31.01.2027, Termine bis 31.03.2027.', en: 'Valid for bookings from 1-31 Jan 2027, appointments until 31 Mar 2027.' },
     },
     details: [
       { label: { de: 'Beratung', en: 'Consultation' }, title: { de: 'Kostenlos', en: 'Free' }, text: { de: 'Wir planen dein Motiv gemeinsam mit dir, im Studio oder online.', en: 'We plan your design with you, in the studio or online.' } },
@@ -42,7 +42,7 @@ export const campaigns = [
     offer: {
       label: { de: 'Dein Code', en: 'Your code' }, code: 'LOVEINK27',
       de: 'Zu zweit buchen: 10 % für beide.', en: 'Book as a pair: 10% off for both.',
-      small: { de: 'Gültig 20.01.–14.02.2027.', en: 'Valid 20 Jan – 14 Feb 2027.' },
+      small: { de: 'Gültig 20.01.-14.02.2027.', en: 'Valid 20 Jan to 14 Feb 2027.' },
     },
     details: [
       { label: { de: 'Couples Flash Day', en: 'Couples Flash Day' }, title: { de: 'Sa 13.02.2027', en: 'Sat 13 Feb 2027' }, text: { de: 'Kleine Partner-Motive ab 100 € pro Person.', en: 'Small matching designs from €100 per person.' } },
@@ -55,18 +55,18 @@ export const campaigns = [
     slug: 'frauentag', start: '2027-02-22', end: '2027-03-08', theme: 'light', accent: '#5B2A86',
     eyebrow: { de: 'Frauentag · 8. März 2027', en: "International Women's Day · 8 March 2027" },
     title: { de: 'Stärke, fein gezeichnet.', en: 'Strength, finely drawn.' },
-    sub: { de: 'Fine-Line Week zum Internationalen Frauentag, 01.–06.03.2027.', en: "Fine-Line Week for International Women's Day, 1–6 March 2027." },
+    sub: { de: 'Fine-Line Week zum Internationalen Frauentag, 01.-06.03.2027.', en: "Fine-Line Week for International Women's Day, 1-6 March 2027." },
     offer: {
       label: { de: 'Dein Code', en: 'Your code' }, code: 'WOMENINK27',
       de: '10 % in der Fine-Line Week.', en: '10% off during Fine-Line Week.',
-      small: { de: 'Gültig 22.02.–08.03.2027.', en: 'Valid 22 Feb – 8 Mar 2027.' },
+      small: { de: 'Gültig 22.02.-08.03.2027.', en: 'Valid 22 Feb to 8 Mar 2027.' },
     },
     details: [
-      { label: { de: 'Fine-Line Week', en: 'Fine-Line Week' }, title: { de: '01.–06.03.2027', en: '1–6 March 2027' }, text: { de: 'Feine Flash-Motive über Stärke und Selbstausdruck.', en: 'Fine flash designs about strength and self-expression.' } },
+      { label: { de: 'Fine-Line Week', en: 'Fine-Line Week' }, title: { de: '01.-06.03.2027', en: '1-6 March 2027' }, text: { de: 'Feine Flash-Motive über Stärke und Selbstausdruck.', en: 'Fine flash designs about strength and self-expression.' } },
       { label: { de: 'Flash', en: 'Flash' }, title: { de: 'ab 100 €', en: 'from €100' }, text: { de: 'Kleine Motive, großer Ausdruck.', en: 'Small designs, big expression.' } },
     ],
     ctas: ['book', 'consult'],
-    banner: { de: 'Frauentag: Fine-Line Week 01.–06.03., 10 % mit Code WOMENINK27.', en: "Women's Day: Fine-Line Week 1–6 March, 10% off with code WOMENINK27." },
+    banner: { de: 'Frauentag: Fine-Line Week 01.-06.03., 10 % mit Code WOMENINK27.', en: "Women's Day: Fine-Line Week 1-6 March, 10% off with code WOMENINK27." },
   },
   {
     slug: 'muttertag', start: '2027-04-19', end: '2027-05-09', theme: 'light', accent: '#3F5A36',
@@ -76,7 +76,7 @@ export const campaigns = [
     offer: {
       label: { de: 'Dein Code', en: 'Your code' }, code: 'FAMILYINK27',
       de: 'Ab 2 Personen: 10 % für alle.', en: '2+ people booking together: 10% off for all.',
-      small: { de: 'Gültig 19.04.–09.05.2027, ab 18 Jahren.', en: 'Valid 19 Apr – 9 May 2027, 18+ only.' },
+      small: { de: 'Gültig 19.04.-09.05.2027, ab 18 Jahren.', en: 'Valid 19 Apr to 9 May 2027, 18+ only.' },
     },
     details: [
       { label: { de: 'Family Flash Day', en: 'Family Flash Day' }, title: { de: 'Sa 08.05.2027', en: 'Sat 8 May 2027' }, text: { de: 'Passende Motive für die Familie, ab 18 Jahren.', en: 'Matching family designs, 18+ only.' } },
@@ -93,14 +93,14 @@ export const campaigns = [
     offer: {
       label: { de: 'Dein Code', en: 'Your code' }, code: 'PRIDEINK27',
       de: '10 % auf Pride Flash.', en: '10% off Pride flash.',
-      small: { de: 'Gültig 15.06.–25.07.2027.', en: 'Valid 15 Jun – 25 Jul 2027.' },
+      small: { de: 'Gültig 15.06.-25.07.2027.', en: 'Valid 15 Jun to 25 Jul 2027.' },
     },
     details: [
-      { label: { de: 'Pride Flash Week', en: 'Pride Flash Week' }, title: { de: '17.–24.07.2027', en: '17–24 July 2027' }, text: { de: 'Flash-Motive ab 100 €.', en: 'Flash designs from €100.' } },
+      { label: { de: 'Pride Flash Week', en: 'Pride Flash Week' }, title: { de: '17.-24.07.2027', en: '17-24 July 2027' }, text: { de: 'Flash-Motive ab 100 €.', en: 'Flash designs from €100.' } },
       { label: { de: 'Usee Tattoo', en: 'Usee Tattoo' }, title: { de: 'Willkommen, wie du bist', en: 'Welcome as you are' }, text: { de: 'Usee ist ein sicherer Ort für alle.', en: 'Usee is a safe place for everyone.' } },
     ],
     ctas: ['book', 'consult'],
-    banner: { de: 'Pride Flash Week 17.–24.07., 10 % mit Code PRIDEINK27.', en: 'Pride Flash Week 17–24 July, 10% off with code PRIDEINK27.' },
+    banner: { de: 'Pride Flash Week 17.-24.07., 10 % mit Code PRIDEINK27.', en: 'Pride Flash Week 17-24 July, 10% off with code PRIDEINK27.' },
   },
   {
     slug: 'freitag13', start: '2027-07-30', end: '2027-08-13', theme: 'dark', accent: '#8C2F39', accentText: '#E08A7E',
@@ -113,7 +113,7 @@ export const campaigns = [
       small: { de: 'Wer zuerst kommt, sticht zuerst.', en: 'First come, first served.' },
     },
     details: [
-      { label: { de: 'Datum', en: 'Date' }, title: { de: 'Fr 13.08.2027', en: 'Fri 13 Aug 2027' }, text: { de: '11–19 Uhr', en: '11 am – 7 pm' } },
+      { label: { de: 'Datum', en: 'Date' }, title: { de: 'Fr 13.08.2027', en: 'Fri 13 Aug 2027' }, text: { de: '11-19 Uhr', en: '11 am to 7 pm' } },
       { label: { de: 'Preis', en: 'Price' }, title: { de: '113 €', en: '€113' }, text: { de: 'pro Motiv, fester Preis', en: 'per design, fixed price' } },
     ],
     ctas: ['book'],
@@ -127,7 +127,7 @@ export const campaigns = [
     offer: {
       label: { de: 'Dein Code', en: 'Your code' }, code: 'HALLOWINK27',
       de: '10 % auf Oktober-Buchungen.', en: '10% off October bookings.',
-      small: { de: 'Gültig 11.–31.10.2027.', en: 'Valid 11–31 Oct 2027.' },
+      small: { de: 'Gültig 11.-31.10.2027.', en: 'Valid 11-31 Oct 2027.' },
     },
     details: [
       { label: { de: 'Dark Flash Day', en: 'Dark Flash Day' }, title: { de: 'Sa 30.10.2027', en: 'Sat 30 Oct 2027' }, text: { de: 'Motive ab 100 €.', en: 'Designs from €100.' } },
@@ -138,20 +138,20 @@ export const campaigns = [
   },
   {
     slug: 'blackfriday', start: '2027-11-26', end: '2027-11-29', theme: 'dark', accent: '#C9A44C', accentText: '#D8B868', accentInk: '#111111',
-    eyebrow: { de: 'Black Friday · 26.–29.11.2027', en: 'Black Friday · 26–29 Nov 2027' },
+    eyebrow: { de: 'Black Friday · 26.-29.11.2027', en: 'Black Friday · 26-29 Nov 2027' },
     title: { de: 'Kein Rabatt auf Kunst.', en: 'No discount on art.' },
     sub: { de: 'Aber ein Geschenk dazu.', en: 'But a gift on top.' },
     offer: {
       label: { de: 'Gutschein-Bonus', en: 'Gift card bonus' }, code: null,
       de: 'Ab 100 € Gutscheinwert: 20 € extra.', en: 'Gift card of €100 or more: get €20 extra.',
-      small: { de: 'Bonus gültig 03.01.–31.03.2028.', en: 'Bonus valid 3 Jan – 31 Mar 2028.' },
+      small: { de: 'Bonus gültig 03.01.-31.03.2028.', en: 'Bonus valid 3 Jan to 31 Mar 2028.' },
     },
     details: [
-      { label: { de: 'Nur', en: 'Only' }, title: { de: '26.–29.11.2027', en: '26–29 Nov 2027' }, text: { de: 'Freitag bis Montag', en: 'Friday to Monday' } },
+      { label: { de: 'Nur', en: 'Only' }, title: { de: '26.-29.11.2027', en: '26-29 Nov 2027' }, text: { de: 'Freitag bis Montag', en: 'Friday to Monday' } },
       { label: { de: 'Gutschein', en: 'Gift card' }, title: { de: 'ab 25 €', en: 'from €25' }, text: { de: 'Für Tattoos und Piercings.', en: 'For tattoos and piercings.' } },
     ],
     ctas: ['gift'],
-    banner: { de: 'Black Friday: 20 € extra auf Gutscheine ab 100 €, nur 26.–29.11.', en: 'Black Friday: €20 extra on gift cards of €100+, 26–29 Nov only.' },
+    banner: { de: 'Black Friday: 20 € extra auf Gutscheine ab 100 €, nur 26.-29.11.', en: 'Black Friday: €20 extra on gift cards of €100+, 26-29 Nov only.' },
   },
   {
     slug: 'weihnachten', start: '2027-11-30', end: '2027-12-31', theme: 'light', accent: '#6E1E2B',
@@ -161,7 +161,7 @@ export const campaigns = [
     offer: {
       label: { de: 'Bonus', en: 'Bonus' }, code: null,
       de: 'Ab 100 € Gutscheinwert: 15 € Bonus geschenkt.', en: 'Gift card of €100 or more: get a €15 bonus voucher.',
-      small: { de: 'Bonus gültig 03.01.–29.02.2028.', en: 'Bonus valid 3 Jan – 29 Feb 2028.' },
+      small: { de: 'Bonus gültig 03.01.-29.02.2028.', en: 'Bonus valid 3 Jan to 29 Feb 2028.' },
     },
     details: [
       { label: { de: 'Winter Flash Day', en: 'Winter Flash Day' }, title: { de: 'Sa 18.12.2027', en: 'Sat 18 Dec 2027' }, text: { de: 'Kleine Winter-Motive ab 100 €.', en: 'Small winter designs from €100.' } },

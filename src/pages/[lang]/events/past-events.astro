@@ -10,7 +10,7 @@ const { lang } = Astro.params;
 const base = `/${lang}`;
 
 const tabs = [
-  { folder: 'BikeDays', title: 'BIKE DAYS BERLIN', date: 'November 27–29, 2026 · Messe Berlin',
+  { folder: 'BikeDays', title: 'BIKE DAYS BERLIN', date: 'November 27-29, 2026 · Messe Berlin',
     de: 'Drei Tage lang hat Usee Tattoo auf den BIKE DAYS BERLIN tätowiert: zwei Stationen, eine eigene Flash-Kollektion für das Wochenende und dieselben Artists wie in der Neuen Kantstraße. Gestochen wurde ohne Termin, direkt am Stand. Viele kamen zu zweit und gingen mit demselben Motiv, als gemeinsame Erinnerung an das Wochenende. Andere erzählten uns von einer größeren Idee, die sie schon lange mit sich tragen; diese Projekte führen wir jetzt in der Beratung im Studio weiter. Ein Tattoo von einem Event ist kein Souvenir, es ist der Beweis: Ich war dabei. Danke an alle, die uns in Halle 26c besucht haben.',
     en: 'For three days, Usee Tattoo tattooed at BIKE DAYS BERLIN: two stations, a flash collection made for the weekend, and the same artists who work in Neue Kantstraße. Walk-ins only, right at the stand. Many came in pairs and left with the same motif, a shared memory of the weekend. Others told us about a bigger idea they had carried for a long time; we are now continuing those projects in consultations at the studio. A tattoo from an event isn’t a souvenir, it’s proof: I was there. Thank you to everyone who found us in Hall 26c.',
     links: [
@@ -20,10 +20,10 @@ const tabs = [
   { folder: 'PopInBerlin', title: 'Pop In Berlin', date: 'October 10, 2026',
     de: 'Beim ersten Pop In Berlin haben wir für Pop in the City die Tattoo-Challenge „10 Minuten Tattoo-Artist sein“ ausgerichtet. Pop in the City ist das urbane Abenteuer für Frauen, bei dem Teams kreative Aufgaben in der ganzen Stadt meistern. Im Laufe des Tages griffen 107 Teams im MAGICUM Berlin selbst zur Maschine und probierten das Tätowieren auf Übungshaut aus, Schritt für Schritt begleitet von unseren Artists. Ein Tag voller Mut, Lachen und oranger Energie.',
     en: 'At the first Pop In Berlin, we hosted the tattoo challenge "10 minutes as a tattoo artist" for Pop in the City, the women’s urban adventure where teams take on creative challenges across the city. Over the day, 107 teams stepped behind the machine at MAGICUM Berlin and tried tattooing for themselves on practice skin, guided step by step by our artists. A day full of courage, laughter and orange energy.' },
-  { folder: 'RDS', title: 'RÜFÜS DU SOL', date: 'May 01–02, 2026',
+  { folder: 'RDS', title: 'RÜFÜS DU SOL', date: 'May 01-02, 2026',
     de: 'Zwei unvergessliche Tage hinter den Kulissen des RÜFÜS DU SOL Konzerts in Berlin. Unser Artist Josef tätowierte Crew-Mitglieder und Künstler*innen, jedes Tattoo persönlich ausgewählt und ein echtes Unikat. Echte Menschen, echte Leidenschaft, echte Energie. Ein großes Dankeschön und unseren größten Respekt an das gesamte Team.',
     en: 'Two unforgettable days behind the scenes of the RÜFÜS DU SOL concert in Berlin. Our artist Josef tattooed crew members and artists, each tattoo personally chosen and truly one of a kind. Real people, real passion, real energy. A big thank you and our deepest respect to the whole team.' },
-  { folder: 'C2C2', title: 'Country to Country · 2024', date: 'March 02–03, 2024',
+  { folder: 'C2C2', title: 'Country to Country · 2024', date: 'March 02-03, 2024',
     de: 'Wir hatten eine großartige zweitägige Zusammenarbeit mit dem Country to Country Festival und boten exklusive, vom Country-Stil inspirierte Tattoo-Designs zu besonderen Preisen an.',
     en: 'We had a great two-day collaboration with the Country to Country festival, offering exclusive, country-inspired tattoo designs at special prices.' },
   { folder: '2ndFlashDay', title: '2nd Flash Day', date: 'November 10, 2024',
@@ -41,8 +41,8 @@ const tabs = [
 ].map((tb) => ({ ...tb, imgs: gallery(`/images/past_events/${tb.folder}`) }));
 
 const c = {
-  de: { title: 'Vergangene Events | UseeTattoo Studio – Berlin', description: 'Ein Rückblick auf vergangene Events im Usee Tattoo Studio in Berlin.', crumb: 'Events', eyebrow: 'Events', h1: 'Vergangene Events', lead: 'Ein Rückblick auf besondere Momente in unserem Studio.' },
-  en: { title: 'Past Events | UseeTattoo Studio – Berlin', description: 'A look back at past events at the Usee Tattoo studio in Berlin.', crumb: 'Events', eyebrow: 'Events', h1: 'Past Events', lead: 'A look back at special moments at our studio.' },
+  de: { title: 'Vergangene Events | UseeTattoo Studio, Berlin', description: 'Ein Rückblick auf vergangene Events im Usee Tattoo Studio in Berlin.', crumb: 'Events', eyebrow: 'Events', h1: 'Vergangene Events', lead: 'Ein Rückblick auf besondere Momente in unserem Studio.' },
+  en: { title: 'Past Events | UseeTattoo Studio, Berlin', description: 'A look back at past events at the Usee Tattoo studio in Berlin.', crumb: 'Events', eyebrow: 'Events', h1: 'Past Events', lead: 'A look back at special moments at our studio.' },
 }[lang];
 ---
 <Base lang={lang} title={c.title} description={c.description}>

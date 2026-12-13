@@ -2,7 +2,7 @@
 export const journal = [
   {
     slug: 'helix-piercing-guide',
-    readTime: { de: '7–8 Min.', en: '7–8 min' },
+    readTime: { de: '7-8 Min.', en: '7-8 min' },
     tag: { de: 'Ohr', en: 'Ear' },
     title: {
       de: 'Der komplette Helix-Piercing-Guide',
@@ -39,7 +39,7 @@ export const journal = [
   },
   {
     slug: 'piercing-aftercare-guide',
-    readTime: { de: '6–7 Min.', en: '6–7 min' },
+    readTime: { de: '6-7 Min.', en: '6-7 min' },
     tag: { de: 'Pflege', en: 'Aftercare' },
     title: {
       de: 'Ein neues Piercing reinigen: Der komplette Pflege-Guide',
@@ -76,7 +76,7 @@ export const journal = [
   },
   {
     slug: 'first-piercing-guide',
-    readTime: { de: '6–8 Min.', en: '6–8 min' },
+    readTime: { de: '6-8 Min.', en: '6-8 min' },
     tag: { de: 'Erstes Mal', en: 'First time' },
     title: {
       de: 'Erstes Piercing? Was du vor deinem Termin wissen solltest',
