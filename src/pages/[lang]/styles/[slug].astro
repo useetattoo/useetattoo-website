@@ -37,7 +37,7 @@ const firstWorks = (firstWorksData[`style-${style.slug}`] || []).map((w) => ({ .
 const hasFirst = firstWorks.length > 0 && !!primaryBook;
 const mLabel = style.consultBook ? L.bookConsult : L.bookNow;
 const mId = /^https?:/.test(primaryBook || '') ? `booking-fresha-cta-style-${style.slug}` : undefined;
-const title = `${style.name[lang]} Tattoos | UseeTattoo Studio – Berlin`;
+const title = `${style.name[lang]} Tattoos | UseeTattoo Studio, Berlin`;
 const metaTitle = style.metaTitle?.[lang] || title;
 // Word-boundary-safe meta description truncation (fixes mid-word cutoffs at 155 chars).
 function truncateDescription(text, max = 155) {

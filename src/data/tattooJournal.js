@@ -231,7 +231,7 @@ const allTattooJournal = [
         { h: 'Tag 0 bis Tag 5: die Second-Skin bleibt drauf', c: [
           'Die Second-Skin bleibt bei uns drei bis fünf Tage drauf. Das ist unser Protokoll für den normalen Verlauf, keine Zahl von der Verpackung. Am Tresen sagen wir Pflaster dazu.',
           'Der Film ist atmungsaktiv und von außen wasserdicht. Unter ihm entsteht ein feuchtes Milieu. Das macht Schorfbildung unwahrscheinlicher, und was keinen Schorf bildet, kann auch nicht aufreißen.',
-          'In diesen Tagen tust du nichts. Duschen ist erlaubt, langes Duschen nicht — bei langem Duschen kann sich der Rand lösen. Duschgel und Shampoo laufen nicht über den Film.',
+          'In diesen Tagen tust du nichts. Duschen ist erlaubt, langes Duschen nicht. Bei langem Duschen kann sich der Rand lösen. Duschgel und Shampoo laufen nicht über den Film.',
           'Flüssigkeit unter dem Film ist normal. Das ist Wundwasser mit etwas Farbe darin.',
           'Früher runter muss die Second-Skin, wenn die Haut darunter rot wird oder juckt oder wenn der Film an einer Kante undicht wird. Dann sofort, nicht am nächsten Tag. Die Einzelheiten stehen in [[a2|Second-Skin auf dem frischen Tattoo]].',
         ] },
@@ -273,7 +273,7 @@ const allTattooJournal = [
         { h: 'Day 0 to day 5: the second skin stays on', c: [
           'With us, the second skin stays on for three to five days. That is our protocol for a normal healing, not a number from the packaging. At the counter we just call it the plaster.',
           'The film is breathable and waterproof from the outside. Underneath it, the skin stays moist. That makes scabbing less likely, and what does not scab cannot crack open.',
-          'During these days you do nothing. Showering is fine, long showers are not — a long shower can loosen the edge. Shower gel and shampoo run off the film.',
+          'During these days you do nothing. Showering is fine, long showers are not. A long shower can loosen the edge. Shower gel and shampoo run off the film.',
           'Fluid under the film is normal. It is wound fluid with a little ink in it.',
           'The second skin comes off early if the skin underneath turns red or itches, or if the film starts leaking at an edge. Then straight away, not the next day. The details are in [[a2|Second skin on a fresh tattoo]].',
         ] },
@@ -290,7 +290,7 @@ const allTattooJournal = [
           'What you see during this time is not the result. Why is explained in [[a3|When you can judge your tattoo]].',
         ] },
         { h: 'Week 3 to week 4: the skin is still working', c: [
-          'The surface has closed. Underneath, healing is not finished. Still no pool, no lake, no sauna, no direct sun on the tattoo — and tight clothing rubs harder on ribs, feet and inner arms than anywhere else.',
+          'The surface has closed. Underneath, healing is not finished. Still no pool, no lake, no sauna, no direct sun on the tattoo, and tight clothing rubs harder on ribs, feet and inner arms than anywhere else.',
           'Sun is one of the biggest strains on a healed tattoo, and its effect adds up over the years. Once healed, the tattoo gets sun protection, every summer.',
         ] },
         { h: 'If you react to plasters, tell us before', c: [
@@ -349,7 +349,7 @@ const allTattooJournal = [
     body: {
       de: [
         { c: [
-          'Wenn du das Studio verlässt, klebt ein durchsichtiger Film auf deinem Tattoo. Am Tresen nennen wir ihn Pflaster, im Handel heißt er Second-Skin. Er kommt bei uns auf jedes Tattoo — außer deine Haut reagiert auf den Klebstoff.',
+          'Wenn du das Studio verlässt, klebt ein durchsichtiger Film auf deinem Tattoo. Am Tresen nennen wir ihn Pflaster, im Handel heißt er Second-Skin. Er kommt bei uns auf jedes Tattoo, außer deine Haut reagiert auf den Klebstoff.',
           'Die meisten Fragen der ersten Woche drehen sich um diesen Film: Darf ich damit duschen? Warum ist da Flüssigkeit drunter? Wann kommt er ab? Hier stehen die Antworten, in der Reihenfolge, in der sie auftauchen.',
         ] },
         { h: 'Was die Second-Skin ist', c: [
@@ -366,7 +366,7 @@ const allTattooJournal = [
           'Sie heilt nicht schneller, als deine Haut heilen kann. Sie ersetzt keine Nachsorge. Und sie funktioniert nur, solange sie dicht ist: Ein Film mit gelöster Kante schützt nicht mehr, er hält nur noch Feuchtigkeit fest, wo sie nicht hingehört.',
         ] },
         { h: 'Drei bis fünf Tage, und warum wir das so machen', c: [
-          'Bei uns bleibt die Second-Skin im normalen Verlauf drei bis fünf Tage drauf. Das ist unser Protokoll. Die Spanne hat einen Grund: Stelle und Größe entscheiden. Ein Unterarm liegt ruhig, ein Fuß nicht. Große, schattierte Flächen — besonders mit viel Schwarz — geben mehr Wundwasser ab als eine feine Linie und kommen früher an die Grenze des Films.',
+          'Bei uns bleibt die Second-Skin im normalen Verlauf drei bis fünf Tage drauf. Das ist unser Protokoll. Die Spanne hat einen Grund: Stelle und Größe entscheiden. Ein Unterarm liegt ruhig, ein Fuß nicht. Große, schattierte Flächen, besonders mit viel Schwarz, geben mehr Wundwasser ab als eine feine Linie und kommen früher an die Grenze des Films.',
         ] },
         { h: 'Flüssigkeit darunter ist normal', c: [
           'Unter dem Film sammelt sich eine trübe Flüssigkeit, oft in der Farbe des Tattoos. Das ist Wundwasser mit Pigmentresten. Es sieht nach einem Problem aus und ist keines. Ein Problem ist es erst, wenn der Film die Menge nicht mehr hält und an einer Kante austritt. Dann kommt er ab. Nicht nachkleben und nicht mit einem zweiten Pflaster abdichten.',
@@ -381,7 +381,7 @@ const allTattooJournal = [
           'Punkt 1 betrifft nicht viele Menschen. Wer aber schon weiß, dass er auf Pflaster oder Wundauflagen reagiert, hat ein höheres Risiko. Diese Information gehört vor den Termin. Sag es am Tresen, dann arbeiten wir von Anfang an anders.',
         ] },
         { h: 'Ohne Second-Skin: so pflegst du in den ersten Tagen', c: [
-          'Wenn du auf den Klebstoff reagierst — Juckreiz, Rötung — nimmst du den Film ab. Dann gilt: In den ersten zwei bis drei Tagen nach dem Termin nicht duschen. Das Tattoo nur mit einem feuchten Tuch reinigen, nicht wischen, sondern tupfen. Danach eine dünne Schicht Tattoo-Pflegecreme.',
+          'Wenn du auf den Klebstoff reagierst (Juckreiz, Rötung), nimmst du den Film ab. Dann gilt: In den ersten zwei bis drei Tagen nach dem Termin nicht duschen. Das Tattoo nur mit einem feuchten Tuch reinigen, nicht wischen, sondern tupfen. Danach eine dünne Schicht Tattoo-Pflegecreme.',
         ] },
         { h: 'So nimmst du sie ab', c: [
           'Hier entsteht der meiste vermeidbare Schaden der ganzen Heilung, und er entsteht in zehn Sekunden.',
@@ -399,7 +399,7 @@ const allTattooJournal = [
       ],
       en: [
         { c: [
-          'When you leave the studio, a clear film is stuck over your tattoo. At the counter we call it the plaster; in the shops it is sold as second skin. It goes on every tattoo we do — unless your skin reacts to the adhesive.',
+          'When you leave the studio, a clear film is stuck over your tattoo. At the counter we call it the plaster; in the shops it is sold as second skin. It goes on every tattoo we do, unless your skin reacts to the adhesive.',
           'Most questions in the first week are about this film: Can I shower with it? Why is there fluid under it? When does it come off? Here are the answers, in the order they come up.',
         ] },
         { h: 'What the second skin is', c: [
@@ -416,7 +416,7 @@ const allTattooJournal = [
           'It does not heal faster than your skin can heal. It does not replace aftercare. And it only works while it is sealed: a film with a loose edge no longer protects, it just traps moisture where it does not belong.',
         ] },
         { h: 'Three to five days, and why we do it this way', c: [
-          'With us, the second skin stays on for three to five days in a normal healing. That is our protocol. The range has a reason: placement and size decide. A forearm stays still, a foot does not. Large, shaded areas — especially with a lot of black — release more wound fluid than a fine line and reach the limit of the film sooner.',
+          'With us, the second skin stays on for three to five days in a normal healing. That is our protocol. The range has a reason: placement and size decide. A forearm stays still, a foot does not. Large, shaded areas, especially with a lot of black, release more wound fluid than a fine line and reach the limit of the film sooner.',
         ] },
         { h: 'Fluid underneath is normal', c: [
           'A cloudy fluid collects under the film, often in the colour of the tattoo. It is wound fluid with traces of ink. It looks like a problem and is not one. It becomes a problem only when the film can no longer hold it and it leaks at an edge. Then the film comes off. Do not re-stick it and do not seal it with a second plaster.',
@@ -431,7 +431,7 @@ const allTattooJournal = [
           'Point 1 does not affect many people. But if you already know you react to plasters or wound dressings, your risk is higher. That information belongs before the appointment. Tell us at the counter, and we work differently from the start.',
         ] },
         { h: 'Without the second skin: how to care for the first days', c: [
-          'If you react to the adhesive — itching, redness — take the film off. Then: no showering for the first two to three days after the appointment. Clean the tattoo only with a damp cloth — dab, do not wipe. Then a thin layer of tattoo aftercare cream.',
+          'If you react to the adhesive (itching, redness), take the film off. Then: no showering for the first two to three days after the appointment. Clean the tattoo only with a damp cloth. Dab, do not wipe. Then a thin layer of tattoo aftercare cream.',
         ] },
         { h: 'How to take it off', c: [
           'This is where most of the avoidable damage of the entire healing happens, and it happens in ten seconds.',
@@ -463,7 +463,7 @@ const allTattooJournal = [
         ['Can I re-stick the second skin if it lifts?', 'No. A leaking film no longer protects. It comes off, and normal aftercare starts earlier.'],
         ['How do I take off the second skin without hurting the skin?', 'In the shower with lukewarm water. Let it soak through, then peel slowly and parallel to the skin. Not straight up and not in one pull.'],
         ['What do I do about itching or redness under the film?', 'Take it off, straight away. This can be a reaction to the adhesive. If you already know you react to plasters, tell us before the appointment.'],
-        ['What do I do if I react to the second skin?', 'Take the film off. No showering for the first two to three days after the appointment. Clean the tattoo only with a damp cloth — dab, do not wipe. Then a thin layer of tattoo aftercare cream.'],
+        ['What do I do if I react to the second skin?', 'Take the film off. No showering for the first two to three days after the appointment. Clean the tattoo only with a damp cloth. Dab, do not wipe. Then a thin layer of tattoo aftercare cream.'],
       ],
     },
   },
@@ -481,8 +481,8 @@ const allTattooJournal = [
     },
     label: { de: 'Heilung', en: 'Healing' },
     h1: {
-      de: 'Wann du dein Tattoo beurteilen darfst — und wann nicht',
-      en: "When you can judge your tattoo — and when you can't",
+      de: 'Wann du dein Tattoo beurteilen darfst und wann nicht',
+      en: "When you can judge your tattoo and when you can't",
     },
     readTime: { de: '5 Min.', en: '5 min' },
     heroPair: [IMG_FRESH, IMG_HEALED],
