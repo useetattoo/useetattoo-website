@@ -229,7 +229,7 @@ const c = {
 
   <section class="gallery">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="idx">Cover-Up</span><h2>{c.workTitle}</h2><a href={site.social.instagram} target="_blank" rel="noopener">@usee.tattoo →</a></div>
+      <div class="sec-head reveal"><span class="idx">Cover-Up</span><h2>{c.workTitle}</h2><a href={site.social.instagram} target="_blank" rel="noopener">@usee.tattoo</a></div>
       <p class="reveal" style="color:#b9b2a5;max-width:640px;margin:-40px 0 40px">{c.work}</p>
       <div class="g-grid reveal">
         {gallery.map((src) => <div class="cell"><a data-lb={src}><img src={src} alt="Usee Tattoo work" loading="lazy" /></a></div>)}
@@ -328,7 +328,7 @@ const c = {
     .cu-cols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
     .cu-col{background:var(--paper);padding:40px}
     .cu-col-t{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:24px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-    .cu-col-t.ok::before{content:"✓ ";color:var(--bronze)}
+    .cu-col-t.ok::before{content:"";display:inline-block;width:6px;height:12px;margin:0 12px 4px 3px;vertical-align:middle;border:solid var(--bronze);border-width:0 2px 2px 0;transform:rotate(45deg)}
     .cu-col-t.warn::before{content:"! ";color:var(--bronze-dk)}
     .cu-col ul{list-style:none}
     .cu-col li{padding:9px 0;color:var(--ink-soft);font-size:15px;border-bottom:1px solid rgba(216,210,198,.5)}

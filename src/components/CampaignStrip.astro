@@ -12,7 +12,7 @@ const more = lang === 'de' ? 'Mehr erfahren' : 'Learn more';
     <a class="cs-item" href={`/${c.slug}`} data-slug={c.slug} data-start={c.start} data-end={c.end} hidden>
       <span class="cs-dot" style={`background:${c.accentText || c.accent}`}></span>
       <span class="cs-text">{c.banner[lang]}</span>
-      <span class="cs-more">{more} →</span>
+      <span class="cs-more">{more}</span>
     </a>
   ))}
 </div>

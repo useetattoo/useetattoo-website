@@ -34,8 +34,8 @@ const rich = (s) => esc(s)
 
 // Proof line for the price article: rating and count only from site.js, never typed.
 const proof = lang === 'de'
-  ? `${site.reviews.rating.de} ★ aus ${site.reviews.count} ${site.reviews.de} · Neue Kantstraße 6, Charlottenburg · seit 2020`
-  : `${site.reviews.rating.en} ★ from ${site.reviews.count} ${site.reviews.en} · Neue Kantstraße 6, Charlottenburg · since 2020`;
+  ? `${site.reviews.rating.de} von 5 aus ${site.reviews.count} ${site.reviews.de} · Neue Kantstraße 6, Charlottenburg · seit 2020`
+  : `${site.reviews.rating.en} out of 5 from ${site.reviews.count} ${site.reviews.en} · Neue Kantstraße 6, Charlottenburg · since 2020`;
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -46,7 +46,7 @@ const faqSchema = {
 <Base lang={lang} title={article.metaTitle[lang]} description={article.metaDesc[lang]} alternates={alternates} ogImage={article.hero || article.heroImg?.src || article.heroPair?.[0].src}>
   <article class="jn">
     <div class="wrap jn-wrap">
-      <a class="link-underline jn-crumb" href={`/${lang}/journal/`}>&larr; {ui.crumb}</a>
+      <a class="link-underline jn-crumb" href={`/${lang}/journal/`}>{lang === 'de' ? 'Zurück zum' : 'Back to'} {ui.crumb}</a>
       <div class="jn-tag reveal">{article.label[lang]}</div>
       <h1 class="jn-title reveal">{article.h1[lang]}</h1>
       <div class="jn-meta reveal">{ui.read}: {article.readTime[lang]}</div>
