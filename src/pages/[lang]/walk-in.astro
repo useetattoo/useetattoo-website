@@ -192,7 +192,7 @@ const c = {
     <div class="wrap">
       <h2 class="wk-h2 reveal" style="margin-bottom:36px">{c.whyTitle}</h2>
       <div class="wk-why reveal">
-        {c.why.map((x) => <div class="wk-why-item"><span class="wk-check">✓</span><span>{x}</span></div>)}
+        {c.why.map((x) => <div class="wk-why-item"><span class="wk-check" aria-hidden="true"></span><span>{x}</span></div>)}
       </div>
     </div>
   </section>
@@ -242,7 +242,7 @@ const c = {
   {imgs.length > 0 && (
     <section class="gallery">
       <div class="wrap">
-        <div class="sec-head reveal"><span class="idx">Walk-In</span><h2>{c.galleryTitle}</h2><a href={site.social.instagram} target="_blank" rel="noopener">{site.social.instagramHandle} →</a></div>
+        <div class="sec-head reveal"><span class="idx">Walk-In</span><h2>{c.galleryTitle}</h2><a href={site.social.instagram} target="_blank" rel="noopener">{site.social.instagramHandle}</a></div>
         <div class="wk-gallery reveal">
           {imgs.slice(0, 12).map((src) => <div class="cell"><a data-lb={src}><img src={src} alt="Walk-in tattoo, Usee Tattoo" loading="lazy" /></a></div>)}
         </div>
@@ -311,7 +311,7 @@ const c = {
     .wk-col-t{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:24px;margin-bottom:14px}
     .wk-why{display:grid;grid-template-columns:1fr 1fr;gap:16px 34px}
     .wk-why-item{display:flex;gap:14px;align-items:flex-start;color:var(--ink-soft);font-size:15.5px;line-height:1.6}
-    .wk-check{color:var(--bronze);font-weight:600;flex:0 0 auto}
+    .wk-check{flex:0 0 auto;width:6px;height:11px;margin:6px 3px 0;border:solid var(--bronze);border-width:0 2px 2px 0;transform:rotate(45deg)}
     .wk-list{list-style:none}
     .wk-list li{padding:12px 0;border-bottom:1px solid rgba(216,210,198,.55);color:var(--ink);font-size:16px}
     .wk-list li:last-child{border-bottom:0}

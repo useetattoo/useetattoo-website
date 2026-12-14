@@ -48,7 +48,7 @@ const c = {
 <Base lang={lang} title={c.title} description={c.description}>
   <section class="detail-hero">
     <div class="wrap">
-      <a class="link-underline" href={`${base}/events/`} style="font-size:11px">&larr; {c.crumb}</a>
+      <a class="link-underline" href={`${base}/events/`} style="font-size:11px">{lang === 'de' ? 'Zurück zu' : 'Back to'} {c.crumb}</a>
       <div class="dh-txt reveal" style="max-width:760px;margin-top:26px">
         <div class="eyebrow">{c.eyebrow}</div>
         <h1>{c.h1}</h1>
@@ -76,7 +76,7 @@ const c = {
             {tb.links && (
               <div class="pe-links">
                 {tb.links.map((l) => (
-                  <a class="link-underline" href={l.href}>{l[lang]} &rarr;</a>
+                  <a class="link-underline" href={l.href}>{l[lang]}</a>
                 ))}
               </div>
             )}
