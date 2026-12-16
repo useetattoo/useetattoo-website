@@ -55,6 +55,7 @@ const c = {
       <div class="gcp-txt">
         <div class="eyebrow">{c.eyebrow}</div>
         <h1 id="gcp-h1">{c.loading}</h1>
+        <blockquote class="gcp-note" id="gcp-note" hidden></blockquote>
         <div class="gcp-meta" id="gcp-meta" hidden>
           <div><span>{c.balance}</span><b id="gcp-bal"></b><em id="gcp-of"></em></div>
           <div><span>{c.valid}</span><b id="gcp-exp"></b></div>
@@ -89,6 +90,7 @@ const c = {
     .gcp-meta #gcp-bal{font-family:'Cormorant Garamond',serif;font-size:34px;line-height:1}
     .gcp-meta em{font-style:normal;color:#8f887c;font-size:14px}
     .mono{font-family:Menlo,Consolas,monospace;letter-spacing:.1em}
+    blockquote.gcp-note{margin:0 0 22px;color:var(--ink);padding:18px 20px;background:#fff;border-left:2px solid var(--bronze);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;line-height:1.45;max-width:520px;overflow-wrap:anywhere}
     .gcp-msg{color:var(--ink-soft);font-size:16px;line-height:1.8;margin-bottom:8px;max-width:520px}
     .gcp-ghost{border:1px solid var(--ink);color:var(--ink)}
     .gcp-ghost:hover{background:var(--ink);color:var(--paper)}
@@ -115,6 +117,7 @@ const c = {
       v.querySelector('[data-gc-amount]').textContent = fmt(k.balance);
       if (k.recipient) v.querySelector('[data-gc-name]').textContent = S.hello.replace('{n}', k.recipient);
       $('gcp-h1').textContent = k.recipient ? S.hello.replace('{n}', k.recipient) : (LANG === 'de' ? 'Dein Gutschein' : 'Your gift card');
+      if (k.message) { $('gcp-note').textContent = (LANG === 'de' ? '„' : '“') + k.message + (LANG === 'de' ? '“' : '”'); $('gcp-note').hidden = false; }
       $('gcp-bal').textContent = fmt(k.balance);
       if (k.balance !== k.initial) $('gcp-of').textContent = S.of + ' ' + fmt(k.initial);
       $('gcp-exp').textContent = date(k.expires);

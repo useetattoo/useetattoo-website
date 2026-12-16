@@ -64,6 +64,7 @@ export function publicView(card) {
     expires: card.expires_at,
     isBonus: !!card.is_bonus,
     recipient: card.recipient_name ? card.recipient_name.split(' ')[0] : null,
+    message: card.message || null,
     lang: card.lang,
   };
 }
