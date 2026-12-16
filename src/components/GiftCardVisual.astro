@@ -1,9 +1,10 @@
 ---
 // The gift card as it looks on screen: edition artwork + studio mark + value.
 // Text inside is filled/updated by page scripts through the data-gc-* hooks.
-const { image, edition, amount = '', name = '', id = '' } = Astro.props;
+// plain: artwork that already carries the brand; only name + amount are laid over it.
+const { image, edition, amount = '', name = '', id = '', plain = false } = Astro.props;
 ---
-<div class="gcv" id={id || undefined} style={`--art:url('${image}')`}>
+<div class={plain ? 'gcv gcv-plain' : 'gcv'} id={id || undefined} style={`--art:url('${image}')`}>
   <div class="gcv-top">
     <img class="gcv-logo" src="/images/brand/LOGO_white_TransparentBG.png" alt="" aria-hidden="true" />
     <span class="gcv-brand">Usee<span>·</span>Tattoo</span>
@@ -28,4 +29,9 @@ const { image, edition, amount = '', name = '', id = '' } = Astro.props;
   .gcv-ed{font-size:clamp(9px,1.1vw,11px);letter-spacing:.3em;text-transform:uppercase;color:#dcccb0}
   .gcv-for{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(16px,2.4vw,26px);color:#e8ddca;min-height:1.2em;margin-top:4px}
   .gcv-amt{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(34px,6vw,64px);line-height:.9;white-space:nowrap}
+  .gcv-plain::after,.gcv-plain .gcv-ed{display:none}
+  .gcv-plain .gcv-top{visibility:hidden}
+  .gcv-plain .gcv-bottom{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:2px}
+  .gcv-plain .gcv-for{margin:0;color:#f4f1ea;min-height:0}
+  .gcv-plain .gcv-amt{font-size:clamp(30px,5vw,54px);color:#fff}
 </style>

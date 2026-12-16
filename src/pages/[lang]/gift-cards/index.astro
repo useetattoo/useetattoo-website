@@ -14,11 +14,12 @@ const eur = (n) => (de ? `${n} €` : `€${n}`);
 const dmy = (iso) => { const [y, m, d] = iso.split('-'); return de ? `${d}.${m}.${y}` : `${d}/${m}/${y}`; };
 const edition = GC.edition.name[lang];
 const rules = [...GC.bonus.rules].sort((a, b) => a.min - b.min);
+const phys = GC.physicalEnabled;
 
 const c = {
   de: {
     title: 'Tattoo-Gutschein Berlin | Usee Tattoo – Gutschein online kaufen',
-    description: 'Tattoo-Gutschein von Usee Tattoo Berlin: digital per E-Mail oder als gedruckte Karte per Post. Für alle Artists, 3 Jahre gültig, Restguthaben bleibt.',
+    description: phys ? 'Tattoo-Gutschein von Usee Tattoo Berlin: digital per E-Mail oder als gedruckte Karte per Post. Für alle Artists, 3 Jahre gültig, Restguthaben bleibt.' : 'Tattoo-Gutschein von Usee Tattoo Berlin: digital per E-Mail mit QR-Code, sofort oder zum Wunschtermin. Für alle Artists, 3 Jahre gültig, Restguthaben bleibt.',
     eyebrow: '/ Gutscheine',
     h1: 'Ein Tattoo verschenken',
     tagline: 'Für Arbeiten, die bleiben.',
@@ -37,7 +38,7 @@ const c = {
     recipientEmail: 'E-Mail der beschenkten Person', deliverAt: 'Versanddatum', deliverHint: 'Leer lassen = sofort. Bis zu 29 Tage im Voraus.',
     shipName: 'Name (Empfänger der Post)', shipStreet: 'Straße und Hausnummer', shipZip: 'PLZ', shipCity: 'Ort', shipCountry: 'Land',
     buyerName: 'Dein Name', buyerEmail: 'Deine E-Mail', buyerHint: 'Hierhin schicken wir die Bestätigung.',
-    summary: 'Dein Gutschein', value: 'Gutschein', shipping: 'Versand', free: 'kostenlos', total: 'Gesamt',
+    summary: 'Dein Gutschein', value: 'Gutschein', shipping: 'Versand', free: 'kostenlos', total: 'Gesamt', vat: 'inkl. MwSt.', soonTag: 'Bald verfügbar',
     bonusLine: (b) => `+ ${b} Gutschein für dich`,
     terms: 'Ich akzeptiere die <a href="#terms">Gutscheinbedingungen</a> und habe die <a href="/de/datenschutz/">Datenschutzerklärung</a> gelesen.',
     payNote: 'Sichere Zahlung über PayPal, auch mit Kredit- oder Debitkarte ohne PayPal-Konto.',
@@ -58,8 +59,8 @@ const c = {
     thanksMail: 'Eine Bestätigung ist an deine E-Mail unterwegs.',
     howTitle: 'So funktioniert es',
     how: [
-      ['Gestalten', 'Betrag wählen, digital oder als Karte, mit Namen und persönlicher Nachricht.'],
-      ['Verschenken', 'Per E-Mail zum Wunschtermin oder als gedruckte Karte im Umschlag.'],
+      ['Gestalten', phys ? 'Betrag wählen, digital oder als Karte, mit Namen und persönlicher Nachricht.' : 'Betrag wählen, Namen und eine persönliche Nachricht dazu.'],
+      ['Verschenken', phys ? 'Per E-Mail zum Wunschtermin oder als gedruckte Karte im Umschlag.' : 'Per E-Mail, sofort oder genau zum Wunschtermin.'],
       ['Einlösen', 'QR-Code scannen, kostenlose Beratung buchen, bei jedem unserer Artists einlösen.'],
     ],
     peTitle: 'Etwas ganz Besonderes?',
@@ -80,7 +81,7 @@ const c = {
   },
   en: {
     title: 'Tattoo Gift Card Berlin | Usee Tattoo – Buy a gift card online',
-    description: 'Usee Tattoo Berlin gift card: digital by email or as a printed card by post. For all artists, valid for 3 years, any balance stays on the card.',
+    description: phys ? 'Usee Tattoo Berlin gift card: digital by email or as a printed card by post. For all artists, valid for 3 years, any balance stays on the card.' : 'Usee Tattoo Berlin gift card: digital by email with a QR code, right away or on a date you choose. For all artists, valid for 3 years, any balance stays on the card.',
     eyebrow: '/ Gift Cards',
     h1: 'Give a tattoo',
     tagline: 'For work that stays.',
@@ -99,7 +100,7 @@ const c = {
     recipientEmail: "Recipient's email", deliverAt: 'Delivery date', deliverHint: 'Leave empty = right away. Up to 29 days ahead.',
     shipName: 'Name (who receives the post)', shipStreet: 'Street and number', shipZip: 'Postcode', shipCity: 'City', shipCountry: 'Country',
     buyerName: 'Your name', buyerEmail: 'Your email', buyerHint: 'We send the confirmation here.',
-    summary: 'Your gift card', value: 'Gift card', shipping: 'Shipping', free: 'free', total: 'Total',
+    summary: 'Your gift card', value: 'Gift card', shipping: 'Shipping', free: 'free', total: 'Total', vat: 'incl. VAT', soonTag: 'Coming soon',
     bonusLine: (b) => `+ ${b} gift card for you`,
     terms: 'I accept the <a href="#terms">gift card terms</a> and have read the <a href="/en/datenschutz/">privacy policy</a>.',
     payNote: 'Secure payment with PayPal, also by credit or debit card without a PayPal account.',
@@ -120,8 +121,8 @@ const c = {
     thanksMail: 'A confirmation is on its way to your email.',
     howTitle: 'How it works',
     how: [
-      ['Create', 'Choose the amount, digital or printed, with a name and a personal message.'],
-      ['Give', 'By email on the day you choose, or as a printed card in an envelope.'],
+      ['Create', phys ? 'Choose the amount, digital or printed, with a name and a personal message.' : 'Choose the amount, add a name and a personal message.'],
+      ['Give', phys ? 'By email on the day you choose, or as a printed card in an envelope.' : 'By email, right away or exactly on the day you choose.'],
       ['Use', 'Scan the QR code, book a free consultation, use it with any of our artists.'],
     ],
     peTitle: 'Something truly special?',
@@ -152,7 +153,7 @@ const strings = {
   thanksDigitalThem: c.thanksDigitalThem('{d}'), thanksDigitalThemNow: c.thanksDigitalThem(''), thanksPhysical: c.thanksPhysical, free: c.free, testPay: c.testPay, soon: c.soon,
 };
 ---
-<Base lang={lang} title={c.title} description={c.description} ogImage="/images/giftcards/edition-christmas-2026.png">
+<Base lang={lang} title={c.title} description={c.description} ogImage={GC.edition.image}>
   <section class="detail-hero gc-hero">
     <div class="wrap gc-hero-grid">
       <div class="dh-txt gc-txt reveal">
@@ -163,7 +164,7 @@ const strings = {
         <p class="gc-p">{c.intro}</p>
       </div>
       <div class="gc-hero-card reveal">
-        <GiftCardVisual image={GC.edition.image} edition={edition} amount={eur(100)} />
+        <GiftCardVisual image={GC.edition.image} edition={edition} amount={eur(100)} plain={GC.edition.plain} />
       </div>
     </div>
   </section>
@@ -189,7 +190,9 @@ const strings = {
             <legend><span class="n">02</span>{c.s2}</legend>
             <div class="gc-formats">
               <label class="gc-format"><input type="radio" name="format" value="digital" checked /><span><b>{c.digital}</b><small>{c.digitalTxt}</small></span></label>
-              <label class="gc-format"><input type="radio" name="format" value="physical" /><span><b>{c.physical}</b><small>{c.physicalTxt}</small></span></label>
+              {phys
+                ? <label class="gc-format"><input type="radio" name="format" value="physical" /><span><b>{c.physical}</b><small>{c.physicalTxt}</small></span></label>
+                : <div class="gc-format gc-format-off" aria-disabled="true"><span><b>{c.physical}</b><small><em class="gc-soon-tag">{c.soonTag}</em></small></span></div>}
             </div>
           </fieldset>
 
@@ -236,11 +239,11 @@ const strings = {
         <aside class="gc-summary">
           <div class="gc-sum-in">
             <div class="gc-sum-t">{c.summary}</div>
-            <GiftCardVisual id="gc-preview" image={GC.edition.image} edition={edition} amount={eur(100)} />
+            <GiftCardVisual id="gc-preview" image={GC.edition.image} edition={edition} amount={eur(100)} plain={GC.edition.plain} />
             <dl class="gc-lines">
               <div><dt>{c.value}</dt><dd id="gc-l-value">{eur(100)}</dd></div>
               <div data-only="physical" hidden><dt>{c.shipping}</dt><dd>{GC.shippingFee ? eur(GC.shippingFee) : c.free}</dd></div>
-              <div class="gc-total"><dt>{c.total}</dt><dd id="gc-l-total">{eur(100)}</dd></div>
+              <div class="gc-total"><dt>{c.total} <small class="gc-vat">{c.vat}</small></dt><dd id="gc-l-total">{eur(100)}</dd></div>
               <div class="gc-bonus" id="gc-l-bonus" hidden><dd></dd></div>
             </dl>
             <label class="gc-check"><input type="checkbox" id="gc-terms" /><span set:html={c.terms} /></label>
@@ -331,6 +334,9 @@ const strings = {
     .gc-format input{accent-color:var(--ink);margin-top:5px}
     .gc-format b{display:block;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500}
     .gc-format small{display:block;font-size:13.5px;color:var(--ink-soft);line-height:1.6;margin-top:4px}
+    .gc-format-off{cursor:default;opacity:.55;background:transparent}
+    .gc-soon-tag{font-style:normal;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze-dk)}
+    .gc-vat{font-family:'Inter',sans-serif;font-size:12px;font-weight:400;color:#8f887c;margin-left:4px}
     .gc-grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
     .gc-f{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
     .gc-f > span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze-dk)}

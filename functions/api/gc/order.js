@@ -9,6 +9,7 @@ export const onRequestPost = handle(async ({ request, env }) => {
   const lang = b.lang === 'en' ? 'en' : 'de';
   const format = b.format === 'physical' ? 'physical' : 'digital';
   const amount = Number(b.amount);
+  if (format === 'physical' && !GC.physicalEnabled) return bad('format');
   if (!validAmount(amount)) return bad('amount');
   if (!b.terms) return bad('terms');
 

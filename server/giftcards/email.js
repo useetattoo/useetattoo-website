@@ -45,7 +45,7 @@ const T = {
     postNote: 'Wir drucken deine Karte und schicken sie in den nächsten 1–3 Werktagen los.',
     bonusTitle: 'Ein Geschenk für dich',
     bonusText: (b, exp) => `Weil du verschenkst, bekommst du einen eigenen Gutschein über <b>${b}</b>, gültig bis ${exp}. Er ist persönlich und nur für dich.`,
-    total: 'Bezahlt',
+    total: 'Bezahlt (inkl. MwSt.)',
     footer: 'Usee Tattoo · Neue Kantstraße 6 · 14057 Berlin',
   },
   en: {
@@ -65,7 +65,7 @@ const T = {
     postNote: 'We print your card and post it within 1–3 working days.',
     bonusTitle: 'A gift for you',
     bonusText: (b, exp) => `Because you are giving, you get your own gift card of <b>${b}</b>, valid until ${exp}. It is personal and just for you.`,
-    total: 'Paid',
+    total: 'Paid (incl. VAT)',
     footer: 'Usee Tattoo · Neue Kantstraße 6 · 14057 Berlin, Germany',
   },
 };

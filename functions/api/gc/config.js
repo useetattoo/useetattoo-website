@@ -14,6 +14,7 @@ export const onRequestGet = handle(async ({ env }) => {
     amounts: GC.amounts,
     customMin: GC.customMin,
     customMax: GC.customMax,
+    physicalEnabled: GC.physicalEnabled,
     shippingFee: GC.shippingFee,
     shipCountries: GC.shipCountries,
     maxDeliveryDays: GC.maxDeliveryDays,

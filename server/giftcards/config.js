@@ -15,7 +15,11 @@ export const GC = {
   // (§§ 195, 199 BGB). Do not shorten without legal advice.
   validityYears: 3,
 
-  // Physical card: printed card in an envelope, posted by the studio.
+  // Printed cards ordered online (posted by the studio). false = the shop sells
+  // digital cards only and shows printed cards as "coming soon". Turn on once the
+  // printed cards are in the studio. Selling blank cards on the studio iPad is
+  // not affected by this switch.
+  physicalEnabled: false,
   shippingFee: 0,
   shipCountries: ['DE', 'AT', 'NL', 'BE', 'FR', 'DK', 'PL', 'CH', 'LU', 'CZ'],
 
@@ -23,12 +27,15 @@ export const GC = {
   // (email provider limit is 30 days).
   maxDeliveryDays: 29,
 
-  // Current edition — printed on cards and shown on the shop page.
-  // Swap the image when Yousef's design arrives.
+  // Current edition — shown on the shop page, card page and gift email.
+  // image: the studio's own card front (A6 landscape, 148:105).
+  // plain: true = the artwork already carries the brand, so only the name and
+  // amount are laid over it (bottom left).
   edition: {
     id: 'christmas-2026',
     name: { de: 'Christmas Edition', en: 'Christmas Edition' },
-    image: '/images/giftcards/edition-christmas-2026.svg',
+    image: '/images/giftcards/edition-christmas-2026.jpg',
+    plain: true,
   },
 
   // "Gift for the giver" offer: buying at least `min` gives the BUYER a separate

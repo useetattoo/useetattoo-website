@@ -51,7 +51,8 @@ API: `functions/api/gc/*` (Cloudflare Pages Functions). Shared code: `server/gif
 ## Before go-live (open)
 - Privacy policy: add the section below (wording needs approval, `src/data/privacy.js` is approved text only).
 - Tax advisor: confirm VAT treatment of the vouchers (likely single-purpose voucher: VAT at sale).
-- Replace the placeholder edition artwork `public/images/giftcards/edition-christmas-2026.svg` (+ `.png` for email/social) with the final design.
+- Printed cards ordered online are switched off (`physicalEnabled: false` in `config.js`) until the final card fronts are printed. Edition artwork: `public/images/giftcards/edition-christmas-2026.jpg` (the studio's own Christmas front).
+- Use a separate D1 database for the Preview environment (`useetattoo-giftcards-preview`), so test cards never exist in production.
 - Confirm the bonus rules in `config.js` (confirmed 24.11.: from €200 → €25, from €300 → €50, until 31.12.2026, bonus valid until 30.06.2027, personal to the buyer, not transferable).
 
 ## Privacy policy draft (for approval)

@@ -30,7 +30,7 @@ export const onRequestPost = handle(async ({ request, env }) => {
   await DB.prepare("UPDATE gc_orders SET status='paid', paid_at=? WHERE id=?").bind(now(), o.id).run();
 
   const site = env.GC_SITE_URL || GC.siteUrl;
-  const imageUrl = site + GC.edition.image.replace(/\.svg$/, '.png');
+  const imageUrl = site + GC.edition.image;
   const editionName = GC.edition.name[o.lang] || GC.edition.name.de;
 
   let card = null;
