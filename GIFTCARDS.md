@@ -15,6 +15,14 @@ Online + printed gift cards with one shared ledger. Every card has its own code 
 Settings (amounts, bonus offer, edition, staff names, studio email): `server/giftcards/config.js`.
 API: `functions/api/gc/*` (Cloudflare Pages Functions). Shared code: `server/giftcards/*`.
 
+## Setup status (16.12.2026)
+Done in the Cloudflare account:
+- D1 databases `useetattoo-giftcards` (Production) and `useetattoo-giftcards-preview` (Preview), both EU jurisdiction
+- Binding `GC_DB` in both environments
+- Preview variables: `GC_PAYPAL_ENV=mock` (test payments, preview database only), `GC_SITE_URL` = preview address
+
+Still to do: the secrets below (Production and Preview), PayPal live keys, email sending (Resend; the domain's DNS is not hosted in this Cloudflare account, so its DNS records go to the DNS host).
+
 ## One-time setup (Cloudflare dashboard)
 1. **D1 database**: Workers & Pages → D1 → Create → name `useetattoo-giftcards`.
    Tables are created automatically on first use.
