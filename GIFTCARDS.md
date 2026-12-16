@@ -21,7 +21,11 @@ Done in the Cloudflare account:
 - Binding `GC_DB` in both environments
 - Preview variables: `GC_PAYPAL_ENV=mock` (test payments, preview database only), `GC_SITE_URL` = preview address
 
-Still to do: the secrets below (Production and Preview), PayPal live keys, email sending (Resend; the domain's DNS is not hosted in this Cloudflare account, so its DNS records go to the DNS host).
+- Production variables: `GC_PAYPAL_ENV=live`, PayPal client ID + secret, session secret, studio and admin passwords (all set as secrets)
+- PayPal live app "Usee Tattoo Website Gutscheine" in the Usee Tattoo business account
+- Resend account `useetattoo`: domain `useetattoo.com` added (Ireland region); DNS records added in Cloudflare DNS (`resend._domainkey` TXT, `send` + `rsend` CNAME, DNS only). Verification was pending on 16.12.
+
+Still to do: `GC_RESEND_API_KEY` (Production), privacy text approval, tax advisor confirmation, then merge to `main`.
 
 ## One-time setup (Cloudflare dashboard)
 1. **D1 database**: Workers & Pages → D1 → Create → name `useetattoo-giftcards`.
