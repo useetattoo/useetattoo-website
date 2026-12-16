@@ -16,7 +16,7 @@ const uploadOn = !!(up.cloudName && up.cloudName !== 'YOUR_CLOUD_NAME' && up.upl
 
 const c = {
   de: {
-    title: 'Cover-Up Center | UseeTattoo Studio – Berlin',
+    title: 'Cover-Up Center | UseeTattoo Studio, Berlin',
     description: 'Cover-Up bei Usee Tattoo Berlin: keine dunkle Übermalung, sondern eine komplette Neugestaltung, geplant für deine Haut und deinen Körper. Sende Fotos für eine Einschätzung.',
     eyebrow: '/ Cover-Up Center',
     h1: 'Verwandle ein altes Tattoo in ein neues Kunstwerk',
@@ -88,7 +88,7 @@ const c = {
     ],
   },
   en: {
-    title: 'Cover-Up Center | UseeTattoo Studio – Berlin',
+    title: 'Cover-Up Center | UseeTattoo Studio, Berlin',
     description: "Cover-up at Usee Tattoo Berlin: not darker ink over a mistake, but a full redesign planned around your skin and body. Send photos for an assessment.",
     eyebrow: '/ Cover-Up Center',
     h1: 'Turn an old tattoo into a new work of art',
@@ -229,7 +229,7 @@ const c = {
 
   <section class="gallery">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="idx">Cover-Up</span><h2>{c.workTitle}</h2><a href={site.social.instagram} target="_blank" rel="noopener">@usee.tattoo →</a></div>
+      <div class="sec-head reveal"><span class="idx">Cover-Up</span><h2>{c.workTitle}</h2><a href={site.social.instagram} target="_blank" rel="noopener">@usee.tattoo</a></div>
       <p class="reveal" style="color:#b9b2a5;max-width:640px;margin:-40px 0 40px">{c.work}</p>
       <div class="g-grid reveal">
         {gallery.map((src) => <div class="cell"><a data-lb={src}><img src={src} alt="Usee Tattoo work" loading="lazy" /></a></div>)}
@@ -328,7 +328,7 @@ const c = {
     .cu-cols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
     .cu-col{background:var(--paper);padding:40px}
     .cu-col-t{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:24px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-    .cu-col-t.ok::before{content:"✓ ";color:var(--bronze)}
+    .cu-col-t.ok::before{content:"";display:inline-block;width:6px;height:12px;margin:0 12px 4px 3px;vertical-align:middle;border:solid var(--bronze);border-width:0 2px 2px 0;transform:rotate(45deg)}
     .cu-col-t.warn::before{content:"! ";color:var(--bronze-dk)}
     .cu-col ul{list-style:none}
     .cu-col li{padding:9px 0;color:var(--ink-soft);font-size:15px;border-bottom:1px solid rgba(216,210,198,.5)}
@@ -433,6 +433,10 @@ const c = {
           var res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
           var data = await res.json();
           if (data.success) {
+            // ND-546.1 / ND-616: same lead event as /contact/ (contact.astro), typed cover_up.
+            var leadLang = (form.querySelector('[name="lang"]') || {}).value || '';
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ event: 'lead_consultation_form', lead_type: 'cover_up', lead_lang: leadLang });
             var el = document.querySelector('.cu-form-sent');
             if (el) { el.hidden = false; el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
             form.reset();

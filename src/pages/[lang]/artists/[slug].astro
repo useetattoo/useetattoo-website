@@ -126,8 +126,8 @@ const breadcrumbSchema = {
           <span class="idx">{L.portfolio}</span>
           <h2>{artist.name}</h2>
           {toForm
-            ? <a href="#quick-form">{L.sendIdea} →</a>
-            : <a id={ctaId('portfolio')} href={book} target="_blank" rel="noopener">{L.bookConsult}→</a>}
+            ? <a href="#quick-form">{L.sendIdea}</a>
+            : <a id={ctaId('portfolio')} href={book} target="_blank" rel="noopener">{L.bookConsult}</a>}
         </div>
         {freshImgs.length > 0 && (
           <div class="pf-fresh reveal" style={`--fresh-cols:${Math.min(freshImgs.length, 5)}`}>
@@ -155,7 +155,7 @@ const breadcrumbSchema = {
       .dh-consult ul{list-style:none;margin:0 0 20px;padding:0}
       .dh-consult li{position:relative;padding:8px 0 8px 22px;color:var(--ink-soft);font-size:15px;line-height:1.6;border-bottom:1px solid rgba(216,210,198,.55)}
       .dh-consult li:last-child{border-bottom:0}
-      .dh-consult li::before{content:'✓';position:absolute;left:0;top:8px;color:var(--bronze);font-weight:600}
+      .dh-consult li::before{content:'';position:absolute;left:3px;top:14px;width:6px;height:11px;border:solid var(--bronze);border-width:0 2px 2px 0;transform:rotate(45deg)}
       .dh-consult-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
       .dh-consult-wa{color:var(--bronze-dk);text-decoration:underline;text-underline-offset:2px;font-size:14.5px}
       @media(max-width:560px){.dh-consult{padding:22px 18px}.dh-consult-cta .cta{width:100%;text-align:center}}

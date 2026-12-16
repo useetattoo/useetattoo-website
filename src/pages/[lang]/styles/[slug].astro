@@ -37,7 +37,7 @@ const firstWorks = (firstWorksData[`style-${style.slug}`] || []).map((w) => ({ .
 const hasFirst = firstWorks.length > 0 && !!primaryBook;
 const mLabel = style.consultBook ? L.bookConsult : L.bookNow;
 const mId = /^https?:/.test(primaryBook || '') ? `booking-fresha-cta-style-${style.slug}` : undefined;
-const title = `${style.name[lang]} Tattoos | UseeTattoo Studio – Berlin`;
+const title = `${style.name[lang]} Tattoos | UseeTattoo Studio, Berlin`;
 const metaTitle = style.metaTitle?.[lang] || title;
 // Word-boundary-safe meta description truncation (fixes mid-word cutoffs at 155 chars).
 function truncateDescription(text, max = 155) {
@@ -122,7 +122,7 @@ const descParas = style.desc[lang].split('\n\n');
 <div class="sec-head reveal">
 <span class="idx">{L.portfolio}</span>
 <h2>{style.name[lang]}</h2>
-{primaryBook && <a href={primaryBook} target="_blank" rel="noopener">{L.bookNow} →</a>}
+{primaryBook && <a href={primaryBook} target="_blank" rel="noopener">{L.bookNow}</a>}
 </div>
 {freshImgs.length > 0 && (
 <div class="pf-fresh reveal" style={`--fresh-cols:${Math.min(freshImgs.length, 5)}`}>

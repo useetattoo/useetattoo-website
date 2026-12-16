@@ -1,3 +1,9 @@
+# ---- Watercolor alias (menu label 'Watercolor', page slug 'color') — SEO 2026-12-10: /de/styles/watercolor/ = 404 ----
+/de/styles/watercolor /de/styles/color/ 301
+/de/styles/watercolor/ /de/styles/color/ 301
+/en/styles/watercolor /en/styles/color/ 301
+/en/styles/watercolor/ /en/styles/color/ 301
+
 # ---- Old canonical style URL renamed 2026-08-25 (micro-realism -> microrealism) ----
 /de/styles/micro-realism /de/styles/microrealism/ 301
 /de/styles/micro-realism/ /de/styles/microrealism/ 301

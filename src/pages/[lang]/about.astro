@@ -19,7 +19,7 @@ const c = {
     studioEyebrow: 'Das Studio',
     studioBody: [
       'Usee Tattoo ist ein Custom Tattoo Studio im Herzen von Berlin-Charlottenburg. Seit 2020 steht hier ein klarer Anspruch im Mittelpunkt: Tätowieren als ernsthafte Kunstform zu behandeln und jedem Motiv den Raum zu geben, den es verdient.',
-      'Heute arbeiten vier feste Artists unter einem Dach, darunter unsere Piercing-Spezialistin Nana, ergänzt durch wechselnde Gast-Artists aus aller Welt. Vom fotorealistischen Schwarz-Grau über Fine Line, Ornamental, Maori und Japanese bis zu Lettering und Cover-ups deckt das Team ein breites Spektrum ab, jedes Stück: Gespräch, Entwurf, Änderungen — dann der Termin.',
+      'Heute arbeiten vier feste Artists unter einem Dach, darunter unsere Piercing-Spezialistin Nana, ergänzt durch wechselnde Gast-Artists aus aller Welt. Vom fotorealistischen Schwarz-Grau über Fine Line, Ornamental, Maori und Japanese bis zu Lettering und Cover-ups deckt das Team ein breites Spektrum ab, jedes Stück: Gespräch, Entwurf, Änderungen, dann der Termin.',
       `Usee Tattoo ist zugleich ein Artspace: ein Ort für Kultur, Events und Gast-Residencies, an dem Kunst nicht nur entsteht, sondern sichtbar wird. Sterile Einwegnadeln, deutsche Qualitätsstandards und ${site.reviews.count} Google-Bewertungen mit ${site.reviews.rating.de} Sternen stehen für die Sorgfalt hinter jedem Termin.`,
     ],
     founderEyebrow: 'Der Gründer',
@@ -28,7 +28,7 @@ const c = {
       'Getrieben von unermüdlicher Hingabe reiste Josef nach Istanbul, um bei einigen der angesehensten Meister des Fachs zu lernen. 2015 zog er nach Deutschland, startete unabhängig in Dessau und eröffnete 2020 sein erstes eigenes Studio in der Neue Kantstraße 6.',
       'Seine Handschrift ist der Realismus in Schwarz-Grau, von Tierporträts über Gesichter bis zu großflächigen Sleeves. Bis heute prägt Josef die künstlerische Linie des Studios, mit einem klaren Ziel: eine Bühne für Artists, deren Talent zu oft ungesehen bleibt. Denn Kunst verdient es, gesehen zu werden.',
     ],
-    stats: [['2020', 'Gegründet'], [site.reviews.count, site.reviews.rating.de + '★ ' + site.reviews.de], ['Artspace', 'Kultur & Events'], ['Berlin', 'Charlottenburg']],
+    stats: [['2020', 'Gegründet'], [site.reviews.count, site.reviews.de + ', ' + site.reviews.rating.de + ' von 5'], ['Artspace', 'Kultur & Events'], ['Berlin', 'Charlottenburg']],
     whyEyebrow: 'Warum Usee',
     whyTitle: 'Ein Tattoo Studio in Charlottenburg,<br>das seinen Anspruch hält',
     whyItems: [
@@ -57,7 +57,7 @@ const c = {
     studioEyebrow: 'The Studio',
     studioBody: [
       'Usee Tattoo is a custom tattoo studio in the heart of Berlin-Charlottenburg. Since 2020 one standard has sat at its core: to treat tattooing as a serious art form and give every piece the space it deserves.',
-      'Today four resident artists work under one roof, including our piercing specialist Nana, joined by guest artists from around the world. From photorealistic black & grey to fine line, ornamental, Maori and Japanese, through to lettering and cover-ups, the team covers a wide range, every piece: conversation, design, changes — then the appointment.',
+      'Today four resident artists work under one roof, including our piercing specialist Nana, joined by guest artists from around the world. From photorealistic black & grey to fine line, ornamental, Maori and Japanese, through to lettering and cover-ups, the team covers a wide range, every piece: conversation, design, changes, then the appointment.',
       `Usee Tattoo is also an artspace: a place for culture, events and guest residencies, where art is not only made but made visible. Sterile single-use needles, German quality standards and ${site.reviews.count} Google reviews at ${site.reviews.rating.en} stars speak for the care behind every appointment.`,
     ],
     founderEyebrow: 'The Founder',
@@ -66,7 +66,7 @@ const c = {
       "Driven by relentless dedication, Josef travelled to Istanbul to learn from some of the field's most respected masters. In 2015 he moved to Germany, started independently in Dessau, and in 2020 opened his first own studio on Neue Kantstraße 6.",
       "His signature is realism in black & grey, from animal portraits to faces to large-scale sleeves. To this day Josef shapes the studio's artistic direction, with one clear aim: a stage for artists whose talent too often goes unseen. Because art deserves to be seen.",
     ],
-    stats: [['2020', 'Founded'], [site.reviews.count, site.reviews.rating.en + '★ ' + site.reviews.en], ['Artspace', 'Culture & events'], ['Berlin', 'Charlottenburg']],
+    stats: [['2020', 'Founded'], [site.reviews.count, site.reviews.en + ', ' + site.reviews.rating.en + ' out of 5'], ['Artspace', 'Culture & events'], ['Berlin', 'Charlottenburg']],
     whyEyebrow: 'Why Usee',
     whyTitle: 'A tattoo studio in Charlottenburg<br>that holds its standard',
     whyItems: [
@@ -145,7 +145,7 @@ const c = {
           <h3>{c.servicesTitle}</h3>
           <ul>
             {c.services.map(([label, href]) => (
-              <li><a href={href}>{label} →</a></li>
+              <li><a href={href}>{label}</a></li>
             ))}
           </ul>
         </div>
