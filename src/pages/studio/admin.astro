@@ -121,7 +121,7 @@ import '../../styles/global.css';
     const dd = (iso) => iso ? new Date(iso.slice(0, 10) + 'T12:00:00').toLocaleDateString('de-DE') : '';
     const SRC = { web: 'Website', studio: 'Studio', event: 'Event', bonus: 'Bonus' };
     const KIND = { issue: 'Ausgestellt', activate: 'Aktiviert', redeem: 'Eingelöst', void: 'Gesperrt', adjust: 'Korrektur' };
-    const table = (id, head, rows) => ($(id).innerHTML = `<tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr>` + (rows.length ? rows.join('') : `<tr><td class="ad-muted" colspan="${head.length}">–</td></tr>`));
+    const table = (id, head, rows) => ($(id).innerHTML = `<tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr>` + (rows.length ? rows.join('') : `<tr><td class="ad-muted" colspan="${head.length}">-</td></tr>`));
     const err = (m) => { $('err').textContent = m; $('err').hidden = !m; };
 
     async function load() {
@@ -140,7 +140,7 @@ import '../../styles/global.css';
       table('t-orders', ['Bezahlt', 'Format', 'Wert', 'Käufer', 'Für', 'Code', 'Status'], r.orders.map((o) => `<tr><td>${d(o.paid_at)}</td><td>${o.format === 'physical' ? 'Karte' : 'Digital'}</td><td class="r">${eur(o.amount)}${o.bonus ? ` <span class="pill">+${o.bonus} Bonus</span>` : ''}</td><td>${e(o.buyer_name)}<br><span class="ad-muted">${e(o.buyer_email)}</span></td><td>${e(o.recipient_name)}${o.ship_city ? `<br><span class="ad-muted">${e(o.ship_city)}</span>` : ''}</td><td class="mono">${pc(o.card_code)}</td><td>${o.format === 'physical' ? (o.fulfilled_at ? 'Verschickt' : '<b>Zu versenden</b>') : 'Per E-Mail'}</td></tr>`));
       table('t-tx', ['Zeit', 'Was', 'Code', 'Betrag', 'Person', 'Notiz'], r.tx.map((x) => `<tr><td>${d(x.created_at)}</td><td>${KIND[x.kind] || x.kind}${x.is_bonus ? ' <span class="pill">Bonus</span>' : ''}</td><td class="mono">${pc(x.code)}</td><td class="r">${eur(x.amount)}</td><td>${e(x.staff || (x.source === 'web' ? 'Website' : ''))}</td><td>${e(x.note)}</td></tr>`));
       table('t-batches', ['Erstellt', 'Karten', 'Noch leer', ''], r.batches.map((b) => `<tr><td>${d(b.created_at)}<br><span class="ad-muted">${e(b.note)}</span></td><td>${b.count}</td><td>${b.blank}</td><td class="r"><a class="ad-btn ad-sm" href="/studio/print/?id=${b.id}" target="_blank">Druckbogen</a></td></tr>`));
-      table('t-staff', ['Name', 'PIN', 'Aktiv'], r.staff.map((s) => `<tr><td>${e(s.name)}</td><td>${s.pin ? '✓ gesetzt' : '<b>fehlt</b>'}</td><td>${s.active ? 'ja' : 'nein'}</td></tr>`));
+      table('t-staff', ['Name', 'PIN', 'Aktiv'], r.staff.map((s) => `<tr><td>${e(s.name)}</td><td>${s.pin ? 'gesetzt' : '<b>fehlt</b>'}</td><td>${s.active ? 'ja' : 'nein'}</td></tr>`));
       table('t-exp', ['Code', 'Für', 'Rest', 'Bis'], r.expiring.map((x) => `<tr><td class="mono">${pc(x.code)}</td><td>${e(x.recipient_name)}</td><td class="r">${eur(x.balance)}</td><td>${dd(x.expires_at)}</td></tr>`));
       search('');
     }

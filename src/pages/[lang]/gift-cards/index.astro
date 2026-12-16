@@ -18,7 +18,7 @@ const phys = GC.physicalEnabled;
 
 const c = {
   de: {
-    title: 'Tattoo-Gutschein Berlin | Usee Tattoo – Gutschein online kaufen',
+    title: 'Tattoo-Gutschein Berlin, online kaufen | Usee Tattoo',
     description: phys ? 'Tattoo-Gutschein von Usee Tattoo Berlin: digital per E-Mail oder als gedruckte Karte per Post. Für alle Artists, 3 Jahre gültig, Restguthaben bleibt.' : 'Tattoo-Gutschein von Usee Tattoo Berlin: digital per E-Mail mit QR-Code, sofort oder zum Wunschtermin. Für alle Artists, 3 Jahre gültig, Restguthaben bleibt.',
     eyebrow: '/ Gutscheine',
     h1: 'Ein Tattoo verschenken',
@@ -31,7 +31,7 @@ const c = {
     custom: 'Eigener Betrag', customPh: `ab ${GC.customMin} €`,
     amountHint: 'Piercings ab 50 €, kleine Tattoos ab 100 €. Größere Projekte beginnen mit einer kostenlosen Beratung, der Gutschein wird dann einfach verrechnet.',
     digital: 'Digital', digitalTxt: 'Per E-Mail mit QR-Code, sofort oder zum Wunschtermin.',
-    physical: 'Gedruckte Karte', physicalTxt: 'Im Umschlag per Post, versandkostenfrei. Versand in 1–3 Werktagen.',
+    physical: 'Gedruckte Karte', physicalTxt: 'Im Umschlag per Post, versandkostenfrei. Versand in 1-3 Werktagen.',
     recipientName: 'Name der beschenkten Person', recipientNamePh: 'Erscheint auf dem Gutschein',
     message: 'Persönliche Nachricht', messagePh: 'Optional, max. 300 Zeichen',
     sendTo: 'Wohin soll der Gutschein?', toMe: 'An mich, ich gebe ihn selbst weiter', toThem: 'Direkt an die beschenkte Person',
@@ -54,7 +54,7 @@ const c = {
     thanksTitle: 'Danke, dein Gutschein ist bestellt.',
     thanksDigitalMe: 'Der Gutschein ist per E-Mail unterwegs zu dir.',
     thanksDigitalThem: (d) => (d ? `Der Gutschein wird am ${d} per E-Mail verschickt.` : 'Der Gutschein ist per E-Mail unterwegs.'),
-    thanksPhysical: 'Wir drucken deine Karte und schicken sie in den nächsten 1–3 Werktagen los.',
+    thanksPhysical: 'Wir drucken deine Karte und schicken sie in den nächsten 1-3 Werktagen los.',
     thanksCode: 'Gutscheincode', thanksOpen: 'Gutschein ansehen', thanksBonus: 'Dein Bonus-Gutschein',
     thanksMail: 'Eine Bestätigung ist an deine E-Mail unterwegs.',
     howTitle: 'So funktioniert es',
@@ -80,7 +80,7 @@ const c = {
     ],
   },
   en: {
-    title: 'Tattoo Gift Card Berlin | Usee Tattoo – Buy a gift card online',
+    title: 'Tattoo gift card Berlin, buy online | Usee Tattoo',
     description: phys ? 'Usee Tattoo Berlin gift card: digital by email or as a printed card by post. For all artists, valid for 3 years, any balance stays on the card.' : 'Usee Tattoo Berlin gift card: digital by email with a QR code, right away or on a date you choose. For all artists, valid for 3 years, any balance stays on the card.',
     eyebrow: '/ Gift Cards',
     h1: 'Give a tattoo',
@@ -93,7 +93,7 @@ const c = {
     custom: 'Custom amount', customPh: `from €${GC.customMin}`,
     amountHint: 'Piercings from €50, small tattoos from €100. Larger projects begin with a free consultation, and the gift card is simply deducted.',
     digital: 'Digital', digitalTxt: 'By email with a QR code, right away or on a date you choose.',
-    physical: 'Printed card', physicalTxt: 'In an envelope by post, free shipping. Sent within 1–3 working days.',
+    physical: 'Printed card', physicalTxt: 'In an envelope by post, free shipping. Sent within 1-3 working days.',
     recipientName: 'Name of the person', recipientNamePh: 'Shown on the gift card',
     message: 'Personal message', messagePh: 'Optional, up to 300 characters',
     sendTo: 'Where should the gift card go?', toMe: 'To me, I will pass it on', toThem: 'Straight to the person',
@@ -116,7 +116,7 @@ const c = {
     thanksTitle: 'Thank you, your gift card is ordered.',
     thanksDigitalMe: 'Your gift card is on its way to your inbox.',
     thanksDigitalThem: (d) => (d ? `The gift card will be emailed on ${d}.` : 'The gift card is on its way by email.'),
-    thanksPhysical: 'We print your card and post it within 1–3 working days.',
+    thanksPhysical: 'We print your card and post it within 1-3 working days.',
     thanksCode: 'Gift card code', thanksOpen: 'View gift card', thanksBonus: 'Your bonus gift card',
     thanksMail: 'A confirmation is on its way to your email.',
     howTitle: 'How it works',
@@ -432,8 +432,8 @@ const strings = {
       document.querySelectorAll('[data-only-to]').forEach((el) => (el.hidden = sendTo() !== el.dataset.onlyTo));
       const ship = f === 'physical' && cfg ? cfg.shippingFee : 0;
       const ok = amount >= 25;
-      $('gc-l-value').textContent = ok ? fmt(amount) : '–';
-      $('gc-l-total').textContent = ok ? fmt(amount + ship) : '–';
+      $('gc-l-value').textContent = ok ? fmt(amount) : '-';
+      $('gc-l-total').textContent = ok ? fmt(amount + ship) : '-';
       const prev = $('gc-preview');
       prev.querySelector('[data-gc-amount]').textContent = ok ? fmt(amount) : '';
       prev.querySelector('[data-gc-name]').textContent = $('gc-rname').value.trim() ? (LANG === 'de' ? 'für ' : 'for ') + $('gc-rname').value.trim() : '';

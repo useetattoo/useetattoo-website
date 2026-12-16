@@ -53,7 +53,7 @@ export const GC = {
   },
 
   // Staff that can sell and redeem at the studio (PINs are set in the admin page).
-  staff: ['Josef', 'JVD', 'Cali'],
+  staff: ['Josef', 'Nilou', 'Nana', 'Cali', 'JVD'],
 
   // Where order notifications (physical cards to post) are sent.
   studioEmail: 'info@useetattoo.com',

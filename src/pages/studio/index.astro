@@ -58,7 +58,7 @@ import '../../styles/global.css';
 
     <!-- Card -->
     <section id="v-card" hidden>
-      <a href="/studio/" class="st-back" data-t="← Zurück|← Back"></a>
+      <a href="/studio/" class="st-back" data-t="Zurück|Back"></a>
       <div class="st-card-head st-box">
         <div>
           <div class="st-k" data-t="Gutschein|Gift card"></div>
@@ -293,7 +293,7 @@ import '../../styles/global.css';
       tags.push(`<span class="st-tag">${k.format === 'digital' ? 'Digital' : tr('Karte|Card') + (k.serial ? ' #' + k.serial : '')}</span>`);
       if (k.source) tags.push(`<span class="st-tag">${esc(k.source)}</span>`);
       $('c-tags').innerHTML = tags.join('');
-      $('c-bal').textContent = k.status === 'inactive' ? '–' : fmt(k.balance);
+      $('c-bal').textContent = k.status === 'inactive' ? '-' : fmt(k.balance);
       $('c-of').textContent = k.status !== 'inactive' && k.balance !== k.initial_value ? tr('von|of') + ' ' + fmt(k.initial_value) : '';
       $('p-sell').hidden = k.status !== 'inactive';
       $('p-redeem').hidden = !(k.status === 'active' && !expired);
@@ -307,7 +307,7 @@ import '../../styles/global.css';
       if (k.note) info.push(tr('Notiz|Note') + ': ' + esc(k.note));
       $('c-info').innerHTML = info.join('<br>');
       const kind = { issue: 'Ausgestellt|Issued', activate: 'Aktiviert|Activated', redeem: 'Eingelöst|Redeemed', void: 'Gesperrt|Blocked', adjust: 'Korrektur|Adjusted' };
-      $('c-tx').innerHTML = (t || []).map((x) => `<tr><td>${dt(x.created_at)}</td><td>${tr(kind[x.kind] || x.kind)}${x.staff ? ' · ' + esc(x.staff) : ''}${x.note ? `<br><span class="st-muted">${esc(x.note)}</span>` : ''}</td><td class="amt">${x.amount > 0 ? '+' : ''}${fmt(x.amount)}</td></tr>`).join('') || `<tr><td class="st-muted">–</td></tr>`;
+      $('c-tx').innerHTML = (t || []).map((x) => `<tr><td>${dt(x.created_at)}</td><td>${tr(kind[x.kind] || x.kind)}${x.staff ? ' · ' + esc(x.staff) : ''}${x.note ? `<br><span class="st-muted">${esc(x.note)}</span>` : ''}</td><td class="amt">${x.amount > 0 ? '+' : ''}${fmt(x.amount)}</td></tr>`).join('') || `<tr><td class="st-muted">-</td></tr>`;
       // sell panel
       if (k.status === 'inactive') {
         const sel = $('sell-order');

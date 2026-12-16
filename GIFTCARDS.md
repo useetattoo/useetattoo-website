@@ -25,7 +25,10 @@ Done in the Cloudflare account:
 - PayPal live app "Usee Tattoo Website Gutscheine" in the Usee Tattoo business account
 - Resend account `useetattoo`: domain `useetattoo.com` added (Ireland region); DNS records added in Cloudflare DNS (`resend._domainkey` TXT, `send` + `rsend` CNAME, DNS only). Verification was pending on 16.12.
 
-Still to do: `GC_RESEND_API_KEY` (Production), privacy text approval, tax advisor confirmation, then merge to `main`.
+- `GC_RESEND_API_KEY` set (Production); Resend domain verified
+- Privacy section 20 (gift cards) approved by the studio and added; VAT treatment confirmed by the studio's tax advisor (VAT at sale, prices include VAT)
+
+After go-live: set the staff PINs in `/studio/admin/`, log the studio iPad in at `/studio/`, run one real test purchase and refund it in PayPal.
 
 ## One-time setup (Cloudflare dashboard)
 1. **D1 database**: Workers & Pages → D1 → Create → name `useetattoo-giftcards`.
