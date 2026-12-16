@@ -30,7 +30,13 @@ const freshImgs = galleryImgs.filter((s) => /AAA_/.test(s));
 const restImgs = galleryImgs.filter((s) => !/AAA_/.test(s));
 const featured = (style.artists || []).map((s) => artistsBySlug[s]).filter(Boolean);
 // consultBook: the visitor must not pick an artist from the style page (ND-309..312), so every booking button goes to the shared consultation.
-const primaryBook = style.consultBook ? site.booking.consultation : (style.book?.[lang] || featured[0]?.book);
+// ND-650 (niloo 15.12): a style page is not a service page, so its booking buttons go to the
+// service page on the site (consultation, walk-in, or the artist's own page), not to Fresha.
+const toSitePage = (u) => u === site.booking.consultation || u === site.booking.online ? `/${lang}${site.servicePage.consultation}`
+  : u === site.booking.walkin ? `/${lang}${site.servicePage.walkin}` : u;
+const artistPage = (a) => `/${lang}/artists/${a.slug}/`;
+const primaryBook = style.consultBook ? `/${lang}${site.servicePage.consultation}` : (toSitePage(style.book?.[lang]) || (featured[0] && artistPage(featured[0])));
+const ext = (u) => /^https?:/.test(u || '');
 
 // ND-482: Josef-pattern mobile first screen (button + 6 works of this style).
 const firstWorks = (firstWorksData[`style-${style.slug}`] || []).map((w) => ({ ...w, alt: `${style.name[lang]} Tattoo, Usee Tattoo` }));
@@ -92,7 +98,7 @@ const descParas = style.desc[lang].split('\n\n');
 <div class="spec">{style.tagline[lang]}</div>
 {hasFirst && <FirstWorks works={firstWorks} href={primaryBook} label={mLabel} id={mId} />}
 {descParas.map((para) => <p>{para}</p>)}
-{featured.length === 0 && primaryBook && (<p style="margin-top:24px"><a class="cta primary" style="background:var(--ink);color:var(--paper)" href={primaryBook} target="_blank" rel="noopener">{L.bookNow}</a></p>)}{featured.map((a) => (
+{featured.length === 0 && primaryBook && (<p style="margin-top:24px"><a class="cta primary" style="background:var(--ink);color:var(--paper)" href={primaryBook} target={ext(primaryBook) ? "_blank" : undefined} rel={ext(primaryBook) ? "noopener" : undefined}>{L.bookNow}</a></p>)}{featured.map((a) => (
 <div class="s-artist-card">
 <img src={a.portrait} alt={a.name} />
 <div>
@@ -101,7 +107,7 @@ const descParas = style.desc[lang].split('\n\n');
 </div>
 {a.toForm
 ? <a class="cta primary" style="background:var(--ink);color:var(--paper);margin-left:auto" href={`/${lang}/artists/${a.slug}/#quick-form`}>{L.sendIdea}</a>
-: <a class="cta primary" style="background:var(--ink);color:var(--paper);margin-left:auto" href={a.book} target="_blank" rel="noopener">{L.bookNow}</a>}
+: <a class="cta primary" style="background:var(--ink);color:var(--paper);margin-left:auto" href={artistPage(a)}>{L.bookNow}</a>}
 </div>
 ))}
 <p class="s-book-links" style="margin-top:14px;font-size:14.5px">
@@ -122,7 +128,7 @@ const descParas = style.desc[lang].split('\n\n');
 <div class="sec-head reveal">
 <span class="idx">{L.portfolio}</span>
 <h2>{style.name[lang]}</h2>
-{primaryBook && <a href={primaryBook} target="_blank" rel="noopener">{L.bookNow}</a>}
+{primaryBook && <a href={primaryBook} target={ext(primaryBook) ? "_blank" : undefined} rel={ext(primaryBook) ? "noopener" : undefined}>{L.bookNow}</a>}
 </div>
 {freshImgs.length > 0 && (
 <div class="pf-fresh reveal" style={`--fresh-cols:${Math.min(freshImgs.length, 5)}`}>

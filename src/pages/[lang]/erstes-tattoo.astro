@@ -85,8 +85,8 @@ const c = {
           <h1>{c.h1}</h1>
           <p class="et-lead">{c.lead}</p>
           <div class="cta-row">
-            <a class="cta primary" style="background:var(--ink);color:var(--paper)" href={site.booking.consultation} target="_blank" rel="noopener">{c.ctaBook}</a>
-            <a class="cta ghost" style="border-color:var(--ink);color:var(--ink)" href={site.booking.walkin} target="_blank" rel="noopener">{c.ctaWalkin}</a>
+            <a class="cta primary" style="background:var(--ink);color:var(--paper)" href={`/${lang}${site.servicePage.consultation}`}>{c.ctaBook}</a>
+            <a class="cta ghost" style="border-color:var(--ink);color:var(--ink)" href={`/${lang}${site.servicePage.walkin}`}>{c.ctaWalkin}</a>
           </div>
         </div>
         <div class="et-hero-img reveal"><img src={heroImg} alt="Erstes Tattoo bei Usee Tattoo Berlin" /></div>
@@ -132,8 +132,8 @@ const c = {
         <h2 class="et-h2">{c.closeTitle}</h2>
         <p class="et-p">{c.close}</p>
         <div class="cta-row" style="flex-wrap:wrap;gap:16px">
-          <a class="cta primary" style="background:var(--ink);color:var(--paper)" href={site.booking.consultation} target="_blank" rel="noopener">{c.ctaBook}</a>
-          <a class="cta ghost" style="border-color:var(--ink);color:var(--ink)" href={site.booking.online} target="_blank" rel="noopener">{c.ctaOnline}</a>
+          <a class="cta primary" style="background:var(--ink);color:var(--paper)" href={`/${lang}${site.servicePage.consultation}`}>{c.ctaBook}</a>
+          <a class="cta ghost" style="border-color:var(--ink);color:var(--ink)" href={`/${lang}${site.servicePage.online}`}>{c.ctaOnline}</a>
         </div>
         <p class="et-wa"><a href={site.whatsapp} target="_blank" rel="noopener">{c.ctaWa}</a></p>
         <p class="et-review">{c.reviewNote}</p>
