@@ -1,5 +1,6 @@
 // GENERATED from Inbox file "Usee-Tattoo_Datenschutz_Abschnitte-6-19_DE-EN_Entwurf-2026-11-16 (ND-406)",
 // approved by niloo 16.11.2026 (ND-423 / ND-426). Sections 6-19; sections 1-5 stay in datenschutz.astro.
+// Section 20 (gift cards) added 16.12.2026, text approved by the studio via Hossein.
 // [X] retention = 2 months (GA4 setting, DEV-BROWSER 16.11.2026). Do not edit wording without a new approved text.
 export const privacySections = {
   "de": [
@@ -107,6 +108,14 @@ export const privacySections = {
       "body": [
         "Diese Website nutzt aus Sicherheitsgründen eine SSL-/TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennst du am „https://“ in der Adresszeile deines Browsers."
       ]
+    },
+    {
+      "h": "20. Gutscheine",
+      "body": [
+        "Wenn du einen Gutschein online kaufst, verarbeiten wir deinen Namen, deine E-Mail-Adresse, bei einer gedruckten Karte die Lieferadresse sowie optional Name, E-Mail-Adresse und eine Nachricht für die beschenkte Person, um den Kauf abzuwickeln, den Gutschein zu versenden und ihn später einzulösen (Art. 6 Abs. 1 lit. b DSGVO).",
+        "Die Zahlung wickelt PayPal (Europe) S.à r.l. et Cie, S.C.A., 22-24 Boulevard Royal, 2449 Luxemburg ab; dabei gelten die Datenschutzhinweise von PayPal. Gutschein-E-Mails versenden wir über den E-Mail-Dienst Resend (USA). Resend ist nach dem EU-US Data Privacy Framework zertifiziert; zusätzlich gelten Standardvertragsklauseln.",
+        "Gutschein- und Kaufdaten bewahren wir wegen handels- und steuerrechtlicher Pflichten bis zu 10 Jahre auf (§ 147 AO, § 257 HGB)."
+      ]
     }
   ],
   "en": [
@@ -213,6 +222,14 @@ export const privacySections = {
       "h": "19. SSL/TLS encryption",
       "body": [
         "For security reasons, this website uses SSL/TLS encryption. You can recognise an encrypted connection by “https://” in your browser’s address bar."
+      ]
+    },
+    {
+      "h": "20. Gift cards",
+      "body": [
+        "When you buy a gift card online, we process your name, your email address, for a printed card the delivery address, and optionally the name, email address and a message for the recipient, to complete the purchase, send the gift card and redeem it later (Art. 6(1)(b) GDPR).",
+        "Payment is handled by PayPal (Europe) S.à r.l. et Cie, S.C.A., 22-24 Boulevard Royal, 2449 Luxembourg; PayPal's privacy notice applies. Gift card emails are sent via the email service Resend (USA). Resend is certified under the EU-US Data Privacy Framework; standard contractual clauses apply in addition.",
+        "Gift card and purchase data are kept for up to 10 years due to commercial and tax law obligations (§ 147 AO, § 257 HGB)."
       ]
     }
   ]
