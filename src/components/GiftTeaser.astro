@@ -27,6 +27,8 @@ const cta = lang === 'de' ? 'Gutschein ansehen' : 'See the gift card';
       var el = document.getElementById('gcTeaser'); if (!el) return;
       var path = location.pathname;
       if (/\/(gift-cards|consultation|studio|privacy|imprint|datenschutz|impressum)(\/|$)/.test(path) || /^\/g\//.test(path)) return;
+      // The homepage has its own gift card band while a seasonal design is on: no teaser on top of it.
+      if (document.querySelector('#gcBand .gcb:not([hidden])')) return;
       var q = new URLSearchParams(location.search).get('giftteaser');
       var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
       var it = null, end = '';
