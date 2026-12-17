@@ -1,0 +1,75 @@
+---
+// Homepage band for gift cards, directly under the hero. It is there only while a
+// seasonal gift card design is on (dates from server/giftcards/config.js, Berlin time)
+// and disappears by itself afterwards. Preview: /de/?giftteaser=<design id>
+import GiftCardVisual from './GiftCardVisual.astro';
+import { GC } from '../../server/giftcards/config.js';
+const { lang = 'de' } = Astro.props;
+const de = lang === 'de';
+const eur = (n) => (de ? `${n} €` : `€${n}`);
+const dmy = (iso) => { const [y, m, d] = iso.split('-'); return de ? `${d}.${m}.` : `${Number(d)}/${Number(m)}`; };
+const items = GC.designs.filter((d) => !d.always && d.windows && d.teaser);
+const r = [...GC.bonus.rules].sort((a, b) => a.min - b.min)[0];
+const bonus = de
+  ? `Bis ${dmy(GC.bonus.activeUntil)}: ab ${eur(r.min)} bekommst du ${eur(r.bonus)} Guthaben für dich dazu.`
+  : `Until ${dmy(GC.bonus.activeUntil)}: from ${eur(r.min)} you get ${eur(r.bonus)} credit for yourself on top.`;
+const href = `/${lang}/gift-cards/`;
+---
+<div id="gcBand">
+  {items.map((d) => (
+    <section class="gcb" data-id={d.id} data-windows={JSON.stringify(d.windows)} hidden>
+      <div class="wrap gcb-in">
+        <a class="gcb-card" href={href} tabindex="-1" aria-hidden="true"><GiftCardVisual design={d} amount={eur(100)} lang={lang} /></a>
+        <div class="gcb-txt">
+          <div class="gcb-k">{d.name[lang]}</div>
+          <h2>{de ? 'Tattoo-Gutschein verschenken' : 'Give a tattoo gift card'}</h2>
+          <p>{d.teaser[lang]}</p>
+          <p class="gcb-bonus" data-from={GC.bonus.activeFrom} data-until={GC.bonus.activeUntil} hidden>{bonus}</p>
+          <div class="cta-row"><a class="cta primary gcb-cta" href={href}>{de ? 'Gutschein kaufen' : 'Buy a gift card'}</a></div>
+        </div>
+      </div>
+    </section>
+  ))}
+</div>
+<script is:inline>
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search).get('giftteaser');
+      var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+      var list = document.querySelectorAll('#gcBand .gcb');
+      for (var i = 0; i < list.length; i++) {
+        var s = list[i], w = JSON.parse(s.getAttribute('data-windows')), on = false;
+        for (var j = 0; j < w.length; j++) if (q ? s.getAttribute('data-id') === q : (today >= w[j][0] && today <= w[j][1])) on = true;
+        if (!on) continue;
+        s.hidden = false;
+        var b = s.querySelector('.gcb-bonus');
+        if (b && today >= b.getAttribute('data-from') && today <= b.getAttribute('data-until')) b.hidden = false;
+        s.querySelector('.gcb-cta').addEventListener('click', function () { try { window.dataLayer.push({ event: 'gift_band', band_action: 'click' }); } catch (e) {} });
+        break;
+      }
+    } catch (e) {}
+  })();
+</script>
+<style is:global>
+  .gcb{background:var(--paper-2);border-bottom:1px solid var(--line);padding:54px 0}
+  .gcb[hidden]{display:none}
+  .gcb-in{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:64px;align-items:center}
+  .gcb-card{display:block;transition:transform .6s var(--ease)}
+  .gcb-card:hover{transform:translateY(-4px)}
+  .gcb-txt h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1.1;margin:10px 0 16px}
+  .gcb-txt p{max-width:520px;color:var(--ink-soft);margin:0 0 8px}
+  .gcb-txt .gcb-bonus{color:var(--bronze-dk);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px}
+  .gcb-txt .gcb-bonus[hidden]{display:none}
+  .gcb-txt .cta-row{margin-top:24px}
+  .gcb-k{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--bronze-dk)}
+  .gcb-k::before{content:"";width:22px;height:1px;background:var(--bronze);flex:none}
+  .gcb .cta.gcb-cta{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .gcb .cta.gcb-cta:hover{background:var(--bronze-dk);border-color:var(--bronze-dk)}
+  @media(max-width:800px){
+    .gcb{padding:34px 0 38px}
+    .gcb-in{grid-template-columns:1fr;gap:22px}
+    .gcb-card{max-width:250px}
+    .gcb-txt h2{margin:8px 0 12px}
+    .gcb-txt .cta-row{margin-top:18px}
+  }
+</style>
