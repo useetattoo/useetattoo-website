@@ -11,7 +11,7 @@
 
 // Set this once the online gift card shop is live (e.g. '/gutscheine/'); until then the
 // gift card buttons point to the contact page and say gift cards are available in the studio.
-export const GIFT_URL = null;
+export const GIFT_URL = '/de/gift-cards/';
 
 export const BOOK_URL = 'https://book.useetattoo.com/Consultation';
 export const CONSULT_URL = 'https://book.useetattoo.com/online-consultation';

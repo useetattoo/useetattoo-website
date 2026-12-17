@@ -37,6 +37,9 @@ export const GC = {
   //                       left. inkTop / inkBottom: 'light' or 'dark' text for those spots.
   //                       narrow: true = little room for the names (Classic).
   //   layout 'plain'      older artwork: name + amount bottom left (Christmas 2026).
+  //   teaser              one line for the small corner teaser that shows site-wide while a
+  //                       seasonal design is on (src/components/GiftTeaser.astro). No teaser
+  //                       text = no teaser for that design.
   // While a seasonal design is on, it is the one selected first; otherwise Classic.
   designs: [
     { id: 'classic', name: { de: 'Classic', en: 'Classic' }, image: '/images/giftcards/design-classic.jpg',
@@ -44,13 +47,17 @@ export const GC = {
     { id: 'birthday', name: { de: 'Geburtstag', en: 'Birthday' }, image: '/images/giftcards/design-birthday.jpg',
       layout: 'voucher', inkTop: 'dark', inkBottom: 'dark', always: true },
     { id: 'christmas-2026', name: { de: 'Christmas Edition', en: 'Christmas Edition' }, image: '/images/giftcards/edition-christmas-2026.jpg',
-      layout: 'plain', windows: [['2026-11-24', '2026-12-31']] },
+      layout: 'plain', windows: [['2026-11-24', '2026-12-31']],
+      teaser: { de: 'Noch kein Geschenk? Ein Gutschein per E-Mail, in wenigen Minuten da.', en: 'Still need a gift? A gift card by email, there in minutes.' } },
     { id: 'valentine', name: { de: 'Valentinstag', en: "Valentine's Day" }, image: '/images/giftcards/design-valentine.jpg',
-      layout: 'voucher', inkTop: 'light', inkBottom: 'light', windows: [['2027-01-20', '2027-02-14']] },
+      layout: 'voucher', inkTop: 'light', inkBottom: 'light', windows: [['2027-01-20', '2027-02-14']],
+      teaser: { de: 'Zum Valentinstag: ein Gutschein für Tattoo oder Piercing.', en: "For Valentine's Day: a gift card for a tattoo or piercing." } },
     { id: 'mother', name: { de: 'Muttertag', en: "Mother's Day" }, image: '/images/giftcards/design-mother.jpg',
-      layout: 'voucher', inkTop: 'light', inkBottom: 'light', windows: [['2027-04-15', '2027-05-09']] },
+      layout: 'voucher', inkTop: 'light', inkBottom: 'light', windows: [['2027-04-15', '2027-05-09']],
+      teaser: { de: 'Zum Muttertag: ein Gutschein für Tattoo oder Piercing.', en: "For Mother's Day: a gift card for a tattoo or piercing." } },
     { id: 'father', name: { de: 'Vatertag', en: "Father's Day" }, image: '/images/giftcards/design-father.jpg',
-      layout: 'voucher', inkTop: 'light', inkBottom: 'light', windows: [['2027-04-15', '2027-05-06']] },
+      layout: 'voucher', inkTop: 'light', inkBottom: 'light', windows: [['2027-04-15', '2027-05-06']],
+      teaser: { de: 'Zum Vatertag: ein Gutschein für Tattoo oder Piercing.', en: "For Father's Day: a gift card for a tattoo or piercing." } },
   ],
   // The design used where nobody picks one (blank printed cards, studio sales).
   get edition() { return defaultDesign(); },
