@@ -126,6 +126,12 @@ body.menu-open .backdrop{opacity:1;pointer-events:auto}
 .sec-head a{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);
   text-decoration:none;white-space:nowrap;transition:color .4s}
 .sec-head a:hover{color:var(--bronze)}
+/* phones: the title keeps its room; a link that does not fit beside it goes on its own line below */
+@media(max-width:700px){
+  .sec-head{flex-wrap:wrap;row-gap:10px}
+  .sec-head h2{flex:1 1 40%}
+  .sec-head a{flex:none}
+}
 
 /* artists */
 .artists{background:var(--paper-2)}
