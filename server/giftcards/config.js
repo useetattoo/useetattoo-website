@@ -8,7 +8,7 @@ export const GC = {
   // Preset amounts shown as buttons on the shop page.
   amounts: [50, 100, 150, 200, 300],
   // Free amount the buyer can type in.
-  customMin: 25,
+  customMin: 50,
   customMax: 2000,
 
   // Purchased value is valid 3 years, until 31 Dec of (year of purchase + 3)

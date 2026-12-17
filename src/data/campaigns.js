@@ -46,7 +46,7 @@ export const campaigns = [
     },
     details: [
       { label: { de: 'Couples Flash Day', en: 'Couples Flash Day' }, title: { de: 'Sa 13.02.2027', en: 'Sat 13 Feb 2027' }, text: { de: 'Kleine Partner-Motive ab 100 € pro Person.', en: 'Small matching designs from €100 per person.' } },
-      { label: { de: 'Gutschein', en: 'Gift card' }, title: { de: 'Valentins-Edition', en: "Valentine's edition" }, text: { de: 'Gutscheine ab 25 €, für Tattoos und Piercings.', en: 'Gift cards from €25, for tattoos and piercings.' } },
+      { label: { de: 'Gutschein', en: 'Gift card' }, title: { de: 'Valentins-Edition', en: "Valentine's edition" }, text: { de: 'Gutscheine ab 50 €, für Tattoos und Piercings.', en: 'Gift cards from €50, for tattoos and piercings.' } },
     ],
     ctas: ['book', 'gift'],
     banner: { de: 'Valentinstag: Partner-Tattoos zu zweit, 10 % mit Code LOVEINK27.', en: "Valentine's: matching tattoos for two, 10% off with code LOVEINK27." },
@@ -80,7 +80,7 @@ export const campaigns = [
     },
     details: [
       { label: { de: 'Family Flash Day', en: 'Family Flash Day' }, title: { de: 'Sa 08.05.2027', en: 'Sat 8 May 2027' }, text: { de: 'Passende Motive für die Familie, ab 18 Jahren.', en: 'Matching family designs, 18+ only.' } },
-      { label: { de: 'Gutschein', en: 'Gift card' }, title: { de: 'Für Mama · Für Papa', en: 'For Mum · For Dad' }, text: { de: 'Ab 25 €, für Tattoos und Piercings.', en: 'From €25, for tattoos and piercings.' } },
+      { label: { de: 'Gutschein', en: 'Gift card' }, title: { de: 'Für Mama · Für Papa', en: 'For Mum · For Dad' }, text: { de: 'Ab 50 €, für Tattoos und Piercings.', en: 'From €50, for tattoos and piercings.' } },
     ],
     ctas: ['gift', 'book'],
     banner: { de: 'Vatertag & Muttertag: Gutscheine für Mama und Papa, Family Flash Day am 08.05.', en: "Father's & Mother's Day: gift cards for mum and dad, Family Flash Day on 8 May." },
@@ -148,7 +148,7 @@ export const campaigns = [
     },
     details: [
       { label: { de: 'Nur', en: 'Only' }, title: { de: '26.-29.11.2027', en: '26-29 Nov 2027' }, text: { de: 'Freitag bis Montag', en: 'Friday to Monday' } },
-      { label: { de: 'Gutschein', en: 'Gift card' }, title: { de: 'ab 25 €', en: 'from €25' }, text: { de: 'Für Tattoos und Piercings.', en: 'For tattoos and piercings.' } },
+      { label: { de: 'Gutschein', en: 'Gift card' }, title: { de: 'ab 50 €', en: 'from €50' }, text: { de: 'Für Tattoos und Piercings.', en: 'For tattoos and piercings.' } },
     ],
     ctas: ['gift'],
     banner: { de: 'Black Friday: 20 € extra auf Gutscheine ab 100 €, nur 26.-29.11.', en: 'Black Friday: €20 extra on gift cards of €100+, 26-29 Nov only.' },
@@ -157,7 +157,7 @@ export const campaigns = [
     slug: 'weihnachten', start: '2027-11-30', end: '2027-12-31', theme: 'light', accent: '#6E1E2B',
     eyebrow: { de: 'Weihnachten 2027', en: 'Christmas 2027' },
     title: { de: 'Verschenke Kunst.', en: 'Give art this Christmas.' },
-    sub: { de: 'Gutscheine für Tattoos und Piercings, ab 25 €.', en: 'Gift cards for tattoos and piercings, from €25.' },
+    sub: { de: 'Gutscheine für Tattoos und Piercings, ab 50 €.', en: 'Gift cards for tattoos and piercings, from €50.' },
     offer: {
       label: { de: 'Bonus', en: 'Bonus' }, code: null,
       de: 'Ab 100 € Gutscheinwert: 15 € Bonus geschenkt.', en: 'Gift card of €100 or more: get a €15 bonus voucher.',
@@ -168,7 +168,7 @@ export const campaigns = [
       { label: { de: 'Code MERRYINK27', en: 'Code MERRYINK27' }, title: { de: '−10 %', en: '−10%' }, text: { de: 'Im Dezember buchen, im Januar oder Februar stechen lassen.', en: 'Book in December for an appointment in January or February.' } },
     ],
     ctas: ['gift', 'book'],
-    banner: { de: 'Verschenke Kunst: Gutscheine ab 25 €, ab 100 € gibt es 15 € Bonus.', en: 'Give art: gift cards from €25, €15 bonus on €100 or more.' },
+    banner: { de: 'Verschenke Kunst: Gutscheine ab 50 €, ab 100 € gibt es 15 € Bonus.', en: 'Give art: gift cards from €50, €15 bonus on €100 or more.' },
   },
 ];
 
