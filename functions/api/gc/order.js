@@ -1,5 +1,5 @@
 // POST /api/gc/order — validate the form, store the order, create the PayPal order.
-import { GC, bonusFor, validAmount } from '../../../server/giftcards/config.js';
+import { GC, bonusFor, validAmount, designById, designActive, defaultDesign } from '../../../server/giftcards/config.js';
 import { json, bad, body, handle, db, uuid, now, str, isEmail } from '../../../server/giftcards/util.js';
 import { createOrder, isEnabled } from '../../../server/giftcards/paypal.js';
 
@@ -46,6 +46,10 @@ export const onRequestPost = handle(async ({ request, env }) => {
     if (!GC.shipCountries.includes(o.ship_country)) return bad('shipCountry');
   }
 
+  // The design the buyer picked; one day of grace after a seasonal design ends.
+  const picked = designById(str(b.design, 40));
+  const design = b.design && picked.id === b.design && designActive(picked, new Date(), 1) ? picked : defaultDesign();
+
   const DB = await db(env);
   const paypalId = await createOrder(env, {
     orderId: o.id,
@@ -55,7 +59,7 @@ export const onRequestPost = handle(async ({ request, env }) => {
   await DB.prepare(`INSERT INTO gc_orders (id, paypal_id, status, format, amount, shipping, bonus, edition, lang, buyer_name, buyer_email,
       recipient_name, recipient_email, message, deliver_at, ship_name, ship_street, ship_zip, ship_city, ship_country, created_at)
       VALUES (?, ?, 'created', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-    .bind(o.id, paypalId, format, o.amount, o.shipping, o.bonus, GC.edition.id, lang, o.buyer_name, o.buyer_email,
+    .bind(o.id, paypalId, format, o.amount, o.shipping, o.bonus, design.id, lang, o.buyer_name, o.buyer_email,
       o.recipient_name, o.recipient_email, o.message, o.deliver_at, o.ship_name, o.ship_street, o.ship_zip, o.ship_city, o.ship_country, now())
     .run();
   return json({ ok: true, orderId: o.id, paypalId });

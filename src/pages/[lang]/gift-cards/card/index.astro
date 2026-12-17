@@ -49,7 +49,7 @@ const c = {
   <section class="gcp">
     <div class="wrap gcp-grid">
       <div class="gcp-card">
-        <GiftCardVisual id="gcp-visual" image={GC.edition.image} edition={GC.edition.name[lang]} amount="" plain={GC.edition.plain} />
+        <GiftCardVisual id="gcp-visual" design={{ layout: 'voucher', image: '' }} amount="" lang={lang} />
         <div class="gcp-qr" id="gcp-qr" hidden></div>
       </div>
       <div class="gcp-txt">
@@ -100,7 +100,7 @@ const c = {
     .gcp-note{font-size:13px;color:#8f887c;margin-top:14px}
     @media(max-width:960px){.gcp{padding:30px 0 80px}.gcp-grid{grid-template-columns:1fr;gap:36px}.gcp-card{position:static}}
   </style>
-  <script is:inline define:vars={{ S: c, LANG: lang }}>
+  <script is:inline define:vars={{ S: c, LANG: lang, DESIGNS: GC.designs.map(({ id, image, layout, inkTop, inkBottom, narrow }) => ({ id, image, layout, inkTop, inkBottom, narrow })) }}>
   (function () {
     const $ = (id) => document.getElementById(id);
     const code = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -114,8 +114,15 @@ const c = {
       const pretty = k.code.slice(0, 5) + '-' + k.code.slice(5);
       $('gcp-code').textContent = pretty;
       if (k.status === 'inactive') { fail(S.inactive.split('.')[0] + '.'); $('gcp-msg').textContent = S.inactive; return; }
+      // every card keeps the design it was bought with
+      const d = DESIGNS.find((x) => x.id === k.edition) || DESIGNS[0];
+      v.style.setProperty('--art', "url('" + d.image + "')");
+      v.classList.remove('gcv-plain', 'gcv-voucher'); v.classList.add('gcv-' + d.layout);
+      v.dataset.inkTop = d.inkTop || 'light'; v.dataset.inkBottom = d.inkBottom || 'light';
+      if (d.narrow) v.dataset.narrow = '1'; else delete v.dataset.narrow;
       v.querySelector('[data-gc-amount]').textContent = fmt(k.balance);
-      if (k.recipient) v.querySelector('[data-gc-name]').textContent = S.hello.replace('{n}', k.recipient);
+      v.querySelector('[data-gc-name]').textContent = k.recipient || '';
+      v.querySelector('[data-gc-from]').textContent = k.from || '';
       $('gcp-h1').textContent = k.recipient ? S.hello.replace('{n}', k.recipient) : (LANG === 'de' ? 'Dein Gutschein' : 'Your gift card');
       if (k.message) { $('gcp-note').textContent = (LANG === 'de' ? '„' : '“') + k.message + (LANG === 'de' ? '“' : '”'); $('gcp-note').hidden = false; }
       $('gcp-bal').textContent = fmt(k.balance);

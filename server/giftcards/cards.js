@@ -19,7 +19,7 @@ export async function issueDigital(DB, f) {
   await DB.prepare(`INSERT INTO gc_cards (code, status, format, edition, source, initial_value, balance, is_bonus, bonus_of, expires_at, lang,
       order_id, buyer_name, buyer_email, recipient_name, message, sold_by, note, created_at, activated_at)
       VALUES (?, 'active', 'digital', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-    .bind(code, GC.edition.id, f.source, f.amount, f.amount, f.isBonus ? 1 : 0, f.bonusOf || null, expires, f.lang || 'de',
+    .bind(code, f.edition || GC.edition.id, f.source, f.amount, f.amount, f.isBonus ? 1 : 0, f.bonusOf || null, expires, f.lang || 'de',
       f.orderId || null, f.buyerName || null, f.buyerEmail || null, f.recipientName || null, f.message || null,
       f.staff || null, f.note || null, t, t)
     .run();
@@ -64,6 +64,7 @@ export function publicView(card) {
     expires: card.expires_at,
     isBonus: !!card.is_bonus,
     recipient: card.recipient_name ? card.recipient_name.split(' ')[0] : null,
+    from: card.is_bonus ? 'Usee Tattoo' : card.buyer_name ? card.buyer_name.split(' ')[0] : null,
     message: card.message || null,
     lang: card.lang,
   };

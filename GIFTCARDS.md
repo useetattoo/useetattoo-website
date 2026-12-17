@@ -12,7 +12,7 @@ Online + printed gift cards with one shared ledger. Every card has its own code 
 | `/studio/admin/` | management | numbers, activity log, search/block cards, staff PINs, print batches, CSV export (noindex) |
 | `/studio/print/?id=BATCH` | management | A6 card backs with unique QR codes → "Save as PDF" → print shop |
 
-Settings (amounts, bonus offer, edition, staff names, studio email): `server/giftcards/config.js`.
+Settings (amounts, bonus offer, designs, staff names, studio email): `server/giftcards/config.js`.
 API: `functions/api/gc/*` (Cloudflare Pages Functions). Shared code: `server/giftcards/*`.
 
 ## Setup status (16.12.2026)
@@ -81,3 +81,20 @@ npm run build
 cp .dev.vars.example .dev.vars   # GC_PAYPAL_ENV=mock, GC_EMAIL_MODE=mock
 npx wrangler pages dev dist --d1 GC_DB=local-gc
 ```
+
+## Card designs
+
+The buyer picks a design in the shop. Every card keeps the design it was bought with
+(column `edition` on the card), on the card page and in the gift email.
+
+- List and dates: `designs` in `server/giftcards/config.js`. `always: true` = on all year
+  (Classic, Birthday). `windows` = on only between those dates, Berlin time. Add next
+  year's dates there; nothing else has to change. While a seasonal design is on, it is
+  selected first.
+- Artwork: `public/images/giftcards/design-<id>.jpg`, 1600 x 1135 px (A6 landscape,
+  148:105), WITHOUT the For / From lines. The site writes the amount under "GIFT VOUCHER"
+  and the two names bottom left (`src/components/GiftCardVisual.astro`).
+- Print masters (154 x 111 mm with 3 mm bleed, with For / From lines) are kept by the
+  studio, not in this repository.
+- A design must never be removed from the list while cards with its id exist: take it off
+  the shop by closing its date window instead.

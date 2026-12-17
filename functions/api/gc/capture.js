@@ -1,5 +1,5 @@
 // POST /api/gc/capture — after PayPal approval: capture payment, issue cards, send emails.
-import { GC } from '../../../server/giftcards/config.js';
+import { GC, designById } from '../../../server/giftcards/config.js';
 import { json, bad, body, handle, db, now } from '../../../server/giftcards/util.js';
 import { captureOrder } from '../../../server/giftcards/paypal.js';
 import { issueDigital, getCard } from '../../../server/giftcards/cards.js';
@@ -30,13 +30,14 @@ export const onRequestPost = handle(async ({ request, env }) => {
   await DB.prepare("UPDATE gc_orders SET status='paid', paid_at=? WHERE id=?").bind(now(), o.id).run();
 
   const site = env.GC_SITE_URL || GC.siteUrl;
-  const imageUrl = site + GC.edition.image;
-  const editionName = GC.edition.name[o.lang] || GC.edition.name.de;
+  const design = designById(o.edition);
+  const imageUrl = site + design.image;
+  const editionName = design.name[o.lang] || design.name.de;
 
   let card = null;
   if (o.format === 'digital') {
     card = await issueDigital(DB, {
-      source: 'web', amount: o.amount, lang: o.lang, orderId: o.id, buyerName: o.buyer_name, buyerEmail: o.buyer_email,
+      source: 'web', edition: design.id, amount: o.amount, lang: o.lang, orderId: o.id, buyerName: o.buyer_name, buyerEmail: o.buyer_email,
       recipientName: o.recipient_name, message: o.message,
     });
     const toRecipient = !!o.recipient_email;
@@ -51,7 +52,7 @@ export const onRequestPost = handle(async ({ request, env }) => {
   let bonusCard = null;
   if (o.bonus > 0) {
     bonusCard = await issueDigital(DB, {
-      source: 'bonus', isBonus: true, bonusOf: card?.code || `ORDER-${o.id.slice(0, 8)}`, amount: o.bonus, lang: o.lang,
+      source: 'bonus', edition: design.id, isBonus: true, bonusOf: card?.code || `ORDER-${o.id.slice(0, 8)}`, amount: o.bonus, lang: o.lang,
       orderId: o.id, buyerName: o.buyer_name, buyerEmail: o.buyer_email, recipientName: o.buyer_name,
     });
   }

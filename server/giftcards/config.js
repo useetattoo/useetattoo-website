@@ -1,4 +1,4 @@
-// Gift card settings — the ONE place to change amounts, offers and editions.
+// Gift card settings — the ONE place to change amounts, offers and designs.
 // Everything here is public business logic (no secrets). Secrets live in
 // Cloudflare Pages environment variables, see GIFTCARDS.md.
 
@@ -27,16 +27,33 @@ export const GC = {
   // (email provider limit is 30 days).
   maxDeliveryDays: 29,
 
-  // Current edition — shown on the shop page, card page and gift email.
-  // image: the studio's own card front (A6 landscape, 148:105).
-  // plain: true = the artwork already carries the brand, so only the name and
-  // amount are laid over it (bottom left).
-  edition: {
-    id: 'christmas-2026',
-    name: { de: 'Christmas Edition', en: 'Christmas Edition' },
-    image: '/images/giftcards/edition-christmas-2026.jpg',
-    plain: true,
-  },
+  // Card designs (fronts). The buyer picks one in the shop; every card keeps the
+  // design it was bought with (stored on the card as `edition`).
+  //   always: true        on the shop all year (Classic, Birthday)
+  //   windows: [[a, b]]   on the shop only between these dates (inclusive, Berlin time).
+  //                       Add next year's dates here; nothing else has to change.
+  //   layout 'voucher'    the studio's voucher fronts, A6 landscape (148:105). The site
+  //                       writes the amount under "GIFT VOUCHER" and the two names bottom
+  //                       left. inkTop / inkBottom: 'light' or 'dark' text for those spots.
+  //                       narrow: true = little room for the names (Classic).
+  //   layout 'plain'      older artwork: name + amount bottom left (Christmas 2026).
+  // While a seasonal design is on, it is the one selected first; otherwise Classic.
+  designs: [
+    { id: 'classic', name: { de: 'Classic', en: 'Classic' }, image: '/images/giftcards/design-classic.jpg',
+      layout: 'voucher', inkTop: 'light', inkBottom: 'dark', narrow: true, always: true },
+    { id: 'birthday', name: { de: 'Geburtstag', en: 'Birthday' }, image: '/images/giftcards/design-birthday.jpg',
+      layout: 'voucher', inkTop: 'dark', inkBottom: 'dark', always: true },
+    { id: 'christmas-2026', name: { de: 'Christmas Edition', en: 'Christmas Edition' }, image: '/images/giftcards/edition-christmas-2026.jpg',
+      layout: 'plain', windows: [['2026-11-24', '2026-12-31']] },
+    { id: 'valentine', name: { de: 'Valentinstag', en: "Valentine's Day" }, image: '/images/giftcards/design-valentine.jpg',
+      layout: 'voucher', inkTop: 'light', inkBottom: 'light', windows: [['2027-01-20', '2027-02-14']] },
+    { id: 'mother', name: { de: 'Muttertag', en: "Mother's Day" }, image: '/images/giftcards/design-mother.jpg',
+      layout: 'voucher', inkTop: 'light', inkBottom: 'light', windows: [['2027-04-15', '2027-05-09']] },
+    { id: 'father', name: { de: 'Vatertag', en: "Father's Day" }, image: '/images/giftcards/design-father.jpg',
+      layout: 'voucher', inkTop: 'light', inkBottom: 'light', windows: [['2027-04-15', '2027-05-06']] },
+  ],
+  // The design used where nobody picks one (blank printed cards, studio sales).
+  get edition() { return defaultDesign(); },
 
   // "Gift for the giver" offer: buying at least `min` gives the BUYER a separate
   // bonus card of `bonus`. Highest matching rule wins. Bonus credit is free, so it
@@ -59,6 +76,27 @@ export const GC = {
   studioEmail: 'info@useetattoo.com',
   siteUrl: 'https://useetattoo.com',
 };
+
+const berlinDay = (now = new Date()) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(now);
+
+// graceDays keeps a design valid a little past its last day, for buyers who had the page open.
+export function designActive(d, now = new Date(), graceDays = 0) {
+  if (d.always) return true;
+  const day = berlinDay(now);
+  const early = berlinDay(new Date(now.getTime() - graceDays * 864e5));
+  return (d.windows || []).some(([a, b]) => day >= a && early <= b);
+}
+// Seasonal designs first, then the all-year ones.
+export function activeDesigns(now = new Date()) {
+  const on = GC.designs.filter((d) => designActive(d, now));
+  return [...on.filter((d) => !d.always), ...on.filter((d) => d.always)];
+}
+export function defaultDesign(now = new Date()) {
+  return activeDesigns(now)[0] || GC.designs[0];
+}
+export function designById(id) {
+  return GC.designs.find((d) => d.id === id) || GC.designs[0];
+}
 
 export function bonusFor(amount, now = new Date()) {
   const b = GC.bonus;
