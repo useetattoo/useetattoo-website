@@ -72,28 +72,35 @@ const cta = lang === 'de' ? 'Gutschein ansehen' : 'See the gift card';
   })();
 </script>
 <style is:global>
-  .gct{position:fixed;left:20px;bottom:20px;z-index:79;width:292px;background:var(--paper);color:var(--ink);border:1px solid var(--line);
-    box-shadow:0 14px 40px rgba(14,13,13,.22);transform:translateY(14px);opacity:0;transition:transform .7s var(--ease),opacity .7s var(--ease)}
+  .gct{position:fixed;left:20px;bottom:20px;z-index:79;width:234px;background:#0e0d0d;color:#f4f1ea;border:1px solid rgba(165,138,95,.55);
+    box-shadow:0 16px 40px rgba(0,0,0,.38);transform:translateY(14px);opacity:0;transition:transform .7s var(--ease),opacity .7s var(--ease)}
   .gct[hidden]{display:none}
   .gct.on{transform:none;opacity:1}
-  .gct-link{display:block;color:inherit;text-decoration:none;padding:10px 10px 16px}
-  .gct-img{display:block;aspect-ratio:148/105;background:#0e0d0d center/cover no-repeat}
-  .gct-txt{display:block;padding:0 4px}
-  .gct-k{display:block;margin-top:13px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--bronze-dk)}
-  .gct-t{display:block;margin-top:6px;font-family:'Cormorant Garamond',serif;font-size:20px;line-height:1.25}
-  .gct-cta{display:inline-block;margin-top:12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
-  .gct-x{position:absolute;top:16px;right:16px;width:28px;height:28px;border:0;border-radius:50%;background:rgba(14,13,13,.6);color:#fff;cursor:pointer;
-    display:flex;align-items:center;justify-content:center}
-  .gct-x:hover{background:rgba(14,13,13,.85)}
+  .gct-link{display:block;color:inherit;text-decoration:none;padding:8px 8px 15px}
+  /* thin frame in the text colour, so dark designs do not melt into the black card */
+  .gct-img{display:block;aspect-ratio:148/105;background:#1a1818 center/cover no-repeat;border:1px solid rgba(244,241,234,.78);transition:opacity .4s var(--ease)}
+  .gct-link:hover .gct-img{opacity:.88}
+  .gct-txt{display:block;padding:0 6px}
+  .gct-k{display:flex;align-items:center;gap:8px;margin-top:13px;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#c9b48c}
+  .gct-k::before{content:"";width:14px;height:1px;background:#a58a5f;flex:none}
+  .gct-t{display:block;margin-top:7px;font-family:'Cormorant Garamond',serif;font-size:17px;line-height:1.28;color:#f4f1ea}
+  .gct-cta{display:inline-block;margin-top:12px;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:#f4f1ea;border-bottom:1px solid #a58a5f;padding-bottom:3px;
+    transition:color .3s var(--ease)}
+  .gct-link:hover .gct-cta{color:#dcccb0}
+  .gct-x{position:absolute;top:13px;right:13px;width:24px;height:24px;border:0;border-radius:50%;background:rgba(14,13,13,.62);color:#f4f1ea;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;transition:background .3s var(--ease)}
+  .gct-x svg{width:11px;height:11px}
+  .gct-x:hover{background:rgba(14,13,13,.9)}
   @media(max-width:700px){
     .gct{left:12px;right:84px;bottom:16px;width:auto}
-    .gct-link{display:flex;gap:12px;align-items:center;padding:8px 38px 8px 8px}
-    .gct-img{width:78px;flex:none}
+    .gct-link{display:flex;gap:11px;align-items:center;padding:7px 34px 7px 7px}
+    .gct-img{width:66px;flex:none}
     .gct-txt{padding:0;min-width:0}
-    .gct-k{margin-top:0;font-size:9.5px}
-    .gct-t{font-size:15px;line-height:1.2;margin-top:3px}
+    .gct-k{margin-top:0;font-size:8.5px}
+    .gct-k::before{display:none}
+    .gct-t{font-size:14px;line-height:1.2;margin-top:3px}
     .gct-cta{display:none}
-    .gct-x{top:50%;right:6px;transform:translateY(-50%);background:transparent;color:var(--ink)}
+    .gct-x{top:50%;right:5px;transform:translateY(-50%);background:transparent}
     .gct-x:hover{background:transparent}
   }
   @media(prefers-reduced-motion:reduce){.gct{transition:none}}
