@@ -1,38 +1,45 @@
 ---
-// The gift card as it looks on screen: edition artwork + studio mark + value.
-// Text inside is filled/updated by page scripts through the data-gc-* hooks.
-// plain: artwork that already carries the brand; only name + amount are laid over it.
-const { image, edition, amount = '', name = '', id = '', plain = false } = Astro.props;
+// The gift card as it looks on screen: the design's artwork with the amount and the
+// names written over it. Page scripts fill the data-gc-* hooks and can switch the
+// design with the same classes / data attributes that are set here.
+//   layout 'voucher': amount under "GIFT VOUCHER" (top left), FOR / FROM bottom left
+//   layout 'plain':   amount + "für Name" bottom left (Christmas 2026 artwork)
+const { design, amount = '', name = '', from = '', id = '', lang = 'de' } = Astro.props;
 ---
-<div class={plain ? 'gcv gcv-plain' : 'gcv'} id={id || undefined} style={`--art:url('${image}')`}>
-  <div class="gcv-top">
-    <img class="gcv-logo" src="/images/brand/LOGO_white_TransparentBG.png" alt="" aria-hidden="true" />
-    <span class="gcv-brand">Usee<span>·</span>Tattoo</span>
-  </div>
-  <div class="gcv-bottom">
-    <div>
-      <div class="gcv-ed" data-gc-edition>{edition}</div>
-      <div class="gcv-for" data-gc-name>{name}</div>
-    </div>
-    <div class="gcv-amt" data-gc-amount>{amount}</div>
+<div class={`gcv gcv-${design.layout}`} id={id || undefined} data-ink-top={design.inkTop || 'light'} data-ink-bottom={design.inkBottom || 'light'}
+  data-narrow={design.narrow ? '1' : undefined} style={`--art:${design.image ? `url('${design.image}')` : 'none'}`}>
+  <div class="gcv-amt" data-gc-amount>{amount}</div>
+  <div class="gcv-names">
+    <div class="gcv-row"><span class="gcv-l">For</span><span class="gcv-pre">{lang === 'de' ? 'für' : 'for'}</span><span class="gcv-v" data-gc-name>{name}</span></div>
+    <div class="gcv-row gcv-from"><span class="gcv-l">From</span><span class="gcv-v" data-gc-from>{from}</span></div>
   </div>
 </div>
-<style>
-  .gcv{position:relative;aspect-ratio:148/105;width:100%;background:#0e0d0d var(--art) center/cover no-repeat;color:var(--paper);
-    padding:6% 7%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 60px -28px rgba(14,13,13,.55),0 2px 0 rgba(255,255,255,.04) inset;overflow:hidden}
-  .gcv::after{content:"";position:absolute;inset:3.2%;border:1px solid rgba(138,115,85,.45);pointer-events:none}
-  .gcv-top{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
-  .gcv-logo{width:clamp(18px,3.4vw,30px);height:auto;opacity:.92}
-  .gcv-brand{font-family:'Cormorant Garamond',serif;font-size:clamp(13px,1.9vw,19px);letter-spacing:.28em;text-transform:uppercase}
-  .gcv-brand span{color:var(--bronze)}
-  .gcv-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;position:relative;z-index:1}
-  .gcv-ed{font-size:clamp(9px,1.1vw,11px);letter-spacing:.3em;text-transform:uppercase;color:#dcccb0}
-  .gcv-for{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(16px,2.4vw,26px);color:#e8ddca;min-height:1.2em;margin-top:4px}
-  .gcv-amt{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(34px,6vw,64px);line-height:.9;white-space:nowrap}
-  .gcv-plain::after,.gcv-plain .gcv-ed{display:none}
-  .gcv-plain .gcv-top{visibility:hidden}
-  .gcv-plain .gcv-bottom{flex-direction:row-reverse;align-items:baseline;justify-content:flex-end;gap:14px;padding-right:16%}
-  .gcv-plain .gcv-for{margin:0;color:#f4f1ea;min-height:0;font-size:clamp(13px,1.7vw,20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .gcv-plain .gcv-bottom > div{min-width:0}
-  .gcv-plain .gcv-amt{font-size:clamp(30px,5vw,54px);color:#fff}
+<style is:global>
+  .gcv{position:relative;aspect-ratio:148/105;width:100%;background:#0e0d0d var(--art) center/cover no-repeat;color:#f4f1ea;container-type:inline-size;
+    box-shadow:0 30px 60px -28px rgba(14,13,13,.55);overflow:hidden}
+  .gcv-amt{position:absolute;font-family:'Cormorant Garamond',serif;white-space:nowrap;line-height:1}
+  .gcv-names{position:absolute}
+  .gcv-row{display:flex;align-items:baseline;white-space:nowrap}
+  .gcv-v{overflow:hidden;text-overflow:ellipsis}
+
+  /* voucher fronts */
+  .gcv-voucher .gcv-amt{left:5.7%;top:15.6%;font-size:26px;font-size:6.3cqw;font-weight:500}
+  .gcv-voucher .gcv-names{left:5.7%;bottom:8.4%;display:grid;gap:5px;gap:1.35cqw}
+  .gcv-voucher .gcv-l{font-family:'Inter',sans-serif;font-weight:500;font-size:8px;font-size:1.6cqw;letter-spacing:.3em;text-transform:uppercase;width:9.4cqw;flex:none}
+  .gcv-voucher .gcv-pre{display:none}
+  .gcv-voucher .gcv-v{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:13px;font-size:2.9cqw;line-height:1.15;
+    min-width:24cqw;max-width:34cqw;border-bottom:1px solid currentColor;border-bottom-color:color-mix(in srgb,currentColor 55%,transparent);padding:0 .4cqw .1cqw;min-height:1.15em}
+  .gcv-voucher[data-narrow] .gcv-v{min-width:20cqw;max-width:21.5cqw}
+  .gcv-voucher[data-ink-top="dark"] .gcv-amt{color:#1b1817}
+  .gcv-voucher[data-ink-bottom="dark"] .gcv-names{color:#1b1817}
+
+  /* older artwork: amount and name bottom left */
+  .gcv-plain{display:flex;align-items:flex-end;gap:2.6cqw;padding:6% 23% 6.4% 7%}
+  .gcv-plain .gcv-amt,.gcv-plain .gcv-names{position:static}
+  .gcv-plain .gcv-amt{font-size:34px;font-size:9.4cqw;font-weight:300;color:#fff;line-height:.9}
+  .gcv-plain .gcv-names{min-width:0;padding-bottom:.5cqw}
+  .gcv-plain .gcv-l,.gcv-plain .gcv-from{display:none}
+  .gcv-plain .gcv-pre{margin-right:.28em}
+  .gcv-plain .gcv-row{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;font-size:4cqw}
+  .gcv-plain .gcv-v:empty,.gcv-plain .gcv-pre:has(+ .gcv-v:empty){display:none}
 </style>

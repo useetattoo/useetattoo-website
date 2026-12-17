@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import GiftCardVisual from '../../../components/GiftCardVisual.astro';
 import { langs } from '../../../data/i18n.js';
 import { site } from '../../../data/site.js';
-import { GC } from '../../../../server/giftcards/config.js';
+import { GC, defaultDesign, designActive } from '../../../../server/giftcards/config.js';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -12,7 +12,10 @@ const { lang } = Astro.params;
 const de = lang === 'de';
 const eur = (n) => (de ? `${n} €` : `€${n}`);
 const dmy = (iso) => { const [y, m, d] = iso.split('-'); return de ? `${d}.${m}.${y}` : `${d}/${m}/${y}`; };
-const edition = GC.edition.name[lang];
+// The page is static: the design selected here is the one active on the build day,
+// the script corrects it from /api/gc/config on load.
+const startDesign = defaultDesign();
+const pubDesigns = [...GC.designs.filter((d) => !d.always), ...GC.designs.filter((d) => d.always)].map(({ id, name, image, layout, inkTop, inkBottom, narrow }) => ({ id, name: name[lang], image, layout, inkTop, inkBottom, narrow }));
 const rules = [...GC.bonus.rules].sort((a, b) => a.min - b.min);
 const phys = GC.physicalEnabled;
 
@@ -27,7 +30,7 @@ const c = {
     cta: 'Gutschein gestalten',
     offerKicker: 'Weihnachtsaktion',
     offer: (r) => `Bis ${dmy(GC.bonus.activeUntil)}: Wer verschenkt, bekommt selbst etwas. ${r.map((x, i) => `${i ? 'ab' : 'Ab'} ${eur(x.min)} ${i ? 'sogar' : 'schenken wir dir'} ${eur(x.bonus)}`).join(', ')}, als persönlichen Gutschein nur für dich.`,
-    s1: 'Betrag', s2: 'Format', s3: 'Für wen?', s4: 'Deine Angaben',
+    s0: 'Design', s1: 'Betrag', s2: 'Format', s3: 'Für wen?', s4: 'Deine Angaben',
     custom: 'Eigener Betrag', customPh: `ab ${GC.customMin} €`,
     amountHint: 'Piercings ab 50 €, kleine Tattoos ab 100 €. Größere Projekte beginnen mit einer kostenlosen Beratung, der Gutschein wird dann einfach verrechnet.',
     digital: 'Digital', digitalTxt: 'Per E-Mail mit QR-Code, sofort oder zum Wunschtermin.',
@@ -89,7 +92,7 @@ const c = {
     cta: 'Create a gift card',
     offerKicker: 'Christmas offer',
     offer: (r) => `Until ${dmy(GC.bonus.activeUntil)}: when you give, you get something too. ${r.map((x, i) => `${i ? 'from' : 'From'} ${eur(x.min)} we give you ${i ? 'even ' : ''}${eur(x.bonus)}`).join(', ')}, as a personal gift card just for you.`,
-    s1: 'Amount', s2: 'Format', s3: 'Who is it for?', s4: 'Your details',
+    s0: 'Design', s1: 'Amount', s2: 'Format', s3: 'Who is it for?', s4: 'Your details',
     custom: 'Custom amount', customPh: `from €${GC.customMin}`,
     amountHint: 'Piercings from €50, small tattoos from €100. Larger projects begin with a free consultation, and the gift card is simply deducted.',
     digital: 'Digital', digitalTxt: 'By email with a QR code, right away or on a date you choose.',
@@ -153,7 +156,7 @@ const strings = {
   thanksDigitalThem: c.thanksDigitalThem('{d}'), thanksDigitalThemNow: c.thanksDigitalThem(''), thanksPhysical: c.thanksPhysical, free: c.free, testPay: c.testPay, soon: c.soon,
 };
 ---
-<Base lang={lang} title={c.title} description={c.description} ogImage={GC.edition.image}>
+<Base lang={lang} title={c.title} description={c.description} ogImage={GC.designs[0].image}>
   <section class="detail-hero gc-hero">
     <div class="wrap gc-hero-grid">
       <div class="dh-txt gc-txt reveal">
@@ -164,7 +167,7 @@ const strings = {
         <p class="gc-p">{c.intro}</p>
       </div>
       <div class="gc-hero-card reveal">
-        <GiftCardVisual image={GC.edition.image} edition={edition} amount={eur(100)} plain={GC.edition.plain} />
+        <GiftCardVisual id="gc-hero-card" design={startDesign} amount={eur(100)} lang={lang} />
       </div>
     </div>
   </section>
@@ -178,7 +181,22 @@ const strings = {
       <form class="gc-build" id="gc-form" novalidate>
         <div class="gc-steps">
           <fieldset class="gc-step">
-            <legend><span class="n">01</span>{c.s1}</legend>
+            <legend><span class="n">01</span>{c.s0}</legend>
+            <div class="gc-designs" id="gc-designs" role="radiogroup">
+              {pubDesigns.map((d) => {
+                const on = designActive(GC.designs.find((x) => x.id === d.id));
+                return (
+                  <button type="button" class="gc-des" data-design={d.id} data-img={d.image} aria-pressed={d.id === startDesign.id ? 'true' : 'false'} hidden={!on}>
+                    <span class="gc-des-img" style={on ? `background-image:url('${d.image}')` : undefined}></span>
+                    <span class="gc-des-n">{d.name}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+
+          <fieldset class="gc-step">
+            <legend><span class="n">02</span>{c.s1}</legend>
             <div class="gc-amounts" role="radiogroup">
               {GC.amounts.map((a) => <button type="button" class="gc-amt" data-amount={a} aria-pressed={a === 100 ? 'true' : 'false'}>{eur(a)}</button>)}
               <label class="gc-custom"><span>{c.custom}</span><input type="number" inputmode="numeric" min={GC.customMin} max={GC.customMax} step="1" id="gc-custom" placeholder={c.customPh} /></label>
@@ -187,7 +205,7 @@ const strings = {
           </fieldset>
 
           <fieldset class="gc-step">
-            <legend><span class="n">02</span>{c.s2}</legend>
+            <legend><span class="n">03</span>{c.s2}</legend>
             <div class="gc-formats">
               <label class="gc-format"><input type="radio" name="format" value="digital" checked /><span><b>{c.digital}</b><small>{c.digitalTxt}</small></span></label>
               {phys
@@ -197,7 +215,7 @@ const strings = {
           </fieldset>
 
           <fieldset class="gc-step">
-            <legend><span class="n">03</span>{c.s3}</legend>
+            <legend><span class="n">04</span>{c.s3}</legend>
             <div class="gc-grid2">
               <label class="gc-f"><span>{c.recipientName}</span><input id="gc-rname" maxlength="80" placeholder={c.recipientNamePh} autocomplete="off" /></label>
             </div>
@@ -228,7 +246,7 @@ const strings = {
           </fieldset>
 
           <fieldset class="gc-step">
-            <legend><span class="n">04</span>{c.s4}</legend>
+            <legend><span class="n">05</span>{c.s4}</legend>
             <div class="gc-grid2">
               <label class="gc-f"><span>{c.buyerName}</span><input id="gc-bname" maxlength="80" autocomplete="name" /></label>
               <label class="gc-f"><span>{c.buyerEmail}</span><input type="email" id="gc-bemail" maxlength="120" autocomplete="email" /><small>{c.buyerHint}</small></label>
@@ -239,7 +257,7 @@ const strings = {
         <aside class="gc-summary">
           <div class="gc-sum-in">
             <div class="gc-sum-t">{c.summary}</div>
-            <GiftCardVisual id="gc-preview" image={GC.edition.image} edition={edition} amount={eur(100)} plain={GC.edition.plain} />
+            <GiftCardVisual id="gc-preview" design={startDesign} amount={eur(100)} lang={lang} />
             <dl class="gc-lines">
               <div><dt>{c.value}</dt><dd id="gc-l-value">{eur(100)}</dd></div>
               <div data-only="physical" hidden><dt>{c.shipping}</dt><dd>{GC.shippingFee ? eur(GC.shippingFee) : c.free}</dd></div>
@@ -319,6 +337,13 @@ const strings = {
     .gc-step legend{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:400;display:flex;gap:16px;align-items:baseline;padding:0;margin-bottom:22px;float:left;width:100%}
     .gc-step legend + *{clear:both}
     .gc-step .n{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.24em;color:var(--bronze)}
+    .gc-designs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+    .gc-des{background:transparent;border:1px solid var(--line);padding:8px 8px 10px;cursor:pointer;text-align:left;color:var(--ink);transition:border-color .35s var(--ease),box-shadow .35s var(--ease)}
+    .gc-des[hidden]{display:none}
+    .gc-des:hover{border-color:var(--bronze)}
+    .gc-des[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+    .gc-des-img{display:block;aspect-ratio:148/105;background:#0e0d0d center/cover no-repeat}
+    .gc-des-n{display:block;margin-top:9px;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
     .gc-amounts{display:flex;flex-wrap:wrap;gap:10px}
     .gc-amt{background:transparent;border:1px solid var(--line);padding:15px 0;width:92px;font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--ink);cursor:pointer;transition:all .35s var(--ease)}
     .gc-amt:hover{border-color:var(--bronze)}
@@ -408,12 +433,39 @@ const strings = {
     }
   </style>
 
-  <script is:inline define:vars={{ S: strings, LANG: lang, MAXDAYS: GC.maxDeliveryDays }}>
+  <script is:inline define:vars={{ S: strings, LANG: lang, MAXDAYS: GC.maxDeliveryDays, DESIGNS: pubDesigns, START: startDesign.id }}>
   (function () {
     const $ = (id) => document.getElementById(id);
     const form = $('gc-form'); if (!form) return;
     const fmt = (n) => (LANG === 'de' ? n + ' €' : '€' + n);
-    let cfg = null, amount = 100, busy = false;
+    let cfg = null, amount = 100, busy = false, design = START;
+
+    // Design picker. Every card keeps the design it is bought with.
+    function setDesign(el, d) {
+      el.style.setProperty('--art', "url('" + d.image + "')");
+      el.classList.remove('gcv-plain', 'gcv-voucher'); el.classList.add('gcv-' + d.layout);
+      el.dataset.inkTop = d.inkTop || 'light'; el.dataset.inkBottom = d.inkBottom || 'light';
+      if (d.narrow) el.dataset.narrow = '1'; else delete el.dataset.narrow;
+    }
+    function pickDesign(id) {
+      const d = DESIGNS.find((x) => x.id === id) || DESIGNS[0];
+      design = d.id;
+      document.querySelectorAll('.gc-des').forEach((b) => b.setAttribute('aria-pressed', b.dataset.design === d.id ? 'true' : 'false'));
+      setDesign($('gc-preview'), d); setDesign($('gc-hero-card'), d);
+    }
+    document.querySelectorAll('.gc-des').forEach((b) => b.addEventListener('click', () => pickDesign(b.dataset.design)));
+    // Show exactly the designs that are on today (the server decides).
+    function syncDesigns(ids, def) {
+      const box = $('gc-designs');
+      document.querySelectorAll('.gc-des').forEach((b) => {
+        const on = ids.includes(b.dataset.design);
+        b.hidden = !on;
+        if (on) b.querySelector('.gc-des-img').style.backgroundImage = "url('" + b.dataset.img + "')";
+      });
+      // seasonal design first, as the server lists them
+      ids.forEach((id) => { const b = box.querySelector('[data-design="' + id + '"]'); if (b) box.appendChild(b); });
+      if (!ids.includes(design) || (design === START && def !== START)) pickDesign(def);
+    }
 
     // Offer strip only while the offer runs (the page is static).
     const offer = $('gc-offer'); const today = new Date().toISOString().slice(0, 10);
@@ -436,7 +488,8 @@ const strings = {
       $('gc-l-total').textContent = ok ? fmt(amount + ship) : '-';
       const prev = $('gc-preview');
       prev.querySelector('[data-gc-amount]').textContent = ok ? fmt(amount) : '';
-      prev.querySelector('[data-gc-name]').textContent = $('gc-rname').value.trim() ? (LANG === 'de' ? 'für ' : 'for ') + $('gc-rname').value.trim() : '';
+      prev.querySelector('[data-gc-name]').textContent = $('gc-rname').value.trim();
+      prev.querySelector('[data-gc-from]').textContent = $('gc-bname').value.trim();
       const b = ok ? bonusFor(amount) : 0;
       const bl = $('gc-l-bonus'); bl.hidden = !b; bl.querySelector('dd').textContent = S.bonusLine.replace('{b}', fmt(b));
     }
@@ -452,12 +505,13 @@ const strings = {
     });
     form.addEventListener('change', render);
     $('gc-rname').addEventListener('input', render);
+    $('gc-bname').addEventListener('input', render);
     const d = new Date(); const max = new Date(Date.now() + MAXDAYS * 864e5);
     $('gc-date').min = d.toISOString().slice(0, 10); $('gc-date').max = max.toISOString().slice(0, 10);
 
     function payload() {
       return {
-        lang: LANG, amount, format: fmtVal(), terms: $('gc-terms').checked,
+        lang: LANG, amount, design, format: fmtVal(), terms: $('gc-terms').checked,
         recipientName: $('gc-rname').value, message: $('gc-msg').value,
         sendTo: sendTo(), recipientEmail: $('gc-remail').value, deliverAt: $('gc-date').value,
         shipName: $('gc-sname').value, shipStreet: $('gc-sstreet').value, shipZip: $('gc-szip').value, shipCity: $('gc-scity').value, shipCountry: $('gc-scountry').value,
@@ -532,7 +586,7 @@ const strings = {
       document.head.appendChild(s);
     }
     fetch('/api/gc/config').then((r) => r.json()).then((r) => {
-      cfg = r; render();
+      cfg = r; if (r.designs) syncDesigns(r.designs, r.design); render();
       if (r.mock) mountTest(); else if (r.enabled && r.paypalClientId) mountPayPal();
       else { const p = document.createElement('p'); p.className = 'gc-soon'; p.textContent = S.soon; $('gc-pay').appendChild(p); }
     }).catch(() => {});

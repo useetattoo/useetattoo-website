@@ -1,5 +1,5 @@
 // GET /api/gc/config — public settings for the shop page.
-import { GC } from '../../../server/giftcards/config.js';
+import { GC, activeDesigns, defaultDesign } from '../../../server/giftcards/config.js';
 import { json, handle } from '../../../server/giftcards/util.js';
 import { isMock, isEnabled } from '../../../server/giftcards/paypal.js';
 
@@ -19,6 +19,8 @@ export const onRequestGet = handle(async ({ env }) => {
     shipCountries: GC.shipCountries,
     maxDeliveryDays: GC.maxDeliveryDays,
     edition: GC.edition,
+    designs: activeDesigns().map((d) => d.id),
+    design: defaultDesign().id,
     bonus: bonusActive ? { rules: GC.bonus.rules, until: GC.bonus.activeUntil, expires: GC.bonus.expires } : null,
   });
 });
