@@ -431,7 +431,7 @@ const strings = {
       document.querySelectorAll('[data-only]').forEach((el) => (el.hidden = el.dataset.only !== f));
       document.querySelectorAll('[data-only-to]').forEach((el) => (el.hidden = sendTo() !== el.dataset.onlyTo));
       const ship = f === 'physical' && cfg ? cfg.shippingFee : 0;
-      const ok = amount >= 25;
+      const ok = amount >= (cfg ? cfg.customMin : 50);
       $('gc-l-value').textContent = ok ? fmt(amount) : '-';
       $('gc-l-total').textContent = ok ? fmt(amount + ship) : '-';
       const prev = $('gc-preview');
