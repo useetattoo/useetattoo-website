@@ -66,7 +66,7 @@ const homeGallery = [
       <p class="lede">{L.heroLede}</p>
       <div class="hero-cta hero-booking">
         {site.bookingServices.map((s, i) => (
-          <a class={`cta ${i === 0 ? 'primary' : 'ghost'}`} data-service={s.service} href={s.url} target="_blank" rel="noopener">{s[lang]}</a>
+          <a class={`cta ${i === 0 ? 'primary' : 'ghost'}`} data-service={s.service} href={`${base}${s.page}`}>{s[lang]}</a>
         ))}
       </div>
       <CampaignStrip lang={lang} />
@@ -229,7 +229,7 @@ const homeGallery = [
           <h2 set:html={L.consultTitle}></h2>
           <p>{L.consultText}</p>
           <div class="cta-row" style="align-items:center;gap:24px;flex-wrap:wrap">
-            <a class="cta primary" style="background:var(--ink);color:var(--paper)" href={site.booking.consultation} target="_blank" rel="noopener">{L.consultBtn}</a>
+            <a class="cta primary" style="background:var(--ink);color:var(--paper)" href={`${base}${site.servicePage.consultation}`}>{L.consultBtn}</a>
             <a class="link-underline" href={`${base}/consultation/`}>{L.consultMore}</a>
           </div>
         </div>
@@ -247,7 +247,7 @@ const homeGallery = [
           <h2 set:html={L.walkinTitle}></h2>
           <p>{L.walkinText}</p>
           <div class="cta-row" style="align-items:center;gap:24px;flex-wrap:wrap">
-            <a class="cta primary" style="background:var(--ink);color:var(--paper)" href={site.booking.walkin} target="_blank" rel="noopener">{L.walkinBtn}</a>
+            <a class="cta primary" style="background:var(--ink);color:var(--paper)" href={`${base}${site.servicePage.walkin}`}>{L.walkinBtn}</a>
             <a class="link-underline" href={`${base}/walk-in/`}>{L.walkinMore}</a>
           </div>
         </div>
@@ -282,7 +282,7 @@ const homeGallery = [
           <h2 set:html={L.piercingTitle}></h2>
           <p>{L.piercingText}</p>
           <div class="cta-row" style="align-items:center;gap:24px;flex-wrap:wrap">
-            <a class="cta primary" style="background:var(--ink);color:var(--paper)" href={site.booking.piercing} target="_blank" rel="noopener">{L.piercingBtn}</a>
+            <a class="cta primary" style="background:var(--ink);color:var(--paper)" href={`${base}${site.servicePage.piercing}`}>{L.piercingBtn}</a>
             <a class="link-underline" href={`${base}/piercing/`}>{L.piercingMore}</a>
           </div>
         </div>
@@ -369,7 +369,7 @@ const homeGallery = [
         <div class="eyebrow">{L.visitEyebrow}</div>
         <h2 set:html={L.visitTitle}></h2>
         <div class="cta-row">
-          <a class="cta primary" style="background:var(--ink);color:var(--paper)" href={site.booking.consultation} target="_blank" rel="noopener">{L.bookConsult}</a>
+          <a class="cta primary" style="background:var(--ink);color:var(--paper)" href={`${base}${site.servicePage.consultation}`}>{L.bookConsult}</a>
           <a class="cta ghost" style="border-color:var(--ink);color:var(--ink)" href={site.phone.href}>{L.call}</a>
         </div>
       </div>

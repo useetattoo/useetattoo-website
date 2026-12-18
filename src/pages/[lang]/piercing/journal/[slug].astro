@@ -16,7 +16,7 @@ export function getStaticPaths() {
 const { lang } = Astro.params;
 const { article } = Astro.props;
 const base = `/${lang}`;
-const bookUrl = site.booking.piercing;
+const bookUrl = `${base}${site.servicePage.piercing}`; // ND-650: journal links to the piercing page, not Fresha
 const others = journal.filter((a) => a.slug !== article.slug);
 
 const ui = {
@@ -47,7 +47,7 @@ const description = article.excerpt[lang];
 
       <div class="jn-cta reveal">
         <p>{ui.ctaText}</p>
-        <a class="cta primary" style="background:var(--ink);color:var(--paper)" href={bookUrl} target="_blank" rel="noopener">{ui.cta}</a>
+        <a class="cta primary" style="background:var(--ink);color:var(--paper)" href={bookUrl}>{ui.cta}</a>
       </div>
 
       <div class="jn-more reveal">

@@ -46,8 +46,9 @@ const mId = toForm ? undefined : `booking-fresha-cta-${artist.slug}`;
 const consult = artist.consult?.[lang]; // ND-432 consultation block (DE only)
 // ND-442: GTM trigger "Click - Booking Fresha CTA" = Just Links, Click ID contains
 // booking-fresha-cta. Josef's booking links get a unique id carrying that string
-// (ids must be unique per page); other artists unchanged.
-const ctaId = (k) => (artist.slug === 'josef' ? `booking-fresha-cta-josef-${k}` : undefined);
+// (ids must be unique per page). ND-650 (17.12.2026): every artist whose bio/portfolio
+// button really goes to Fresha gets the same pattern, so those clicks are counted too.
+const ctaId = (k) => (/^https?:/.test(book || '') ? `booking-fresha-cta-${artist.slug}-${k}` : undefined);
 
 // Person schema. Until now nothing on the site said, in a machine-readable way,
 // that a given artist works here and which styles they actually do, so search
