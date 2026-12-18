@@ -1,0 +1,153 @@
+---
+// "One line" scroll story (homepage, desktop only).
+// A faint stencil appears just ahead of the needle; the needle traces it in ink as you scroll.
+// Small leaves sprout along the way, and the line ends in a fine-line flower beside the "Visit us" section.
+// Mobile/tablet (< 1100px) and reduced-motion users: nothing is drawn / the drawing is shown complete without motion.
+---
+<div id="inkline-root" aria-hidden="true"></div>
+
+<style is:global>
+  #inkline-root{display:none}
+  @media (min-width:1100px){
+    #inkline-root{display:block;position:absolute;top:0;left:0;width:100%;height:0;pointer-events:none;z-index:3}
+    #inkline-root svg{position:absolute;top:0;left:0;overflow:visible}
+    #inkline-root .il-ink{fill:none;stroke:#1d1b19;stroke-opacity:.72;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+    #inkline-root .il-stencil{fill:none;stroke:#5d5fa3;stroke-opacity:.55;stroke-width:1;stroke-dasharray:1 6;stroke-linecap:round}
+    #inkline-root .il-tip{fill:#1d1b19;transition:opacity .4s}
+    #inkline-root .il-ring{fill:none;stroke:#a88a5e;stroke-opacity:.0;stroke-width:1;transition:stroke-opacity .35s}
+    #inkline-root .il-ring.on{stroke-opacity:.45}
+    #inkline-root .il-leaf{fill:none;stroke:#1d1b19;stroke-opacity:.7;stroke-width:1;stroke-linecap:round;transform-box:fill-box;transform-origin:0 50%;transform:scale(0);opacity:0;transition:transform .9s cubic-bezier(.34,1.56,.64,1),opacity .5s}
+    #inkline-root .il-leaf.on{transform:scale(1);opacity:1}
+    #inkline-root .il-dot{fill:#a88a5e;opacity:0;transition:opacity .8s .2s}
+    #inkline-root .il-dot.on{opacity:.8}
+    #inkline-root .il-petal{fill:none;stroke:#1d1b19;stroke-opacity:.75;stroke-width:1.1;stroke-linecap:round}
+    #inkline-root .il-shade{fill:#a88a5e;opacity:0;transition:opacity 1.6s ease .2s}
+    #inkline-root .il-shade.on{opacity:.16}
+    #inkline-root .il-cap{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;fill:#8a7356;opacity:0;transition:opacity 1.2s ease .6s}
+    #inkline-root .il-cap.on{opacity:1}
+  }
+</style>
+
+<script is:inline>
+(function(){
+  var root=document.getElementById('inkline-root'); if(!root) return; document.body.appendChild(root);
+  var NS='http://www.w3.org/2000/svg';
+  var lang=(document.documentElement.lang||'de').slice(0,2);
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var svg,ink,stencil,maskGrad,tip,ring,leaves=[],dots=[],flower=null,samples=[],total=0,cur=0,built=false,raf=0,idleT=0,flowerOn=false;
+
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+  function docTop(e){return e.getBoundingClientRect().top+window.scrollY}
+  function $(s){return document.querySelector(s)}
+
+  function build(){
+    built=false; root.innerHTML=''; leaves=[]; dots=[]; flower=null; flowerOn=false;
+    if(window.innerWidth<1100) return;
+    var studio=$('#studio'), visit=$('#visit'); if(!studio||!visit) return;
+    var wrap=studio.querySelector('.wrap')||studio;
+    var cs=getComputedStyle(wrap);
+    var contentL=wrap.getBoundingClientRect().left+parseFloat(cs.paddingLeft||0);
+    var vw=document.documentElement.clientWidth;
+    var g=Math.max(contentL,40);
+    var off=Math.min(30,g*.38), xL=contentL-off, xR=vw-contentL+off, gc=Math.max(36,g*.5);
+    // crossings: [top-of-section selector, side after crossing]
+    var plan=[['#artists','R'],['#gallery','L'],['.home-pair','R'],['.home-pair:nth-of-type(3)','L'],['#faq','R'],['#visit','L']];
+    var pts=[], y=docTop(studio)+60, side='L', x=xL;
+    var d='M'+x+' '+y;
+    function run(toY){ // gentle hand-drawn sway down a gutter
+      var seg=240, n=Math.max(1,Math.round((toY-y)/seg)), h=(toY-y)/n;
+      for(var i=0;i<n;i++){var s=(i%2?1:-1)*5, y2=y+h; d+=' C'+(x+s)+' '+(y+h*.35)+' '+(x+s)+' '+(y+h*.65)+' '+x+' '+y2; pts.push([x,y+h*.5,side,i]); y=y2;}
+    }
+    var homePairs=document.querySelectorAll('.home-pair');
+    plan.forEach(function(p){
+      var t=p[0]==='.home-pair:nth-of-type(3)'?homePairs[2]:$(p[0]); if(!t) return;
+      var b=docTop(t), nx=p[1]==='R'?xR:xL;
+      if(b-75<=y) return;
+      run(b-75);
+      d+=' C'+x+' '+(b+10)+' '+nx+' '+(b-10)+' '+nx+' '+(b+75); x=nx; y=b+75; side=p[1];
+    });
+    var endY=docTop(visit)+Math.min(visit.offsetHeight*.4,380);
+    run(endY-90);
+    d+=' C'+x+' '+(y+50)+' '+gc+' '+(y+40)+' '+gc+' '+(y+90); x=gc; y+=90;
+    var W=vw, H=document.documentElement.scrollHeight;
+    svg=el('svg',{width:W,height:H,viewBox:'0 0 '+W+' '+H},root);
+    var defs=el('defs',{},svg);
+    maskGrad=el('linearGradient',{id:'ilg',gradientUnits:'userSpaceOnUse',x1:0,x2:0,y1:0,y2:1},defs);
+    el('stop',{offset:'0','stop-color':'#fff','stop-opacity':'1'},maskGrad);
+    el('stop',{offset:'1','stop-color':'#fff','stop-opacity':'0'},maskGrad);
+    var mask=el('mask',{id:'ilm',maskUnits:'userSpaceOnUse',x:0,y:0,width:W,height:H},defs);
+    el('rect',{x:0,y:0,width:W,height:H,fill:'url(#ilg)'},mask);
+    stencil=el('path',{d:d,class:'il-stencil',mask:'url(#ilm)'},svg);
+    ink=el('path',{d:d,class:'il-ink'},svg);
+    total=ink.getTotalLength();
+    ink.style.strokeDasharray=total+' '+(total+10);
+    samples=[]; for(var L=0;L<total;L+=6){var q=ink.getPointAtLength(L);samples.push([L,q.y,q.x]);} var qe=ink.getPointAtLength(total); samples.push([total,qe.y,qe.x]);
+    // leaves along the vertical runs (every other sway segment), alternating sides
+    var leafD='M0 0 C6 -7 16 -7 22 0 C16 7 6 7 0 0 M2 0 L18 0';
+    pts.forEach(function(p,i){
+      
+      var Lp=lenAtY(p[1]), out=(i%2?1:-1);
+      var gL=el('g',{transform:'translate('+p[0]+' '+p[1]+') rotate('+(out>0?-38:218)+')'},svg);
+      var lf=el('path',{d:leafD,class:'il-leaf'},gL);
+      leaves.push([Lp,lf]);
+      if(i%3===0){ var dt=el('circle',{cx:p[0]+out*14,cy:p[1]+18,r:1.4,class:'il-dot'},svg); var dt2=el('circle',{cx:p[0]+out*19,cy:p[1]+26,r:1,class:'il-dot'},svg); dots.push([Lp,dt],[Lp,dt2]); }
+    });
+    // final flower at the end of the line
+    var fx=x, fy=y, R=Math.min(30,g*.26);
+    var fg=el('g',{transform:'translate('+fx+' '+(fy+R+1)+')'},svg);
+    var shade=el('circle',{cx:0,cy:0,r:R*.55,class:'il-shade'},fg);
+    var petals=[];
+    for(var k=0;k<5;k++){
+      var a=k*72-90, pr=R;
+      var pg=el('g',{transform:'rotate('+a+')'},fg);
+      var pp=el('path',{d:'M0 0 C'+(pr*.25)+' '+(-pr*.45)+' '+(pr*.9)+' '+(-pr*.4)+' '+pr+' 0 C'+(pr*.9)+' '+(pr*.4)+' '+(pr*.25)+' '+(pr*.45)+' 0 0',class:'il-petal'},pg);
+      var pl=pp.getTotalLength(); pp.style.strokeDasharray=pl; pp.style.strokeDashoffset=pl; pp.style.transition='stroke-dashoffset 1.1s cubic-bezier(.6,0,.2,1) '+(k*.14)+'s';
+      petals.push([pp,pl]);
+    }
+    var core=el('circle',{cx:0,cy:0,r:2.2,fill:'#1d1b19','fill-opacity':'.75',class:'il-dot'},fg);
+    var cap=el('text',{x:0,y:R+28,'text-anchor':'middle',class:'il-cap'},fg);
+    var l1=lang==='en'?['one line,','for life']:['eine Linie,','für immer'];
+    l1.forEach(function(t,i){var ts=el('tspan',{x:0,dy:i?17:0},cap);ts.textContent=t;});
+    flower={petals:petals,shade:shade,core:core,cap:cap};
+    ring=el('circle',{r:6,class:'il-ring'},svg);
+    tip=el('circle',{r:2.3,class:'il-tip'},svg);
+    built=true;
+    if(reduce){cur=total;} else {cur=Math.min(cur,target());}
+    render(true); kick();
+  }
+
+  function lenAtY(yy){var lo=0,hi=samples.length-1;if(!samples.length)return 0;if(yy<=samples[0][1])return 0;if(yy>=samples[hi][1])return samples[hi][0];
+    while(hi-lo>1){var m=(lo+hi)>>1;if(samples[m][1]<yy)lo=m;else hi=m;}return samples[hi][0];}
+  function target(){return lenAtY(window.scrollY+window.innerHeight*0.58);}
+
+  function render(force){
+    if(!built) return;
+    ink.style.strokeDashoffset=(total-cur);
+    var p=ink.getPointAtLength(Math.max(0,cur));
+    tip.setAttribute('cx',p.x);tip.setAttribute('cy',p.y);ring.setAttribute('cx',p.x);ring.setAttribute('cy',p.y);
+    tip.style.opacity=(cur<=0.5||cur>=total-1)?0:1;
+    maskGrad.setAttribute('y1',p.y);maskGrad.setAttribute('y2',p.y+460);
+    leaves.forEach(function(l){l[1].classList.toggle('on',cur>=l[0])});
+    dots.forEach(function(l){l[1].classList.toggle('on',cur>=l[0])});
+    var done=cur>=total-2;
+    if(done!==flowerOn){flowerOn=done;
+      flower.petals.forEach(function(pp){pp[0].style.strokeDashoffset=done?0:pp[1]});
+      flower.shade.classList.toggle('on',done);flower.core.classList.toggle('on',done);flower.cap.classList.toggle('on',done);
+    }
+  }
+
+  function loop(){
+    raf=0; var t=target(), diff=t-cur;
+    if(Math.abs(diff)<0.5){cur=t;render();ring.classList.remove('on');return;}
+    cur+=diff*0.14; ring.classList.add('on'); render(); raf=requestAnimationFrame(loop);
+  }
+  function kick(){ if(!built||reduce) return; if(!raf) raf=requestAnimationFrame(loop); }
+
+  var rt=0; function rebuild(){clearTimeout(rt);rt=setTimeout(build,180);}
+  window.addEventListener('scroll',kick,{passive:true});
+  window.addEventListener('resize',rebuild);
+  window.addEventListener('load',rebuild);
+  if('ResizeObserver' in window){var lastH=0;new ResizeObserver(function(){var h=document.documentElement.scrollHeight;if(Math.abs(h-lastH)>40){lastH=h;rebuild();}}).observe(document.body);}
+  if(document.readyState!=='loading') build(); else document.addEventListener('DOMContentLoaded',build);
+})();
+</script>

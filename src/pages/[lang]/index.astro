@@ -8,6 +8,7 @@ import { gallery } from '../../lib/gallery.js';
 import { googleReviews } from '../../data/reviews.js';
 import CampaignStrip from '../../components/CampaignStrip.astro';
 import GiftSeasonBand from '../../components/GiftSeasonBand.astro';
+import InkLine from '../../components/InkLine.astro';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -474,4 +475,5 @@ const homeGallery = [
       if (playing) start();
     });
   </script>
+<InkLine />
 </Base>
