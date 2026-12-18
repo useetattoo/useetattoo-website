@@ -21,7 +21,8 @@ export async function send(env, DB, { to, subject, html, sendAt = null, replyTo 
   return status;
 }
 
-const eur = (n, lang) => (lang === 'de' ? `${n} €` : `€${n}`);
+const num = (n, lang) => (Number.isInteger(n) ? String(n) : Number(n).toFixed(2).replace('.', lang === 'de' ? ',' : '.'));
+const eur = (n, lang) => (lang === 'de' ? `${num(n, lang)} €` : `€${num(n, lang)}`);
 const date = (iso, lang) => {
   const [y, m, d] = iso.slice(0, 10).split('-');
   return lang === 'de' ? `${d}.${m}.${y}` : `${d}/${m}/${y}`;

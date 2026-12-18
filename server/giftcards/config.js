@@ -19,9 +19,9 @@ export const GC = {
   // digital cards only and shows printed cards as "coming soon". Turn on once the
   // printed cards are in the studio. Selling blank cards on the studio iPad is
   // not affected by this switch.
-  physicalEnabled: false,
-  shippingFee: 0,
-  shipCountries: ['DE', 'AT', 'NL', 'BE', 'FR', 'DK', 'PL', 'CH', 'LU', 'CZ'],
+  physicalEnabled: true,
+  shippingFee: 3.9, // Deutsche Post Standardbrief + Einschreiben Einwurf (tracked), from 1 Jan 2027: 1.15 + 2.35, plus envelope
+  shipCountries: ['DE'], // flat fee covers Germany only
 
   // Digital delivery date can be chosen up to this many days ahead
   // (email provider limit is 30 days).

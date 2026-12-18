@@ -153,6 +153,7 @@ import '../../styles/global.css';
     .st-badge{display:inline-block;background:var(--bronze);color:#fff;font-family:'Inter',sans-serif;font-size:13px;padding:2px 10px;vertical-align:middle}
     .st-order{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:15px}
     .st-order b{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500}
+    .st-order b.st-od{font-family:'Inter',sans-serif;font-size:15px;font-weight:600}
     .st-order .addr{color:var(--ink-soft);font-size:14px;line-height:1.5}
     .st-back{display:inline-block;margin-bottom:14px;color:var(--ink-soft);text-decoration:none;font-size:14px}
     .st-card-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-end}
@@ -266,7 +267,7 @@ import '../../styles/global.css';
       $('orders-list').innerHTML = r.orders.length ? '' : `<p class="st-muted">${tr('Nichts zu versenden.|Nothing to post.')}</p>`;
       r.orders.forEach((o) => {
         const d = document.createElement('div'); d.className = 'st-order';
-        d.innerHTML = `<div><b>${fmt(o.amount)}</b> · ${esc(o.recipient_name ? tr('für|for') + ' ' + o.recipient_name : '')}<div class="addr">${esc(o.ship_name)}<br>${esc(o.ship_street)}<br>${esc(o.ship_zip)} ${esc(o.ship_city)} · ${esc(o.ship_country)}</div>${o.message ? `<div class="addr"><i>„${esc(o.message)}“</i></div>` : ''}</div><div class="st-muted">${dt(o.created_at)}<br>${esc(o.buyer_name)}</div>`;
+        d.innerHTML = `<div><b>${fmt(o.amount)}</b> · ${tr('Karte|Card')}: <b class="st-od">${esc(o.design ? (L === 'de' ? o.design.de : o.design.en) : '')}</b> ${esc(o.recipient_name ? '· ' + tr('für|for') + ' ' + o.recipient_name : '')}<div class="addr">${esc(o.ship_name)}<br>${esc(o.ship_street)}<br>${esc(o.ship_zip)} ${esc(o.ship_city)} · ${esc(o.ship_country)}</div>${o.message ? `<div class="addr"><i>„${esc(o.message)}“</i></div>` : ''}</div><div class="st-muted">${dt(o.created_at)}<br>${esc(o.buyer_name)}</div>`;
         $('orders-list').appendChild(d);
       });
     }
@@ -312,7 +313,7 @@ import '../../styles/global.css';
       if (k.status === 'inactive') {
         const sel = $('sell-order');
         $('sell-orders').hidden = !openOrders.length;
-        sel.innerHTML = `<option value="">${tr('Nein, Verkauf hier im Studio|No, sale here in the studio')}</option>` + openOrders.map((o) => `<option value="${o.id}">${fmt(o.amount)} · ${esc(o.ship_name)}, ${esc(o.ship_city)}</option>`).join('');
+        sel.innerHTML = `<option value="">${tr('Nein, Verkauf hier im Studio|No, sale here in the studio')}</option>` + openOrders.map((o) => `<option value="${o.id}">${fmt(o.amount)} · ${esc(o.design ? (L === 'de' ? o.design.de : o.design.en) : '')} · ${esc(o.ship_name)}, ${esc(o.ship_city)}</option>`).join('');
         sel.onchange = () => ($('sell-direct').hidden = !!sel.value);
         $('sell-direct').hidden = false;
         const box = $('sell-amts'); box.innerHTML = '';

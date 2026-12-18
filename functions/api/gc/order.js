@@ -48,7 +48,9 @@ export const onRequestPost = handle(async ({ request, env }) => {
 
   // The design the buyer picked; one day of grace after a seasonal design ends.
   const picked = designById(str(b.design, 40));
-  const design = b.design && picked.id === b.design && designActive(picked, new Date(), 1) ? picked : defaultDesign();
+  let design = b.design && picked.id === b.design && designActive(picked, new Date(), 1) ? picked : defaultDesign();
+  // Printed cards exist only for the voucher designs.
+  if (format === 'physical' && design.layout !== 'voucher') design = designById('classic');
 
   const DB = await db(env);
   const paypalId = await createOrder(env, {
