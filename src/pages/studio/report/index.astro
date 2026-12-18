@@ -14,13 +14,14 @@ import '../../../styles/fonts.css';
   <title>Usee · Gutschein-Bericht</title>
 </head>
 <body>
-  <div class="bar"><span id="info">…</span><button onclick="window.print()" id="pbtn">Drucken / als PDF speichern</button></div>
+  <div class="bar"><span id="info">…</span><span class="bar-r"><span class="hint" id="phint"></span><button onclick="window.print()" id="pbtn">Als PDF speichern</button></span></div>
   <main id="doc"></main>
   <style is:global>
     @page{size:A4;margin:14mm 14mm 16mm}
     *{box-sizing:border-box;margin:0;padding:0}
     body{background:#d9d4ca;font-family:'Inter',system-ui,sans-serif;font-size:9.4pt;line-height:1.45;color:#151414;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .bar{position:sticky;top:0;background:#0e0d0d;color:#f4f1ea;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;font-size:13px;z-index:2}
+    .bar-r{display:flex;align-items:center;gap:14px}.hint{color:#b9b2a5;font-size:12px}
     .bar button{background:#f4f1ea;border:0;padding:10px 16px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
     main{width:210mm;margin:24px auto;background:#fff;padding:14mm;box-shadow:0 4px 18px rgba(0,0,0,.15)}
     header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5px solid #151414;padding-bottom:4mm;margin-bottom:6mm}
@@ -56,7 +57,8 @@ import '../../../styles/fonts.css';
     let L = 'de'; try { L = localStorage.getItem('st-lang') || 'de'; } catch (e) {}
     const tr = (s) => { const [a, b] = s.split('|'); return L === 'de' ? a : (b || a); };
     document.documentElement.lang = L;
-    document.getElementById('pbtn').textContent = tr('Drucken / als PDF speichern|Print / save as PDF');
+    document.getElementById('pbtn').textContent = tr('Als PDF speichern|Save as PDF');
+    document.getElementById('phint').textContent = tr('Im Fenster als Ziel „Als PDF speichern“ wählen.|In the window, choose “Save as PDF” as the destination.');
     const p = new URLSearchParams(location.search);
     const from = p.get('from'), to = p.get('to');
     const info = document.getElementById('info');
