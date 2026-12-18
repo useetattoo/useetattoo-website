@@ -68,6 +68,10 @@ const c = {
       </div>
       <div class="ct-info reveal">
         <div class="detail"><div class="k">{L.labelAddress}</div><div class="v">{site.address.street}<br />{site.address.zip} {site.address.city} · {site.address.district}</div></div>
+        {/* ND-671 holiday hours (niloo 17.12.2026). Remove on Sat 2.1.2027. Schema openingHours in Base.astro stays unchanged. */}
+        <div class="detail holiday-hours"><div class="k">{lang === 'de' ? 'Weihnachten und Neujahr' : 'Christmas and New Year'}</div><div class="v" set:html={lang === 'de'
+          ? '24. Dezember: 11 bis 14 Uhr<br />25. und 26. Dezember: geschlossen<br />31. Dezember und 1. Januar: geschlossen<br />Sonst Montag bis Samstag 11 bis 19 Uhr.'
+          : '24 December: 11 am to 2 pm<br />25 and 26 December: closed<br />31 December and 1 January: closed<br />Otherwise Monday to Saturday, 11 am to 7 pm.'}></div></div>
         <div class="detail"><div class="k">{L.labelHours}</div><div class="v" set:html={L.hours}></div></div>
         <div class="detail"><div class="k">{L.labelPhone}</div><div class="v"><a href={site.phone.href}>{site.phone.display}</a><br /><a href={site.mobile.href}>{site.mobile.display}</a></div></div>
         <div class="detail"><div class="k">{c.email}</div><div class="v"><a href={`mailto:${site.email.primary}`}>{site.email.primary}</a></div></div>
