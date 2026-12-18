@@ -193,6 +193,26 @@ body.menu-open .backdrop{opacity:1;pointer-events:auto}
 .home-ev-row{grid-template-columns:1fr 330px;align-items:center}
 .home-ev-row .ph{max-width:330px;aspect-ratio:3/4;justify-self:end}
 @media(max-width:860px){.cu-home-row,.home-ev-row{grid-template-columns:1fr}.cu-home-row .ph,.home-ev-row .ph{max-width:100%;aspect-ratio:4/5;justify-self:stretch}}
+/* homepage service pairs: two sections per row on desktop; on mobile the wrappers vanish (display:contents) so the layout stays exactly as before */
+.home-pair,.home-pair-grid{display:contents}
+@media(min-width:861px){
+  .home-pair{display:block;padding:88px 0}
+  .home-pair--alt{background:var(--paper-2)}
+  .home-pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;max-width:1200px;margin:0 auto;padding:0 40px}
+  .home-pair section{padding:0;background:transparent;display:flex}
+  .home-pair section>.wrap{max-width:none;padding:0;margin:0;width:100%;display:flex}
+  .home-pair .home-ev-row{display:flex;flex-direction:column;gap:0;width:100%}
+  .home-pair .home-ev-row .ph{order:-1;max-width:none;width:100%;aspect-ratio:auto;height:260px;justify-self:stretch;margin-bottom:28px}
+  .home-pair .home-ev-row .ph img{object-position:center 35%}
+  .home-pair #booking-home .ph img{object-position:center 85%}
+  .home-pair .home-ev-row .txt{display:flex;flex-direction:column;flex:1}
+  .home-pair .home-ev-row .eyebrow{margin-bottom:10px}
+  .home-pair .home-ev-row h2{font-size:34px;margin-bottom:14px}
+  .home-pair .home-ev-row h2 br{display:none}
+  .home-pair .home-ev-row p{max-width:none;font-size:15px;line-height:1.65;margin-bottom:22px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .home-pair .home-ev-row .cta-row,.home-pair .home-ev-row .txt>.link-underline{margin-top:auto}
+  .home-pair .home-ev-row .txt>.link-underline{align-self:flex-start}
+}
 .link-underline{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
   text-decoration:none;border-bottom:1px solid var(--bronze);padding-bottom:5px;transition:color .4s}
 .link-underline:hover{color:var(--bronze)}

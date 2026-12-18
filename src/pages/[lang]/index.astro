@@ -203,13 +203,15 @@ const homeGallery = [
     </div>
   </section>
 
+  <!-- HOME PAIR 1: two sections side by side on desktop (mobile: unchanged) -->
+  <div class="home-pair"><div class="home-pair-grid">
   <!-- FIRST TATTOO -->
   <section id="first-tattoo-home">
     <div class="wrap">
       <div class="events-row home-ev-row reveal">
         <div class="txt">
           <div class="eyebrow">{L.firstTattooEyebrow}</div>
-          <h2 set:html={L.firstTattooTitle}></h2>
+          <h2 set:html={L.firstTattooTitle.replace(/<br>/g, " <br>")}></h2>
           <p>{L.firstTattooText}</p>
           <div class="cta-row" style="align-items:center;gap:24px;flex-wrap:wrap">
             <a class="cta primary" style="background:var(--ink);color:var(--paper)" href={`${base}/erstes-tattoo/`}>{L.firstTattooBtn}</a>
@@ -226,7 +228,7 @@ const homeGallery = [
       <div class="events-row home-ev-row reveal">
         <div class="txt">
           <div class="eyebrow">{L.consultEyebrow}</div>
-          <h2 set:html={L.consultTitle}></h2>
+          <h2 set:html={L.consultTitle.replace(/<br>/g, " <br>")}></h2>
           <p>{L.consultText}</p>
           <div class="cta-row" style="align-items:center;gap:24px;flex-wrap:wrap">
             <a class="cta primary" style="background:var(--ink);color:var(--paper)" href={`${base}${site.servicePage.consultation}`}>{L.consultBtn}</a>
@@ -237,14 +239,17 @@ const homeGallery = [
       </div>
     </div>
   </section>
+  </div></div>
 
+  <!-- HOME PAIR 2: two sections side by side on desktop (mobile: unchanged) -->
+  <div class="home-pair home-pair--alt"><div class="home-pair-grid">
   <!-- WALK-IN -->
   <section id="walkin">
     <div class="wrap">
       <div class="events-row home-ev-row reveal">
         <div class="txt">
           <div class="eyebrow">{L.walkinEyebrow}</div>
-          <h2 set:html={L.walkinTitle}></h2>
+          <h2 set:html={L.walkinTitle.replace(/<br>/g, " <br>")}></h2>
           <p>{L.walkinText}</p>
           <div class="cta-row" style="align-items:center;gap:24px;flex-wrap:wrap">
             <a class="cta primary" style="background:var(--ink);color:var(--paper)" href={`${base}${site.servicePage.walkin}`}>{L.walkinBtn}</a>
@@ -272,14 +277,17 @@ const homeGallery = [
       </div>
     </div>
   </section>
+  </div></div>
 
+  <!-- HOME PAIR 3: two sections side by side on desktop (mobile: unchanged) -->
+  <div class="home-pair"><div class="home-pair-grid">
   <!-- PIERCING -->
   <section id="piercing-home" class="artists">
     <div class="wrap">
       <div class="events-row home-ev-row reveal">
         <div class="txt">
           <div class="eyebrow">{L.piercingEyebrow}</div>
-          <h2 set:html={L.piercingTitle}></h2>
+          <h2 set:html={L.piercingTitle.replace(/<br>/g, " <br>")}></h2>
           <p>{L.piercingText}</p>
           <div class="cta-row" style="align-items:center;gap:24px;flex-wrap:wrap">
             <a class="cta primary" style="background:var(--ink);color:var(--paper)" href={`${base}${site.servicePage.piercing}`}>{L.piercingBtn}</a>
@@ -297,7 +305,7 @@ const homeGallery = [
       <div class="events-row home-ev-row reveal">
         <div class="txt">
           <div class="eyebrow">{L.bookingEyebrow}</div>
-          <h2 set:html={L.bookingTitle}></h2>
+          <h2 set:html={L.bookingTitle.replace(/<br>/g, " <br>")}></h2>
           <p>{L.bookingText}</p>
           <div class="cta-row" style="align-items:center;gap:24px;flex-wrap:wrap">
             <a class="cta primary" style="background:var(--ink);color:var(--paper)" href={`${base}/booking/`}>{L.bookingBtn}</a>
@@ -308,14 +316,17 @@ const homeGallery = [
       </div>
     </div>
   </section>
+  </div></div>
 
+  <!-- HOME PAIR 4: two sections side by side on desktop (mobile: unchanged) -->
+  <div class="home-pair home-pair--alt"><div class="home-pair-grid">
   <!-- EVENTS / GUEST -->
   <section id="events">
     <div class="wrap">
       <div class="events-row home-ev-row reveal">
         <div class="txt">
           <div class="eyebrow">{L.eventsEyebrow}</div>
-          <h2 set:html={L.eventsTitle}></h2>
+          <h2 set:html={L.eventsTitle.replace(/<br>/g, " <br>")}></h2>
           <p>{L.eventsText}</p>
           <a class="link-underline" href={`${base}/events/guest-artists/`}>{L.eventsLink}</a>
         </div>
@@ -330,7 +341,7 @@ const homeGallery = [
       <div class="events-row home-ev-row reveal">
         <div class="txt">
           <div class="eyebrow">{lang === 'de' ? 'Event Activations' : 'Event Activations'}</div>
-          <h2 set:html={lang === 'de' ? 'Bring das Studio<br>zu deinem Event' : 'Bring the studio<br>to your event'}></h2>
+          <h2 set:html={lang === 'de' ? 'Bring das Studio <br>zu deinem Event' : 'Bring the studio <br>to your event'}></h2>
           <p>{lang === 'de'
             ? 'Du planst ein Event, ein Launch oder ein Festival? Wir bringen eine kuratierte, hygienische Live-Tattoo-Aktivierung in deine Location, ein lebendiges Kunstwerk, das deine Gäste für immer behalten. Vertraut von RÜFÜS DU SOL, C2C und Pop In Berlin.'
             : 'Planning a party, launch or festival? We bring a curated, hygienic live-tattoo activation to your venue, a living artwork your guests keep for life. Trusted by RÜFÜS DU SOL, C2C and Pop In Berlin.'}</p>
@@ -342,6 +353,7 @@ const homeGallery = [
       </div>
     </div>
   </section>
+  </div></div>
 
   <!-- FAQ -->
   <section class="faq" id="faq">
