@@ -72,6 +72,17 @@ const printable = GC.designs.filter((d) => d.layout === 'voucher');
         <div class="ad-box"><h2>Export</h2><p class="ad-muted" data-t="CSV für Steuerberatung / Buchhaltung.|CSV for the tax advisor / bookkeeping."></p>
           <p><a class="ad-btn ad-a" href="/api/gc/admin/export?what=cards" data-t="Alle Gutscheine|All gift cards"></a> <a class="ad-btn ad-a" href="/api/gc/admin/export?what=tx" data-t="Alle Buchungen|All transactions"></a></p></div>
       </div>
+      <div class="ad-box">
+        <h2 data-t="Bericht als PDF|Report as PDF"></h2>
+        <p class="ad-muted" data-t="Übersicht für einen Zeitraum: Verkäufe, Einlösungen, Bonus, Team, offenes Guthaben. Öffnet sich in einem neuen Tab, dort auf „Als PDF speichern“ tippen.|Overview for a period: sales, redemptions, bonus, team, open balance. Opens in a new tab, then tap “Save as PDF”."></p>
+        <div class="ad-presets">
+          <button type="button" class="ad-btn ad-sm ad-ghost" data-p="m0" data-t="Dieser Monat|This month"></button>
+          <button type="button" class="ad-btn ad-sm ad-ghost" data-p="m1" data-t="Letzter Monat|Last month"></button>
+          <button type="button" class="ad-btn ad-sm ad-ghost" data-p="y0" data-t="Dieses Jahr|This year"></button>
+          <button type="button" class="ad-btn ad-sm ad-ghost" data-p="y1" data-t="Letztes Jahr|Last year"></button>
+        </div>
+        <form id="f-report" class="ad-row"><label class="ad-date"><span data-t="Von|From"></span><input id="r-from" type="date" required /></label><label class="ad-date"><span data-t="Bis|To"></span><input id="r-to" type="date" required /></label><button class="ad-btn" data-t="PDF-Bericht erstellen|Create PDF report"></button></form>
+      </div>
       <p class="ad-err" id="err" hidden></p>
     </section>
   </main>
@@ -90,6 +101,11 @@ const printable = GC.designs.filter((d) => d.layout === 'voucher');
     .ad h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:24px;margin-bottom:14px}
     .ad-row{display:flex;gap:8px;margin:12px 0}
     .ad input{font-family:'Inter',sans-serif;font-size:15px;padding:11px 12px;border:1px solid var(--line);min-width:0;flex:1}
+    .ad-presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+    .ad-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+    .ad-ghost:hover{background:var(--paper-2);color:var(--ink)}
+    .ad-date{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--bronze-dk)}
+    #f-report{align-items:flex-end}
     .ad select{font-family:'Inter',sans-serif;font-size:15px;padding:11px 10px;border:1px solid var(--line);background:#fff;min-width:0}
     #b-count{flex:0 0 84px}
     .ad-btn{background:var(--ink);color:var(--paper);border:0;padding:11px 18px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
@@ -179,6 +195,25 @@ const printable = GC.designs.filter((d) => d.layout === 'voucher');
     $('f-login').onsubmit = async (ev) => { ev.preventDefault(); const r = await api('/api/gc/admin/login', { password: $('pw').value }); if (!r.ok) { $('login-err').textContent = tr('Falsches Passwort.|Wrong password.'); $('login-err').hidden = false; return; } load(); };
     $('logout').onclick = async () => { await fetch('/api/gc/admin/login', { method: 'DELETE' }); location.reload(); };
     $('f-search').onsubmit = (ev) => { ev.preventDefault(); search($('q').value); };
+    // Report: presets fill the dates, the button opens the printable report in a new tab.
+    const iso = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+    function preset(k) {
+      const t = iso(new Date()); const [y, m] = t.split('-').map(Number);
+      const last = (yy, mm) => new Date(Date.UTC(yy, mm, 0)).getUTCDate();
+      const p2 = (n) => String(n).padStart(2, '0');
+      if (k === 'm0') return [`${y}-${p2(m)}-01`, t];
+      if (k === 'm1') { const yy = m === 1 ? y - 1 : y, mm = m === 1 ? 12 : m - 1; return [`${yy}-${p2(mm)}-01`, `${yy}-${p2(mm)}-${last(yy, mm)}`]; }
+      if (k === 'y0') return [`${y}-01-01`, t];
+      return [`${y - 1}-01-01`, `${y - 1}-12-31`];
+    }
+    const setP = (k) => { const [f, t] = preset(k); $('r-from').value = f; $('r-to').value = t; };
+    document.querySelectorAll('.ad-presets [data-p]').forEach((b) => (b.onclick = () => setP(b.dataset.p)));
+    setP('m0');
+    $('f-report').onsubmit = (ev) => {
+      ev.preventDefault();
+      if ($('r-from').value > $('r-to').value) return err(tr('Das Startdatum liegt nach dem Enddatum.|The start date is after the end date.'));
+      window.open(`/studio/report/?from=${$('r-from').value}&to=${$('r-to').value}`, '_blank');
+    };
     $('f-batch').onsubmit = async (ev) => { ev.preventDefault(); const r = await api('/api/gc/admin/batch', { design: $('b-design').value, count: Number($('b-count').value), note: $('b-note').value }); if (!r.ok) return err(tr('Fehler: |Error: ') + r.error); load(); };
     $('f-staff').onsubmit = async (ev) => {
       ev.preventDefault();
