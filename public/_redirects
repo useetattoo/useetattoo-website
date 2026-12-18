@@ -1,3 +1,9 @@
+# ---- Guest Artists page switched off 18.12.2026 (src/data/guestArtists.js). REMOVE these 4 lines when it is switched back on. ----
+/de/events/guest-artists /de/events/past-events/ 302
+/de/events/guest-artists/ /de/events/past-events/ 302
+/en/events/guest-artists /en/events/past-events/ 302
+/en/events/guest-artists/ /en/events/past-events/ 302
+
 # ---- Watercolor alias (menu label 'Watercolor', page slug 'color') — SEO 2026-12-10: /de/styles/watercolor/ = 404 ----
 /de/styles/watercolor /de/styles/color/ 301
 /de/styles/watercolor/ /de/styles/color/ 301

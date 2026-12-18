@@ -8,6 +8,7 @@ import { gallery } from '../../lib/gallery.js';
 import { googleReviews } from '../../data/reviews.js';
 import CampaignStrip from '../../components/CampaignStrip.astro';
 import GiftSeasonBand from '../../components/GiftSeasonBand.astro';
+import { guestArtistsActive } from '../../data/guestArtists.js';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -319,8 +320,9 @@ const homeGallery = [
   </div></div>
 
   <!-- HOME PAIR 4: two sections side by side on desktop (mobile: unchanged) -->
-  <div class="home-pair home-pair--alt"><div class="home-pair-grid">
-  <!-- EVENTS / GUEST -->
+  <div class={`home-pair home-pair--alt${guestArtistsActive ? '' : ' home-pair--single'}`}><div class="home-pair-grid">
+  <!-- EVENTS / GUEST (hidden while guest artists are switched off, src/data/guestArtists.js) -->
+  {guestArtistsActive && (
   <section id="events">
     <div class="wrap">
       <div class="events-row home-ev-row reveal">
@@ -334,6 +336,7 @@ const homeGallery = [
       </div>
     </div>
   </section>
+  )}
 
   <!-- EVENT ACTIVATIONS -->
   <section id="event-activations-home" class="artists">

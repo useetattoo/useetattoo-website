@@ -1,4 +1,5 @@
 ---
+import { guestArtistsActive } from '../data/guestArtists.js';
 import { t } from '../data/i18n.js';
 import { site } from '../data/site.js';
 import { styles } from '../data/styles.js';
@@ -41,7 +42,7 @@ const base = `/${lang}`;
 <a class="sub-parent" role="button" tabindex="0">{L.nav.events}<span class="sub-caret" aria-hidden="true">+</span></a>
 <ul class="submenu">
 <li><a href={`${base}/events/event-activations/`}>Event Activations</a></li>
-<li><a href={`${base}/events/guest-artists/`}>{L.navGuestArtists}</a></li>
+{guestArtistsActive && <li><a href={`${base}/events/guest-artists/`}>{L.navGuestArtists}</a></li>}
 <li><a href={`${base}/events/past-events/`}>{L.navPastEvents}</a></li>
 </ul>
 </li>

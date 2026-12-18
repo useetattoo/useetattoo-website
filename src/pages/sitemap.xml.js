@@ -1,3 +1,4 @@
+import { guestArtistsActive } from '../data/guestArtists.js';
 // sitemap.xml is GENERATED at build time — do not hand-edit a static copy.
 //
 // Why: a hand-maintained public/sitemap.xml drifted from reality repeatedly
@@ -31,7 +32,7 @@ const staticPaths = [
   'faq/',
   'piercing/',
   'walk-in/',
-  'events/guest-artists/',
+  ...(guestArtistsActive ? ['events/guest-artists/'] : []),
   'events/past-events/',
   'events/event-activations/',
   'consultation/',

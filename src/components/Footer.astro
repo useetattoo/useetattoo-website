@@ -1,4 +1,5 @@
 ---
+import { guestArtistsActive } from '../data/guestArtists.js';
 import { t } from '../data/i18n.js';
 import { site } from '../data/site.js';
 import { artists } from '../data/artists.js';
@@ -37,7 +38,7 @@ const year = new Date().getFullYear();
           <ul>
             <li><a href={`${base}/erstes-tattoo/`}>{L.nav.firstTattoo}</a></li>
             <li><a href={`${base}/about/`}>{L.nav.about}</a></li>
-            <li><a href={`${base}/events/guest-artists/`}>{L.nav.events}</a></li>
+            <li><a href={guestArtistsActive ? `${base}/events/guest-artists/` : `${base}/events/past-events/`}>{L.nav.events}</a></li>
             <li><a href={`${base}/events/event-activations/`}>Event Activations</a></li>
             <li><a href={`${base}/faq/`}>{L.nav.faq}</a></li>
             <li><a href={`${base}/contact/`}>{L.nav.contact}</a></li>
