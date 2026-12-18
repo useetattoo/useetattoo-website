@@ -1,7 +1,8 @@
 ---
-// Print sheet: one A6 card BACK per page (148 × 105 mm) with its own QR code.
-// The FRONT is the edition artwork, printed the same for every card.
-// Open from the admin page → browser "Print" → "Save as PDF" → send to the print shop.
+// Print sheet for printed gift cards: one card BACK per page, each with its own QR code.
+// Page = 154 x 111 mm (A6 landscape 148 x 105 + 3 mm bleed), the same size as the front files.
+// Text stays at least 6 mm inside the trim. The FRONT is the design's print file, the same for
+// every card. Open from the admin page, then "Drucken / als PDF speichern" and send the PDF.
 import '../../styles/fonts.css';
 ---
 <!doctype html>
@@ -14,63 +15,88 @@ import '../../styles/fonts.css';
 <body>
   <div class="bar" id="bar">
     <span id="info">Lädt …</span>
+    <label class="guides"><input type="checkbox" id="guides"> Schnittkante zeigen</label>
     <button onclick="window.print()">Drucken / als PDF speichern</button>
   </div>
   <div id="sheets"></div>
   <style is:global>
-    @page{size:148mm 105mm;margin:0}
+    @page{size:154mm 111mm;margin:0}
     *{box-sizing:border-box;margin:0;padding:0}
-    body{background:#d9d4ca;font-family:'Inter',system-ui,sans-serif;color:#111010;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .bar{position:sticky;top:0;background:#0e0d0d;color:#f4f1ea;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;font-size:13px;z-index:2}
+    body{background:#d9d4ca;font-family:'Inter',system-ui,sans-serif;color:#151414;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .bar{position:sticky;top:0;background:#0e0d0d;color:#f4f1ea;padding:12px 20px;display:flex;gap:20px;justify-content:space-between;align-items:center;font-size:13px;z-index:2}
     .bar button{background:#f4f1ea;border:0;padding:10px 16px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+    .guides{margin-left:auto;display:flex;gap:6px;align-items:center;cursor:pointer}
     #sheets{display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px}
-    .card{width:148mm;height:105mm;background:#f4f1ea;position:relative;display:grid;grid-template-columns:1fr 46mm;gap:7mm;padding:9mm 10mm 8mm;overflow:hidden;page-break-after:always;break-after:page;box-shadow:0 4px 18px rgba(0,0,0,.15)}
-    .card::after{content:"";position:absolute;inset:4mm;border:.25mm solid #b9a888;pointer-events:none}
-    .l{display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:1}
-    .brand{display:flex;align-items:center;gap:3mm}
-    .brand img{width:6.5mm}
-    .brand span{font-family:'Cormorant Garamond',serif;font-size:13pt;letter-spacing:.26em;text-transform:uppercase}
+
+    /* page with bleed; .trim marks the final card, .safe is 6 mm inside it */
+    .card{width:154mm;height:111mm;background:#f4f1ea;position:relative;overflow:hidden;page-break-after:always;break-after:page;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+    .trim{position:absolute;left:3mm;top:3mm;width:148mm;height:105mm;pointer-events:none}
+    body.show-guides .trim{outline:.2mm dashed #c0392b}
+    .safe{position:absolute;left:9mm;top:9mm;right:9mm;bottom:9mm;display:grid;grid-template-columns:1fr 48mm;column-gap:8mm}
+
+    .l{display:flex;flex-direction:column;min-width:0}
+    .brand{display:flex;align-items:center;gap:2.6mm}
+    .brand img{width:6mm;display:block}
+    .brand span{font-family:'Cormorant Garamond',serif;font-size:12.5pt;letter-spacing:.3em;text-transform:uppercase}
     .brand b{color:#8a7355;font-weight:400}
-    .t{font-family:'Cormorant Garamond',serif;font-size:21pt;font-weight:400;line-height:1.05;margin-top:4mm}
-    .t i{display:block;font-size:12pt;color:#6f5c43;margin-top:1mm}
-    .ed{font-size:6.5pt;letter-spacing:.28em;text-transform:uppercase;color:#6f5c43;margin-top:2.5mm}
-    .how{font-size:6.6pt;line-height:1.5;color:#3a3735}
-    .how p+p{margin-top:1.2mm;color:#6f5c43}
-    .r{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1}
-    .qr{width:40mm;height:40mm;background:#fff;padding:1.5mm}
+    .k{font-size:6.2pt;letter-spacing:.26em;text-transform:uppercase;color:#7c6744;margin-top:5.5mm}
+    .t{font-family:'Cormorant Garamond',serif;font-size:19pt;font-weight:400;line-height:1;margin-top:1.4mm}
+    .t i{font-size:12pt;color:#7c6744;margin-left:2mm}
+
+    .fields{margin-top:6.5mm;display:grid;gap:5.2mm}
+    .f{display:flex;align-items:flex-end;gap:3mm}
+    .f span{font-size:6.6pt;letter-spacing:.28em;text-transform:uppercase;width:12mm;flex:none;padding-bottom:.6mm}
+    .f i{flex:1;border-bottom:.3mm solid #151414;height:6.5mm}
+
+    .how{margin-top:auto;font-size:6.1pt;line-height:1.45;color:#3a3735}
+    .how p+p{margin-top:1mm;color:#6f685d}
+    .addr{margin-top:2.2mm;font-size:5.9pt;letter-spacing:.06em;color:#6f685d}
+
+    .r{display:flex;flex-direction:column;align-items:center;justify-content:center;border-left:.25mm solid #cfc4b0;padding-left:7mm}
+    .qr{width:34mm;height:34mm;background:#fff;padding:1.6mm}
     .qr img{width:100%;height:100%;display:block}
-    .code{font-family:Menlo,Consolas,monospace;font-size:9pt;letter-spacing:.12em;margin-top:2.5mm}
-    .no{font-size:6.5pt;letter-spacing:.2em;text-transform:uppercase;color:#6f5c43;margin-top:1.2mm}
-    .web{font-size:7pt;letter-spacing:.12em;margin-top:3mm}
-    @media print{.bar{display:none}#sheets{padding:0;gap:0;display:block}.card{box-shadow:none}body{background:#fff}}
+    .scan{font-size:6pt;letter-spacing:.2em;text-transform:uppercase;color:#7c6744;margin-top:2.4mm;text-align:center;line-height:1.5}
+    .code{font-family:Menlo,Consolas,monospace;font-size:9.5pt;letter-spacing:.12em;margin-top:2.6mm}
+    .no{font-size:6pt;letter-spacing:.22em;text-transform:uppercase;color:#7c6744;margin-top:1.2mm}
+
+    @media print{.bar{display:none}#sheets{padding:0;gap:0;display:block}.card{box-shadow:none}body{background:#fff}.trim{outline:none!important}}
   </style>
   <script is:inline>
   (function () {
     const id = new URLSearchParams(location.search).get('id');
     const info = document.getElementById('info');
+    document.getElementById('guides').addEventListener('change', (e) => document.body.classList.toggle('show-guides', e.target.checked));
     fetch('/api/gc/admin/batch?id=' + encodeURIComponent(id || '')).then((r) => r.json()).then((r) => {
       if (!r.ok) { info.textContent = r.error === 'login' ? 'Bitte zuerst in der Verwaltung anmelden.' : 'Druckbogen nicht gefunden.'; return; }
-      const total = r.cards.length;
-      info.textContent = `${total} Karten · ${r.edition.name.de} · Rückseiten A6 quer (148 × 105 mm)`;
+      const total = r.cards.length, name = r.edition.name.de;
+      document.title = `Usee Gutschein Rückseiten ${name} (${total})`;
+      info.textContent = `${total} Rückseiten · ${name} · 154 × 111 mm (148 × 105 + 3 mm Beschnitt) · jede Seite nur einmal drucken`;
       const pad = (n) => String(n).padStart(3, '0');
+      const years = r.validityYears || 3;
       document.getElementById('sheets').innerHTML = r.cards.map((c) => `
         <div class="card">
-          <div class="l">
-            <div>
+          <div class="trim"></div>
+          <div class="safe">
+            <div class="l">
               <div class="brand"><img src="/images/brand/LOGO_black_TransparentBG.png" alt=""><span>Usee<b>·</b>Tattoo</span></div>
+              <div class="k">${name}</div>
               <div class="t">Gutschein<i>Gift Card</i></div>
-              <div class="ed">${r.edition.name.de}</div>
+              <div class="fields">
+                <div class="f"><span>For</span><i></i></div>
+                <div class="f"><span>From</span><i></i></div>
+              </div>
+              <div class="how">
+                <p>Für Tattoos und Piercings bei allen Artists. Wert wird beim Kauf im Studio aufgeladen, Restguthaben bleibt erhalten. Gültig ${years} Jahre ab Ende des Kaufjahres. Keine Barauszahlung.</p>
+                <p>For tattoos and piercings with all artists. The value is loaded when you buy it in the studio, any balance stays on the card. Valid for ${years} years from the end of the year of purchase. No cash payout.</p>
+              </div>
+              <div class="addr">Neue Kantstraße 6 · 14057 Berlin · useetattoo.com</div>
             </div>
-            <div class="how">
-              <p>QR-Code scannen: Guthaben sehen und kostenlose Beratung buchen. Für Tattoos und Piercings bei allen Artists. Restguthaben bleibt erhalten.</p>
-              <p>Scan the QR code to see the balance and book a free consultation. For tattoos and piercings with all artists. Any balance stays on the card.</p>
+            <div class="r">
+              <div class="qr"><img src="/api/gc/qr/${c.code}.svg" alt=""></div>
+              <div class="scan">Guthaben &amp; Termin<br>Balance &amp; booking</div>
+              <div class="code">${c.code.slice(0, 5)}-${c.code.slice(5)}</div>
+              <div class="no">Nr. ${pad(c.serial)}</div>
             </div>
-          </div>
-          <div class="r">
-            <div class="qr"><img src="/api/gc/qr/${c.code}.svg" alt=""></div>
-            <div class="code">${c.code.slice(0, 5)}-${c.code.slice(5)}</div>
-            <div class="no">Nr. ${pad(c.serial)}</div>
-            <div class="web">useetattoo.com</div>
           </div>
         </div>`).join('');
     });
