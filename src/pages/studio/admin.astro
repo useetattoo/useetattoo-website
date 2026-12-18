@@ -2,6 +2,8 @@
 // Management dashboard for gift cards: numbers, activity, staff PINs, print batches, export.
 import '../../styles/fonts.css';
 import '../../styles/global.css';
+import { GC } from '../../../server/giftcards/config.js';
+const printable = GC.designs.filter((d) => d.layout === 'voucher');
 ---
 <!doctype html>
 <html lang="de">
@@ -53,8 +55,8 @@ import '../../styles/global.css';
       <div class="ad-cols">
         <div class="ad-box">
           <h2 data-t="Karten drucken|Print cards"></h2>
-          <p class="ad-muted"><span data-t="Erstellt leere Karten mit eigenem QR-Code für die aktuelle Edition|Creates blank cards with their own QR code for the current edition"></span> (<span id="ed-name"></span>). <span data-t="Danach Druckbogen öffnen und als PDF an die Druckerei.|Then open the print sheet and send it to the print shop as a PDF."></span></p>
-          <form id="f-batch" class="ad-row"><input id="b-count" type="number" min="1" max="300" value="50" /><input id="b-note" data-ph="Notiz, z. B. Druckerei XY|Note, e.g. print shop XY" /><button class="ad-btn" data-t="Erstellen|Create"></button></form>
+          <p class="ad-muted"><span data-t="Erstellt leere Karten mit eigenem QR-Code für das gewählte Design.|Creates blank cards with their own QR code for the chosen design."></span> <span data-t="Danach Druckbogen öffnen und als PDF an die Druckerei.|Then open the print sheet and send it to the print shop as a PDF."></span></p>
+          <form id="f-batch" class="ad-row"><select id="b-design">{printable.map((d) => <option value={d.id} data-de={d.name.de} data-en={d.name.en}>{d.name.de}</option>)}</select><input id="b-count" type="number" min="1" max="300" value="50" /><input id="b-note" data-ph="Notiz, z. B. Druckerei XY|Note, e.g. print shop XY" /><button class="ad-btn" data-t="Erstellen|Create"></button></form>
           <table class="ad-t" id="t-batches"></table>
         </div>
         <div class="ad-box">
@@ -88,6 +90,8 @@ import '../../styles/global.css';
     .ad h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:24px;margin-bottom:14px}
     .ad-row{display:flex;gap:8px;margin:12px 0}
     .ad input{font-family:'Inter',sans-serif;font-size:15px;padding:11px 12px;border:1px solid var(--line);min-width:0;flex:1}
+    .ad select{font-family:'Inter',sans-serif;font-size:15px;padding:11px 10px;border:1px solid var(--line);background:#fff;min-width:0}
+    #b-count{flex:0 0 84px}
     .ad-btn{background:var(--ink);color:var(--paper);border:0;padding:11px 18px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
     .ad-btn:hover{background:var(--bronze)}
     .ad-sm{padding:6px 10px;font-size:10.5px}
@@ -124,7 +128,10 @@ import '../../styles/global.css';
     try { L = localStorage.getItem('st-lang') || 'de'; } catch (x) {}
     const tr = (s) => { const [a, b] = s.split('|'); return L === 'de' ? a : b || a; };
     const H = (list) => list.map(tr);
+    const DNAME = {};
+    document.querySelectorAll('#b-design option').forEach((o) => (DNAME[o.value] = o.dataset.de));
     function applyLang() {
+      document.querySelectorAll('#b-design option').forEach((o) => { o.textContent = L === 'de' ? o.dataset.de : o.dataset.en; DNAME[o.value] = o.textContent; });
       document.querySelectorAll('[data-t]').forEach((el) => (el.textContent = tr(el.dataset.t)));
       document.querySelectorAll('[data-ph]').forEach((el) => (el.placeholder = tr(el.dataset.ph)));
       $('ad-lang').textContent = L === 'de' ? 'EN' : 'DE';
@@ -145,14 +152,14 @@ import '../../styles/global.css';
       $('k-sold').textContent = eur(t.sold_value); $('k-soldn').textContent = t.sold_count + tr(' Gutscheine| gift cards');
       $('k-open').textContent = eur(t.open_balance); $('k-openpaid').textContent = eur(t.open_paid_balance);
       $('k-bonus').textContent = eur(t.bonus_value); $('k-blank').textContent = r.blanks;
-      $('ed-name').textContent = r.edition.name[L] || r.edition.name.de;
+      if ($('ed-name')) $('ed-name').textContent = r.edition.name[L] || r.edition.name.de;
       table('t-source', H(['Quelle|Source', 'Anzahl|Count', 'Wert|Value']), r.bySource.map((x) => `<tr><td>${SRC[x.source] || e(x.source)}</td><td>${x.n}</td><td class="r">${eur(x.v)}</td></tr>`));
       table('t-month', H(['Monat|Month', 'Anzahl|Count', 'Wert|Value']), r.byMonth.map((x) => `<tr><td>${e(x.m)}</td><td>${x.n}</td><td class="r">${eur(x.v)}</td></tr>`));
       table('t-sold', H(['Person|Person', 'Karten|Cards', 'Wert|Value']), r.sold.map((x) => `<tr><td>${e(x.staff)}</td><td>${x.n}</td><td class="r">${eur(x.v)}</td></tr>`));
       table('t-red', H(['Person|Person', 'Einlösungen|Redemptions', 'Wert|Value']), r.redeemed.map((x) => `<tr><td>${e(x.staff)}</td><td>${x.n}</td><td class="r">${eur(x.v)}</td></tr>`));
       table('t-orders', H(['Bezahlt|Paid', 'Format|Format', 'Wert|Value', 'Käufer|Buyer', 'Für|For', 'Code|Code', 'Status|Status']), r.orders.map((o) => `<tr><td>${d(o.paid_at)}</td><td>${o.format === 'physical' ? tr('Karte|Card') : 'Digital'}</td><td class="r">${eur(o.amount)}${o.bonus ? ` <span class="pill">+${o.bonus} Bonus</span>` : ''}</td><td>${e(o.buyer_name)}<br><span class="ad-muted">${e(o.buyer_email)}</span></td><td>${e(o.recipient_name)}${o.ship_city ? `<br><span class="ad-muted">${e(o.ship_city)}</span>` : ''}</td><td class="mono">${pc(o.card_code)}</td><td>${o.format === 'physical' ? (o.fulfilled_at ? tr('Verschickt|Posted') : `<b>${tr('Zu versenden|To post')}</b>`) : tr('Per E-Mail|By email')}</td></tr>`));
       table('t-tx', H(['Zeit|Time', 'Was|What', 'Code|Code', 'Betrag|Amount', 'Person|Person', 'Notiz|Note']), r.tx.map((x) => `<tr><td>${d(x.created_at)}</td><td>${KIND[x.kind] || x.kind}${x.is_bonus ? ' <span class="pill">Bonus</span>' : ''}</td><td class="mono">${pc(x.code)}</td><td class="r">${eur(x.amount)}</td><td>${e(x.staff || (x.source === 'web' ? 'Website' : ''))}</td><td>${e(x.note)}</td></tr>`));
-      table('t-batches', H(['Erstellt|Created', 'Karten|Cards', 'Noch leer|Still blank', '']), r.batches.map((b) => `<tr><td>${d(b.created_at)}<br><span class="ad-muted">${e(b.note)}</span></td><td>${b.count}</td><td>${b.blank}</td><td class="r"><a class="ad-btn ad-sm" href="/studio/print/?id=${b.id}" target="_blank">${tr('Druckbogen|Print sheet')}</a></td></tr>`));
+      table('t-batches', H(['Erstellt|Created', 'Karten|Cards', 'Noch leer|Still blank', '']), r.batches.map((b) => `<tr><td>${d(b.created_at)}<br><span class="ad-muted">${e(DNAME[b.edition] || b.edition)}${b.note ? ' · ' + e(b.note) : ''}</span></td><td>${b.count}</td><td>${b.blank}</td><td class="r"><a class="ad-btn ad-sm" href="/studio/print/?id=${b.id}" target="_blank">${tr('Druckbogen|Print sheet')}</a></td></tr>`));
       table('t-staff', H(['Name|Name', 'PIN|PIN', 'Aktiv|Active']), r.staff.map((s) => `<tr><td>${e(s.name)}</td><td>${s.pin ? tr('gesetzt|set') : `<b>${tr('fehlt|missing')}</b>`}</td><td>${s.active ? tr('ja|yes') : tr('nein|no')}</td></tr>`));
       table('t-exp', H(['Code|Code', 'Für|For', 'Rest|Left', 'Bis|Until']), r.expiring.map((x) => `<tr><td class="mono">${pc(x.code)}</td><td>${e(x.recipient_name)}</td><td class="r">${eur(x.balance)}</td><td>${dd(x.expires_at)}</td></tr>`));
       search('');
@@ -172,7 +179,7 @@ import '../../styles/global.css';
     $('f-login').onsubmit = async (ev) => { ev.preventDefault(); const r = await api('/api/gc/admin/login', { password: $('pw').value }); if (!r.ok) { $('login-err').textContent = tr('Falsches Passwort.|Wrong password.'); $('login-err').hidden = false; return; } load(); };
     $('logout').onclick = async () => { await fetch('/api/gc/admin/login', { method: 'DELETE' }); location.reload(); };
     $('f-search').onsubmit = (ev) => { ev.preventDefault(); search($('q').value); };
-    $('f-batch').onsubmit = async (ev) => { ev.preventDefault(); const r = await api('/api/gc/admin/batch', { count: Number($('b-count').value), note: $('b-note').value }); if (!r.ok) return err(tr('Fehler: |Error: ') + r.error); load(); };
+    $('f-batch').onsubmit = async (ev) => { ev.preventDefault(); const r = await api('/api/gc/admin/batch', { design: $('b-design').value, count: Number($('b-count').value), note: $('b-note').value }); if (!r.ok) return err(tr('Fehler: |Error: ') + r.error); load(); };
     $('f-staff').onsubmit = async (ev) => {
       ev.preventDefault();
       const pin = $('s-pin').value.trim();
