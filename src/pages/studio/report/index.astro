@@ -1,0 +1,140 @@
+---
+// Printable gift card report (A4) for management and bookkeeping. Opened from the admin page
+// with ?from=YYYY-MM-DD&to=YYYY-MM-DD; "Drucken / als PDF speichern" makes the PDF.
+// Language follows the admin page setting (DE default, EN).
+import '../../../styles/fonts.css';
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="/images/brand/LOGO_black_TransparentBG.png" />
+  <title>Usee · Gutschein-Bericht</title>
+</head>
+<body>
+  <div class="bar"><span id="info">…</span><button onclick="window.print()" id="pbtn">Drucken / als PDF speichern</button></div>
+  <main id="doc"></main>
+  <style is:global>
+    @page{size:A4;margin:14mm 14mm 16mm}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:#d9d4ca;font-family:'Inter',system-ui,sans-serif;font-size:9.4pt;line-height:1.45;color:#151414;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .bar{position:sticky;top:0;background:#0e0d0d;color:#f4f1ea;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;font-size:13px;z-index:2}
+    .bar button{background:#f4f1ea;border:0;padding:10px 16px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+    main{width:210mm;margin:24px auto;background:#fff;padding:14mm;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+    header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5px solid #151414;padding-bottom:4mm;margin-bottom:6mm}
+    .brand{display:flex;align-items:center;gap:3mm}
+    .brand img{width:7mm}
+    .brand span{font-family:'Cormorant Garamond',serif;font-size:14pt;letter-spacing:.3em;text-transform:uppercase}
+    .brand b{color:#8a7355;font-weight:400}
+    .hr{text-align:right}
+    h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:20pt;line-height:1.1}
+    .per{font-size:9pt;color:#6f685d;margin-top:1mm}
+    h2{font-size:7.8pt;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#7c6744;margin:7mm 0 2.4mm;border-bottom:1px solid #e4ddd0;padding-bottom:1.3mm;break-after:avoid}
+    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+    .kpis div{background:#f4f1ea;padding:3.2mm 3.6mm}
+    .kpis span{display:block;font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase;color:#7c6744}
+    .kpis b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:19pt;line-height:1.15;margin-top:1mm}
+    .kpis em{display:block;font-style:normal;font-size:7.6pt;color:#6f685d}
+    .kpis.dark div{background:#0e0d0d;color:#f4f1ea}.kpis.dark span{color:#c9b48c}.kpis.dark em{color:#b9b2a5}
+    .cols{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+    table{width:100%;border-collapse:collapse}
+    th{text-align:left;font-size:6.8pt;letter-spacing:.1em;text-transform:uppercase;color:#7c6744;font-weight:600;padding:1.4mm 1.6mm;border-bottom:1px solid #151414}
+    td{padding:1.4mm 1.6mm;border-bottom:1px solid #ece6db;vertical-align:top}
+    tr{break-inside:avoid}
+    td.r,th.r{text-align:right;white-space:nowrap}
+    td.m{font-family:Menlo,Consolas,monospace;font-size:8pt;white-space:nowrap}
+    tfoot td{font-weight:600;border-top:1px solid #151414;border-bottom:0}
+    .none{color:#9a9388;font-style:italic;padding:1.6mm 0}
+    .tag{font-size:6.6pt;letter-spacing:.08em;text-transform:uppercase;color:#7c6744}
+    .note{margin-top:7mm;font-size:7.6pt;color:#6f685d;border-top:1px solid #e4ddd0;padding-top:2mm}
+    @media print{.bar{display:none}body{background:#fff}main{width:auto;margin:0;padding:0;box-shadow:none}}
+  </style>
+  <script is:inline>
+  (function () {
+    let L = 'de'; try { L = localStorage.getItem('st-lang') || 'de'; } catch (e) {}
+    const tr = (s) => { const [a, b] = s.split('|'); return L === 'de' ? a : (b || a); };
+    document.documentElement.lang = L;
+    document.getElementById('pbtn').textContent = tr('Drucken / als PDF speichern|Print / save as PDF');
+    const p = new URLSearchParams(location.search);
+    const from = p.get('from'), to = p.get('to');
+    const info = document.getElementById('info');
+    const e = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const eur = (n) => (L === 'de' ? `${Number(n || 0).toLocaleString('de-DE')} €` : `€${Number(n || 0).toLocaleString('en-GB')}`);
+    const day = (s) => { if (!s) return ''; const [y, m, d] = s.slice(0, 10).split('-'); return `${d}.${m}.${y}`; };
+    // stored times are UTC: show them as Berlin date and time
+    const dt = (s) => s ? new Date(s).toLocaleString('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).replace(',', '') : '';
+    const berlinMonth = (s) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit' }).format(new Date(s));
+    const code = (c) => c ? c.slice(0, 5) + '-' + c.slice(5) : '';
+    const SRC = { web: 'Website', studio: 'Studio', event: 'Event', bonus: 'Bonus' };
+    fetch(`/api/gc/admin/report?from=${encodeURIComponent(from || '')}&to=${encodeURIComponent(to || '')}`).then((r) => r.json()).then((r) => {
+      if (!r.ok) { info.textContent = r.error === 'login' ? tr('Bitte zuerst in der Verwaltung anmelden.|Please log in on the admin page first.') : tr('Zeitraum ungültig.|Invalid period.'); return; }
+      const dn = (id) => (r.designs[id] ? (r.designs[id][L] || r.designs[id].de) : (id || ''));
+      const period = `${day(r.from)} – ${day(r.to)}`;
+      document.title = `Usee Gutschein-Bericht ${r.from} bis ${r.to}`;
+      info.textContent = tr('Gutschein-Bericht|Gift card report') + ' · ' + period;
+      const T = (heads, rows, foot) => rows.length
+        ? `<table><thead><tr>${heads.map((h) => `<th${h.endsWith('>') ? '' : ''} class="${h[0] === '>' ? 'r' : ''}">${h.replace(/^>/, '')}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody>${foot ? `<tfoot>${foot}</tfoot>` : ''}</table>`
+        : `<p class="none">${tr('Keine Einträge.|Nothing in this period.')}</p>`;
+      const agg = (list, name) => T([tr('Name|Name'), tr('>Anzahl|>Count'), tr('>Wert|>Value')],
+        list.map((x) => `<tr><td>${e(name(x.k))}</td><td class="r">${x.n}</td><td class="r">${eur(x.v)}</td></tr>`));
+      const t = r.totals;
+      const mm = {}; r.sales.filter((s) => !s.is_bonus).forEach((s) => { const k = berlinMonth(s.activated_at); mm[k] = mm[k] || { k, n: 0, v: 0 }; mm[k].n++; mm[k].v += s.initial_value; });
+      const byMonth = Object.values(mm).sort((x, y) => (x.k < y.k ? -1 : 1));
+      const blanks = r.blanks.reduce((s, b) => s + b.n, 0);
+      document.getElementById('doc').innerHTML = `
+        <header>
+          <div class="brand"><img src="/images/brand/LOGO_black_TransparentBG.png" alt=""><span>Usee<b>·</b>Tattoo</span></div>
+          <div class="hr"><h1>${tr('Gutschein-Bericht|Gift card report')}</h1><div class="per">${period} · ${tr('erstellt am|created on')} ${day(r.today)}</div></div>
+        </header>
+
+        <h2>${tr('Im Zeitraum|In this period')}</h2>
+        <div class="kpis">
+          <div><span>${tr('Verkauft|Sold')}</span><b>${eur(t.sold_value)}</b><em>${t.sold_count} ${tr('Gutscheine|gift cards')}</em></div>
+          <div><span>${tr('Eingelöst|Redeemed')}</span><b>${eur(t.redeemed_value)}</b><em>${t.redeemed_count} ${tr('Einlösungen|redemptions')}</em></div>
+          <div><span>${tr('Bonus ausgegeben|Bonus given')}</span><b>${eur(t.bonus_value)}</b><em>${t.bonus_count} ${tr('Bonuskarten, kein Umsatz|bonus cards, not revenue')}</em></div>
+          <div><span>${tr('Gesperrt|Blocked')}</span><b>${t.void_count}</b><em>${tr('Gutscheine|gift cards')}</em></div>
+        </div>
+
+        <h2>${tr('Stand heute|As of today')} (${day(r.today)})</h2>
+        <div class="kpis dark">
+          <div><span>${tr('Offenes Guthaben|Open balance')}</span><b>${eur(r.now.open_balance)}</b><em>${r.now.open_count} ${tr('aktive Gutscheine|active gift cards')}</em></div>
+          <div><span>${tr('davon gekauft|of which paid')}</span><b>${eur(r.now.open_paid)}</b><em>${tr('ohne Bonus|without bonus')}</em></div>
+          <div><span>${tr('Leere Karten|Blank cards')}</span><b>${blanks}</b><em>${tr('gedruckt, noch nicht verkauft|printed, not sold yet')}</em></div>
+          <div><span>${tr('Läuft bald ab|Expiring soon')}</span><b>${r.expiring.length}</b><em>${tr('in den nächsten 60 Tagen|in the next 60 days')}</em></div>
+        </div>
+
+        <div class="cols">
+          <div><h2>${tr('Verkäufe nach Quelle|Sales by source')}</h2>${agg(r.bySource, (k) => SRC[k] || k)}</div>
+          <div><h2>${tr('Verkäufe nach Design|Sales by design')}</h2>${agg(r.byDesign, dn)}</div>
+        </div>
+        <div class="cols">
+          <div><h2>${tr('Verkauft im Studio von|Sold in the studio by')}</h2>${agg(r.sold, (k) => k || tr('ohne Name|no name'))}</div>
+          <div><h2>${tr('Eingelöst von|Redeemed by')}</h2>${agg(r.redeemed, (k) => k || tr('ohne Name|no name'))}</div>
+        </div>
+        ${byMonth.length > 1 ? `<h2>${tr('Pro Monat|Per month')}</h2>${agg(byMonth, (k) => k.slice(5) + '/' + k.slice(0, 4))}` : ''}
+
+        <h2>${tr('Verkäufe|Sales')}</h2>
+        ${T([tr('Datum|Date'), 'Code', tr('Quelle|Source'), 'Design', tr('Käufer / für|Buyer / for'), tr('>Wert|>Value')],
+          r.sales.map((s) => `<tr><td>${dt(s.activated_at)}</td><td class="m">${code(s.code)}</td><td>${s.is_bonus ? '<span class="tag">Bonus</span>' : e(SRC[s.source] || s.source)}${s.format === 'physical' ? ' · ' + tr('Karte|card') : ''}</td><td>${e(dn(s.edition))}</td><td>${e(s.buyer_name || s.sold_by || '')}${s.recipient_name ? ' → ' + e(s.recipient_name) : ''}</td><td class="r">${eur(s.initial_value)}</td></tr>`),
+          r.sales.length ? `<tr><td colspan="5">${tr('Summe ohne Bonus|Total without bonus')}</td><td class="r">${eur(t.sold_value)}</td></tr>` : '')}
+
+        <h2>${tr('Einlösungen|Redemptions')}</h2>
+        ${T([tr('Datum|Date'), 'Code', tr('Person|Person'), tr('Notiz|Note'), tr('>Betrag|>Amount'), tr('>Rest|>Left')],
+          r.redemptions.map((x) => `<tr><td>${dt(x.created_at)}</td><td class="m">${code(x.code)}${x.is_bonus ? ' <span class="tag">Bonus</span>' : ''}</td><td>${e(x.staff)}</td><td>${e(x.note)}</td><td class="r">${eur(x.amount)}</td><td class="r">${eur(x.balance_after)}</td></tr>`),
+          r.redemptions.length ? `<tr><td colspan="4">${tr('Summe|Total')}</td><td class="r">${eur(t.redeemed_value)}</td><td></td></tr>` : '')}
+
+        ${r.voids.length ? `<h2>${tr('Gesperrt|Blocked')}</h2>${T([tr('Datum|Date'), 'Code', tr('Person|Person'), tr('Grund|Reason'), tr('>Wert|>Value')],
+          r.voids.map((x) => `<tr><td>${dt(x.created_at)}</td><td class="m">${code(x.code)}</td><td>${e(x.staff)}</td><td>${e(x.note)}</td><td class="r">${eur(x.initial_value)}</td></tr>`))}` : ''}
+
+        <h2>${tr('Läuft in den nächsten 60 Tagen ab|Expiring in the next 60 days')}</h2>
+        ${T(['Code', tr('Für|For'), tr('Gültig bis|Valid until'), tr('>Rest|>Left')],
+          r.expiring.map((x) => `<tr><td class="m">${code(x.code)}${x.is_bonus ? ' <span class="tag">Bonus</span>' : ''}</td><td>${e(x.recipient_name)}</td><td>${day(x.expires_at)}</td><td class="r">${eur(x.balance)}</td></tr>`))}
+
+        <p class="note">${tr('Verkäufe nach Verkaufsdatum, Einlösungen nach Buchungsdatum. Bonuskarten sind ein Geschenk und kein Umsatz. Gesperrte Gutscheine sind in den Verkäufen nicht enthalten. Für die Buchhaltung zusätzlich den CSV-Export der Verwaltung verwenden.|Sales by sale date, redemptions by booking date. Bonus cards are a gift, not revenue. Blocked gift cards are not included in sales. For bookkeeping, also use the CSV export on the admin page.')}</p>`;
+    });
+  })();
+  </script>
+</body>
+</html>
