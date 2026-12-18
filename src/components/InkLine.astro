@@ -9,18 +9,19 @@
 <style is:global>
   #inkline-root{display:none}
   @media (min-width:1100px){
-    #inkline-root{display:block;position:absolute;top:0;left:0;width:100%;height:0;pointer-events:none;z-index:3}
+    #inkline-root{display:block;position:absolute;top:0;left:0;width:100%;height:0;pointer-events:none}
     #inkline-root svg{position:absolute;top:0;left:0;overflow:visible}
-    #inkline-root .il-ink{fill:none;stroke:#1d1b19;stroke-opacity:.72;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+    #inkline-root svg.il-inkl{mix-blend-mode:difference}
+    #inkline-root .il-ink{fill:none;stroke:#d8d6d2;stroke-opacity:.85;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
     #inkline-root .il-stencil{fill:none;stroke:#5d5fa3;stroke-opacity:.55;stroke-width:1;stroke-dasharray:1 6;stroke-linecap:round}
-    #inkline-root .il-tip{fill:#1d1b19;transition:opacity .4s}
+    #inkline-root .il-tip{fill:#d8d6d2;transition:opacity .4s}
     #inkline-root .il-ring{fill:none;stroke:#a88a5e;stroke-opacity:.0;stroke-width:1;transition:stroke-opacity .35s}
     #inkline-root .il-ring.on{stroke-opacity:.45}
-    #inkline-root .il-leaf{fill:none;stroke:#1d1b19;stroke-opacity:.7;stroke-width:1;stroke-linecap:round;transform-box:fill-box;transform-origin:0 50%;transform:scale(0);opacity:0;transition:transform .9s cubic-bezier(.34,1.56,.64,1),opacity .5s}
+    #inkline-root .il-leaf{fill:none;stroke:#d8d6d2;stroke-opacity:.8;stroke-width:1;stroke-linecap:round;transform-box:fill-box;transform-origin:0 50%;transform:scale(0);opacity:0;transition:transform .9s cubic-bezier(.34,1.56,.64,1),opacity .5s}
     #inkline-root .il-leaf.on{transform:scale(1);opacity:1}
     #inkline-root .il-dot{fill:#a88a5e;opacity:0;transition:opacity .8s .2s}
     #inkline-root .il-dot.on{opacity:.8}
-    #inkline-root .il-petal{fill:none;stroke:#1d1b19;stroke-opacity:.75;stroke-width:1.1;stroke-linecap:round}
+    #inkline-root .il-petal{fill:none;stroke:#d8d6d2;stroke-opacity:.85;stroke-width:1.1;stroke-linecap:round}
     #inkline-root .il-shade{fill:#a88a5e;opacity:0;transition:opacity 1.6s ease .2s}
     #inkline-root .il-shade.on{opacity:.16}
     #inkline-root .il-cap{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;fill:#8a7356;opacity:0;transition:opacity 1.2s ease .6s}
@@ -78,7 +79,8 @@
     var mask=el('mask',{id:'ilm',maskUnits:'userSpaceOnUse',x:0,y:0,width:W,height:H},defs);
     el('rect',{x:0,y:0,width:W,height:H,fill:'url(#ilg)'},mask);
     stencil=el('path',{d:d,class:'il-stencil',mask:'url(#ilm)'},svg);
-    ink=el('path',{d:d,class:'il-ink'},svg);
+    var svg2=el('svg',{width:W,height:H,viewBox:'0 0 '+W+' '+H,class:'il-inkl'},root);
+    ink=el('path',{d:d,class:'il-ink'},svg2);
     total=ink.getTotalLength();
     ink.style.strokeDasharray=total+' '+(total+10);
     samples=[]; for(var L=0;L<total;L+=6){var q=ink.getPointAtLength(L);samples.push([L,q.y,q.x]);} var qe=ink.getPointAtLength(total); samples.push([total,qe.y,qe.x]);
@@ -87,30 +89,30 @@
     pts.forEach(function(p,i){
       
       var Lp=lenAtY(p[1]), out=(i%2?1:-1);
-      var gL=el('g',{transform:'translate('+p[0]+' '+p[1]+') rotate('+(out>0?-38:218)+')'},svg);
+      var gL=el('g',{transform:'translate('+p[0]+' '+p[1]+') rotate('+(out>0?-38:218)+')'},svg2);
       var lf=el('path',{d:leafD,class:'il-leaf'},gL);
       leaves.push([Lp,lf]);
       if(i%3===0){ var dt=el('circle',{cx:p[0]+out*14,cy:p[1]+18,r:1.4,class:'il-dot'},svg); var dt2=el('circle',{cx:p[0]+out*19,cy:p[1]+26,r:1,class:'il-dot'},svg); dots.push([Lp,dt],[Lp,dt2]); }
     });
     // final flower at the end of the line
     var fx=x, fy=y, R=Math.min(30,g*.26);
-    var fg=el('g',{transform:'translate('+fx+' '+(fy+R+1)+')'},svg);
+    var ftr='translate('+fx+' '+(fy+R+1)+')'; var fg=el('g',{transform:ftr},svg); var fg2=el('g',{transform:ftr},svg2);
     var shade=el('circle',{cx:0,cy:0,r:R*.55,class:'il-shade'},fg);
     var petals=[];
     for(var k=0;k<5;k++){
       var a=k*72-90, pr=R;
-      var pg=el('g',{transform:'rotate('+a+')'},fg);
+      var pg=el('g',{transform:'rotate('+a+')'},fg2);
       var pp=el('path',{d:'M0 0 C'+(pr*.25)+' '+(-pr*.45)+' '+(pr*.9)+' '+(-pr*.4)+' '+pr+' 0 C'+(pr*.9)+' '+(pr*.4)+' '+(pr*.25)+' '+(pr*.45)+' 0 0',class:'il-petal'},pg);
       var pl=pp.getTotalLength(); pp.style.strokeDasharray=pl; pp.style.strokeDashoffset=pl; pp.style.transition='stroke-dashoffset 1.1s cubic-bezier(.6,0,.2,1) '+(k*.14)+'s';
       petals.push([pp,pl]);
     }
-    var core=el('circle',{cx:0,cy:0,r:2.2,fill:'#1d1b19','fill-opacity':'.75',class:'il-dot'},fg);
+    var core=el('circle',{cx:0,cy:0,r:2.2,fill:'#d8d6d2',class:'il-dot'},fg2);
     var cap=el('text',{x:0,y:R+28,'text-anchor':'middle',class:'il-cap'},fg);
     var l1=lang==='en'?['one line,','for life']:['eine Linie,','für immer'];
     l1.forEach(function(t,i){var ts=el('tspan',{x:0,dy:i?17:0},cap);ts.textContent=t;});
     flower={petals:petals,shade:shade,core:core,cap:cap};
     ring=el('circle',{r:6,class:'il-ring'},svg);
-    tip=el('circle',{r:2.3,class:'il-tip'},svg);
+    tip=el('circle',{r:2.3,class:'il-tip'},svg2);
     built=true;
     if(reduce){cur=total;} else {cur=Math.min(cur,target());}
     render(true); kick();
