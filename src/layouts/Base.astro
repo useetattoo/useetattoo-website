@@ -179,6 +179,17 @@ const localBusinessSchema = {
     @media(min-width:1024px) and (max-width:1279px){.cookie-banner{width:300px}}
     @media(max-width:640px){.ck-inner{padding:16px 18px;gap:14px}.ck-prefs{padding:0 18px 16px}.ck-actions{width:100%;gap:8px}.ck-btn{flex:1 1 100%;min-width:0;padding:12px 10px}
       .cookie-banner{max-height:100vh;overflow-y:auto}}
+    /* CRO H-3 mobile (PREVIEW, needs niloo OK per ND-379): at 390x844 the bar was 271px
+       and covered the form after the jump and Josef's sticky CTA. Phones only: the three
+       first-layer buttons sit in one row of three equal columns (ND-390 equal size and
+       weight kept), tighter padding and a slightly smaller text size. Text, links, button
+       labels, order and consent logic unchanged. The Einstellungen layer keeps its layout. */
+    @media(max-width:640px){
+      .ck-inner{padding:12px 14px;gap:10px}
+      .ck-text{font-size:12.5px;line-height:1.5}
+      .ck-inner .ck-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+      .ck-inner .ck-btn{font-size:11px;letter-spacing:.05em;line-height:1.25;padding:10px 4px;white-space:normal}
+    }
     /* Footer legal links */
     .foot-legal{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
     .foot-legal a,.cookie-settings-link{color:inherit;opacity:.75;transition:opacity .3s var(--ease)}
