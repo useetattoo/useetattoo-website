@@ -27,7 +27,9 @@ const ctaDefs = {
     ? { href: GIFT_URL, de: 'Gutschein kaufen', en: 'Buy a gift card', ext: false }
     : { href: giftHref, de: 'Gutscheine im Studio', en: 'Gift cards in the studio', ext: false },
 };
-const ctas = c.ctas.map((k) => ctaDefs[k]);
+const ctas = c.ctas.map((k) => ({ ...ctaDefs[k], key: k }));
+// ND-650: every Fresha link carries an id starting with booking-fresha-cta- (destination unchanged).
+const freshaId = (k) => `booking-fresha-cta-campaign-${c.slug}-${k}`;
 
 const title = `${c.title.de} · ${c.eyebrow.de} | Usee Tattoo`;
 const description = `${c.sub.de} ${c.offer.de} ${c.sub.en}`;
@@ -83,7 +85,7 @@ const description = `${c.sub.de} ${c.offer.de} ${c.sub.en}`;
     <div class="wrap cp-narrow">
       <div class="cp-note">
         <p class="cp-note-text">Diese Aktion startet am {startDe}. Schau dann wieder vorbei.<span>This offer starts on {startEn}. Check back then.</span></p>
-        <div class="cp-cta"><a class="cp-btn cp-btn-main" href={BOOK_URL} target="_blank" rel="noopener">Termin buchen / Book now</a></div>
+        <div class="cp-cta"><a id={freshaId('pre')} class="cp-btn cp-btn-main" href={BOOK_URL} target="_blank" rel="noopener">Termin buchen / Book now</a></div>
       </div>
     </div>
   </section>
@@ -93,7 +95,7 @@ const description = `${c.sub.de} ${c.offer.de} ${c.sub.en}`;
     <div class="wrap cp-narrow">
       <div class="cp-note">
         <p class="cp-note-text">Diese Aktion ist beendet. Danke für dein Interesse!<span>This offer has ended. Thanks for your interest!</span></p>
-        <div class="cp-cta"><a class="cp-btn cp-btn-main" href={BOOK_URL} target="_blank" rel="noopener">Termin buchen / Book now</a></div>
+        <div class="cp-cta"><a id={freshaId('post')} class="cp-btn cp-btn-main" href={BOOK_URL} target="_blank" rel="noopener">Termin buchen / Book now</a></div>
       </div>
     </div>
   </section>
@@ -108,7 +110,7 @@ const description = `${c.sub.de} ${c.offer.de} ${c.sub.en}`;
         <p class="cp-small">{c.offer.small.de}<span>{c.offer.small.en}</span></p>
         <div class="cp-cta">
           {ctas.map((b, i) => (
-            <a class={`cp-btn ${i === 0 ? 'cp-btn-light' : 'cp-btn-ghost'}`} href={b.href} target={b.ext ? '_blank' : undefined} rel={b.ext ? 'noopener' : undefined}>{b.de} / {b.en}</a>
+            <a id={b.ext ? freshaId(`live-${b.key}`) : undefined} class={`cp-btn ${i === 0 ? 'cp-btn-light' : 'cp-btn-ghost'}`} href={b.href} target={b.ext ? '_blank' : undefined} rel={b.ext ? 'noopener' : undefined}>{b.de} / {b.en}</a>
           ))}
         </div>
       </div>
