@@ -281,6 +281,9 @@ footer{background:#0e0d0d;color:#b9b2a5;padding:80px 0 46px}
 .dh-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:stretch}
 .dh-grid .portrait{position:relative;overflow:hidden;background:#e3ddd1;filter:grayscale(1) contrast(1.02);min-height:100%}
 .dh-grid .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Desktop: next to a long text (e.g. Josef DE with the consultation box) the portrait was stretched to the
+   full text height and showed only a narrow strip of the face. It is now at most 700px high and stays in view while the text scrolls. */
+@media(min-width:961px){.dh-grid .portrait{min-height:0;max-height:700px;position:sticky;top:96px}}
 .dh-txt .eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--bronze);margin-bottom:22px}
 .dh-txt h1{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(40px,6vw,72px);line-height:1;margin-bottom:16px}
 .dh-txt .spec{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze-dk);margin-bottom:32px}
@@ -298,6 +301,8 @@ footer{background:#0e0d0d;color:#b9b2a5;padding:80px 0 46px}
   filter:grayscale(.15);transition:filter .9s var(--ease),transform 1s var(--ease)}
 .pf-fresh a:hover img{filter:grayscale(0);transform:scale(1.03)}
 @media(max-width:600px){.pf-fresh{grid-template-columns:repeat(2,1fr)}}
+/* phones, odd number of new works: the first one is shown large so no cell stays empty */
+@media(max-width:600px){.pf-fresh.pf-odd>:first-child{grid-column:span 2}}
 .pf-masonry{column-count:4;column-gap:14px}
 .pf-masonry a{display:block;margin:0 0 14px;overflow:hidden;background:#e6e0d4;break-inside:avoid;cursor:zoom-in}
 .pf-masonry img{width:100%;filter:grayscale(.15);transition:filter .9s var(--ease),transform 1s var(--ease)}

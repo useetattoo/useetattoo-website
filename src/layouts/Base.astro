@@ -454,8 +454,13 @@ const localBusinessSchema = {
       }catch(e){}
       // reveal on scroll
       try{
-        var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.12});
-        document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+        // A block is revealed once 12% of it is on screen. For a block taller than most of the screen
+        // (long galleries) 12% is hundreds of pixels, so it stayed invisible while scrolling: reveal those
+        // slightly before they enter the screen (second observer with a 300px margin).
+        var show=function(e,ob){ e.target.classList.add('in'); io.unobserve(e.target); if(early) early.unobserve(e.target); };
+        var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) show(e); }); },{threshold:.12});
+        var early=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting && (e.target.matches('.pf-masonry,.pf-fresh') || e.boundingClientRect.height>innerHeight*.8)) show(e); }); },{rootMargin:'0px 0px 300px 0px'});
+        document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); early.observe(el); });
       }catch(e){ document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); }); }
       // countdown(s)
       try{
