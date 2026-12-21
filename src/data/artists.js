@@ -13,7 +13,7 @@ export const artists = [
     // lines 1-5 verbatim; line 6 (rating) omitted until niloo supplies a sourced figure.
     consult: {
       de: {
-        h: 'Foto-Realismus in Schwarz-Grau. Erst das Gespräch, dann der Entwurf.',
+        h: 'Foto-Realismus in Schwarz-Grau. Schon im Gespräch zeigt dir Josef, wo Licht und Schatten auf deiner Haut sitzen müssen, damit das Motiv wie ein Foto wirkt.',
         intro: 'Das Gespräch kostet nichts. Abgerechnet wird ab dem Tattoo-Termin.',
         lines: [
           'Ein Entwurf ohne Gespräch hat keine Grundlage. Deshalb steht das Gespräch am Anfang und nicht auf der Rechnung.',

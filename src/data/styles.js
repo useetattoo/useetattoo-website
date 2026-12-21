@@ -99,8 +99,8 @@ export const styles = [
               {
                                     q: { de: 'Wird bei Fine Line nachgestochen, wenn eine Linie es braucht?', en: 'Is a fine line piece touched up if a line needs it?' },
                                     a: {
-                                                                      de: 'Ja. Dünne Linien verlieren beim Heilen als erste an Deckung, und wie viel eine Haut behält, sieht man erst danach. Deshalb wird nach vollständiger Heilung beurteilt und nachgestochen, wenn eine Stelle es braucht, ohne Aufpreis. Das gilt für jedes Tattoo aus diesem Studio; bei Fine Line fällt es nur früher auf.',
-                                                                      en: "Yes. Thin lines are the first to lose coverage while healing, and how much a skin keeps is only visible afterwards. So the piece is judged once healing is complete and touched up where a spot needs it, at no extra cost. That applies to every tattoo from this studio; with fine line it simply shows earlier.",
+                                                                      de: 'Ja, wenn eine Linie es nach der Abheilung braucht. Nicht jedes Fine Line Tattoo braucht ein Nachstechen, sehr feine Linien und Stellen an Händen und Fingern brauchen es häufiger. Die Feinheit des Motivs opfern wir dafür nicht. Sollte es nötig sein, ist der Nachstechtermin inklusive.',
+                                                                      en: "Yes, if a line needs it after healing. Not every fine line tattoo needs a touch-up, though very fine lines and spots on hands and fingers need one more often. We don't give up the delicacy of the design to avoid it. If it's needed, the touch-up appointment is included.",
                                     },
               },
               {
