@@ -9,8 +9,9 @@ export const artists = [
     // opens Fresha with Josef pre-selected (employeeId=3319240), the same link as the
     // approved Google Ads sitelink (ND-428). Elsewhere `book` stays unchanged.
     pageBook: 'https://www.fresha.com/a/usee-tattoo-studio-berlin-neue-kantstrasse-6-hrwzrip0/booking?menu=true&pId=1394031&dppub=true&employeeId=3319240',
-    // ND-432 consultation block (DE only). Text = ADS-CRO HANDOFF 30.10, section 6,
+    // ND-432 consultation block. DE text = ADS-CRO HANDOFF 30.10, section 6,
     // lines 1-5 verbatim; line 6 (rating) omitted until niloo supplies a sourced figure.
+    // EN added 21.12.2026 (Hossein: both languages must match); translation of the DE text.
     consult: {
       de: {
         h: 'Foto-Realismus in Schwarz-Grau. Schon im Gespräch zeigt dir Josef, wo Licht und Schatten auf deiner Haut sitzen müssen, damit das Motiv wie ein Foto wirkt.',
@@ -23,6 +24,18 @@ export const artists = [
           'Die Anzahlung kommt mit dem Tattoo-Termin, nicht mit der Beratung, und wird von deinem Endpreis abgezogen.',
         ],
         cta: 'Beratung anfragen',
+      },
+      en: {
+        h: 'Photo-realism in black and grey. Already in the consultation, Josef shows you where light and shadow have to sit on your skin so the piece reads like a photograph.',
+        intro: 'The consultation costs nothing. Billing starts with the tattoo appointment.',
+        lines: [
+          'A design without a conversation has no foundation. That is why the conversation comes first and is not on the bill.',
+          'At the studio in Charlottenburg or by video if you are not in Berlin.',
+          'The sketch is made during the conversation, in front of you. Not later by email.',
+          'At the end you know the price range and the number of sessions.',
+          'The deposit comes with the tattoo appointment, not with the consultation, and is deducted from your final price.',
+        ],
+        cta: 'Request a consultation',
       },
     },
     // Josef mobile (2026-11-11, niloo CRITICAL): on phones the first screen shows his

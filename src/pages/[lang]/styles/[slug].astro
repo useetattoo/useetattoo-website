@@ -6,7 +6,7 @@ import { t, langs } from '../../../data/i18n.js';
 import { styles, stylesBySlug } from '../../../data/styles.js';
 import { site } from '../../../data/site.js';
 import { artistsBySlug } from '../../../data/artists.js';
-import { gallery } from '../../../lib/gallery.js';
+import { gallery, imgSize } from '../../../lib/gallery.js';
 import MotifRequest from '../../../components/MotifRequest.astro';
 import { motifRequest } from '../../../data/motifRequest.js';
 
@@ -150,7 +150,7 @@ const descParas = style.desc[lang].split('\n\n');
 <div class="pf-masonry reveal">
 {restImgs.map((src) => (
 <div class="pf-item">
-<a data-lb={src} data-rq><img src={src} alt={`${style.name[lang]}, Usee Tattoo`} loading="lazy" /></a>
+<a data-lb={src} data-rq><img src={src} {...imgSize(src)} alt={`${style.name[lang]}, Usee Tattoo`} loading="lazy" /></a>
 <button type="button" class="rq-btn" data-rq-open>{RQ.btn}</button>
 </div>
 ))}

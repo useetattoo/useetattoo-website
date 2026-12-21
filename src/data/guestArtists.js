@@ -83,12 +83,9 @@ export const guestArtists = [
         en: 'Looking back: Mihai Turuianu, black and grey realism and surrealism, was a guest artist at Usee Tattoo in Berlin from 22 to 29 April 2027.',
       },
     },
-    // Gallery, in this order.
-    // ON HOLD (21.12.2026, Hossein): the three works with well-known film or cartoon figures are removed
-    // until management answers. Files: held-assets/guest_artists/mihai-turuianu/ (13-leg, 14-arm,
-    // 15-healed-fresh, each with -thumb). To bring them back: move the six files to
-    // public/images/guest_artists/mihai-turuianu/ and add { img: '13-leg' }, { img: '14-arm' },
-    // { img: '15-healed-fresh' } at the END of this list (management: never as the first image).
+    // Gallery, in this order. Works with well-known film or cartoon figures (13, 14, 15) stay at the very END:
+    // management's note says they must never be the first image. They were on hold on 21.12.2026 and were
+    // put back the same day after management's OK (Hossein).
     works: [
       { img: '01-portrait-child' },
       { img: '02-full-back' },
@@ -102,6 +99,9 @@ export const guestArtists = [
       { img: '10-sleeve-lettering' },
       { video: '11-back-lion' },
       { video: '12-portrait' },
+      { img: '13-leg' },
+      { img: '14-arm' },
+      { img: '15-healed-fresh' },
     ].map((w) => (w.img
       ? { type: 'img', thumb: `${MIHAI}/${w.img}-thumb.webp`, full: `${MIHAI}/${w.img}.webp` }
       : { type: 'video', src: `${MIHAI}/${w.video}.mp4`, poster: `${MIHAI}/${w.video}-poster.webp` })),

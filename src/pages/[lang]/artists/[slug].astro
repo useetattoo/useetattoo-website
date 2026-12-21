@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import { t, langs } from '../../../data/i18n.js';
 import { site } from '../../../data/site.js';
 import { artists } from '../../../data/artists.js';
-import { gallery } from '../../../lib/gallery.js';
+import { gallery, imgSize } from '../../../lib/gallery.js';
 import FirstWorks from '../../../components/FirstWorks.astro';
 import firstWorksData from '../../../data/firstWorks.json';
 import MotifRequest from '../../../components/MotifRequest.astro';
@@ -52,7 +52,7 @@ const mHref = toForm ? '#quick-form' : book;
 const mLabel = toForm ? L.sendIdeaPhoto : L.bookConsult;
 // ND-482: ids carry booking-fresha-cta only where the button really goes to Fresha.
 const mId = toForm ? undefined : `booking-fresha-cta-${artist.slug}`;
-const consult = artist.consult?.[lang]; // ND-432 consultation block (DE only)
+const consult = artist.consult?.[lang]; // ND-432 consultation block (DE + EN)
 // ND-442: GTM trigger "Click - Booking Fresha CTA" = Just Links, Click ID contains
 // booking-fresha-cta. Josef's booking links get a unique id carrying that string
 // (ids must be unique per page). ND-650 (17.12.2026): every artist whose bio/portfolio
@@ -152,7 +152,7 @@ const breadcrumbSchema = {
         <div class="pf-masonry reveal">
           {restImgs.map((src) => (
             <div class="pf-item">
-              <a data-lb={src} data-rq={rqOn ? '' : undefined}><img src={src} alt={`${artist.name}, Usee Tattoo`} loading="lazy" /></a>
+              <a data-lb={src} data-rq={rqOn ? '' : undefined}><img src={src} {...imgSize(src)} alt={`${artist.name}, Usee Tattoo`} loading="lazy" /></a>
               {rqOn && <button type="button" class="rq-btn" data-rq-open>{RQ.btn}</button>}
             </div>
           ))}
