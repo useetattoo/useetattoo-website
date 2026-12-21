@@ -1,0 +1,193 @@
+---
+// "Dieses Motiv anfragen / Request this design": request dialog for one work of a gallery.
+// Opens from a [data-rq-open] button next to an image, or from the button in the full-screen viewer
+// (event "motif:open" from Lightbox.astro). The image is an <a data-lb="…" data-rq> element.
+// Sends through Web3Forms like the other site forms, so it lands in info@useetattoo.com; the e-mail
+// names the image (file name, direct link, link that opens it on the website) and the section.
+// Place this component at the top level of a page, never inside a .reveal element.
+import { motifRequest } from '../data/motifRequest.js';
+const { lang = 'de', context = '' } = Astro.props; // context: e.g. "Artist: Josef" or "Stil: Fine Line"
+const c = motifRequest[lang];
+---
+<div class="rq" id="rq" role="dialog" aria-modal="true" aria-labelledby="rqTitle" data-context={context}>
+  <div class="rq-panel">
+    <button type="button" class="rq-x" id="rqX" aria-label={c.close}>&times;</button>
+    <div class="rq-side">
+      <div class="rq-img"><img id="rqImg" alt={c.imgAlt} /></div>
+      <h2 id="rqTitle">{c.title}</h2>
+      <p class="rq-intro">{c.intro}</p>
+    </div>
+    <div class="rq-main">
+      <div class="rq-sent" id="rqSent" hidden>
+        <p>{c.sent}</p>
+        <button type="button" class="cta primary rq-back" id="rqBack">{c.sentClose}</button>
+      </div>
+      <form id="motifForm" method="POST" action="https://api.web3forms.com/submit" data-sending={c.sending}>
+        <input type="hidden" name="access_key" value="3c230d18-5a06-494a-9786-6c0a58e1d5a0" />
+        <input type="hidden" name="subject" value="Motiv-Anfrage (useetattoo.com)" />
+        <input type="hidden" name="from_name" value="Usee Tattoo Website" />
+        <input type="hidden" name="replyto" value="" />
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+        <input type="hidden" name="Requested design" value="" />
+        <input type="hidden" name="Section" value={context} />
+        <input type="hidden" name="Design image" value="" />
+        <input type="hidden" name="Open on website" value="" />
+        <fieldset class="rq-want">
+          <legend>{c.want} <span class="rq-req" aria-hidden="true">*</span></legend>
+          {c.wantOptions.map((o) => (
+            <label class="rq-radio"><input type="radio" name="Request" value={o.v} required /><span>{o.label}</span></label>
+          ))}
+        </fieldset>
+        <div class="rq-grid">
+          <label>{c.name}<input type="text" name="name" autocomplete="name" /></label>
+          <label>{c.email} <span class="rq-req" aria-hidden="true">*</span><input type="email" name="email" autocomplete="email" required /></label>
+          <label>{c.phone}<input type="tel" name="phone" autocomplete="tel" /></label>
+          <label>{c.placement}<input type="text" name="Placement" placeholder={c.phPlacement} /></label>
+          <label>{c.size}<input type="text" name="Approximate size" placeholder={c.phSize} /></label>
+          <label>{c.time}<input type="text" name="Preferred time" placeholder={c.phTime} /></label>
+        </div>
+        <label>{c.message} <span class="rq-opt">({c.optional})</span><textarea name="message" rows="3" maxlength="1500"></textarea></label>
+        <label class="rq-consent"><input type="checkbox" name="Privacy consent" value="yes" required /><span><Fragment set:html={c.consent} /> <span class="rq-req" aria-hidden="true">*</span></span></label>
+        <input type="hidden" name="Submitted from" value="" />
+        <p class="rq-err" id="rqErr" role="alert" hidden>{c.error}</p>
+        <button type="submit" class="cta primary rq-submit">{c.submit}</button>
+        <p class="rq-note"><span class="rq-req" aria-hidden="true">*</span> {c.required}</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  /* "Dieses Motiv anfragen" button next to a work (.pf-item wraps image + button) */
+  /* touch screens: always visible, as a small text link under the image */
+  .rq-btn{display:block;width:100%;background:none;border:0;border-radius:0;cursor:pointer;text-align:left;padding:9px 0 4px;font-family:'Inter',sans-serif;
+    font-size:12.5px;line-height:1.3;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-color:var(--bronze);text-underline-offset:4px}
+  /* mouse: a bar over the lower edge of the image, shown on hover or keyboard focus */
+  @media(hover:hover) and (pointer:fine){
+    .rq-btn{position:absolute;left:0;right:0;bottom:0;text-align:center;padding:14px 10px;background:rgba(14,13,13,.88);color:var(--paper);
+      font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;
+      opacity:0;transform:translateY(8px);transition:opacity .35s var(--ease),transform .35s var(--ease),background .3s}
+    .pf-item:hover .rq-btn,.rq-btn:focus-visible{opacity:1;transform:none}
+    .rq-btn:hover{background:var(--bronze)}
+  }
+
+  /* request dialog */
+  .rq{position:fixed;inset:0;z-index:120;background:rgba(8,7,7,.8);display:none;align-items:center;justify-content:center;padding:24px}
+  .rq.on{display:flex}
+  .rq-panel{position:relative;background:var(--paper);width:min(1000px,100%);max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);overflow-y:auto;
+    display:grid;grid-template-columns:.8fr 1.2fr;box-shadow:0 24px 80px rgba(0,0,0,.45)}
+  .rq-x{position:absolute;top:8px;right:10px;width:44px;height:44px;background:none;border:0;font-size:30px;line-height:1;color:var(--ink-soft);cursor:pointer;z-index:2}
+  .rq-x:hover{color:var(--ink)}
+  .rq-side{background:var(--paper-2);padding:40px 34px;border-right:1px solid var(--line)}
+  .rq-img{margin-bottom:26px}
+  .rq-img img{display:block;width:auto;height:auto;max-width:min(100%,280px);max-height:340px}
+  .rq-side h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(28px,3.2vw,36px);line-height:1.1;margin:0 0 14px}
+  .rq-intro{color:var(--ink-soft);font-size:14.5px;line-height:1.75;margin:0}
+  .rq-main{padding:40px 38px 34px}
+  .rq form label,.rq-want legend{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze-dk);margin-bottom:18px}
+  .rq-want{border:0;padding:0;margin:0 0 22px;min-width:0}
+  .rq-want legend{padding:0;margin-bottom:10px}
+  .rq form label.rq-radio{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding:13px 14px;border:1px solid var(--line);background:var(--white);cursor:pointer;
+    font-size:15px;letter-spacing:normal;text-transform:none;color:var(--ink);transition:border-color .3s var(--ease)}
+  .rq form label.rq-radio:hover,.rq form label.rq-radio:has(input:checked){border-color:var(--ink)}
+  .rq-radio input,.rq-consent input{accent-color:var(--ink);width:18px;height:18px;flex:0 0 auto;margin:0}
+  .rq-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+  .rq input[type=text],.rq input[type=email],.rq input[type=tel],.rq textarea{width:100%;margin-top:8px;padding:13px 14px;border:1px solid var(--line);background:var(--white);
+    font-family:'Inter',sans-serif;font-size:16px;color:var(--ink);letter-spacing:normal;text-transform:none;border-radius:0;transition:border-color .4s var(--ease)}
+  .rq input:focus,.rq textarea:focus{outline:none;border-color:var(--bronze)}
+  .rq input::placeholder{color:#a9a297}
+  .rq textarea{resize:vertical}
+  .rq-opt{letter-spacing:.06em;color:#9a9186}
+  .rq-req{color:var(--bronze-dk)}
+  .rq form label.rq-consent{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.6;letter-spacing:normal;text-transform:none;color:var(--ink-soft);cursor:pointer;margin:4px 0 22px}
+  .rq-consent input{margin-top:2px}
+  .rq-consent a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+  .rq-submit{background:var(--ink)!important;color:var(--paper)!important;border:0;cursor:pointer;font-family:'Inter',sans-serif}
+  .rq-submit:hover{background:var(--bronze)!important}
+  .rq-submit[disabled]{opacity:.6;cursor:default}
+  .rq-note{margin:14px 0 0;font-size:12px;color:var(--ink-soft)}
+  .rq-err{margin:0 0 16px;padding:12px 14px;border:1px solid #b4503c;color:#8c3524;font-size:14px;line-height:1.5;background:#fbf1ee}
+  .rq-sent{padding:30px 0}
+  .rq-sent p{font-family:'Cormorant Garamond',serif;font-size:26px;line-height:1.3;margin:0 0 26px;color:var(--ink)}
+  .rq-back{background:var(--ink)!important;color:var(--paper)!important;border:0;cursor:pointer;font-family:'Inter',sans-serif}
+  .rq-sent[hidden],.rq-err[hidden]{display:none}
+  @media(max-width:860px){
+    .rq{padding:0;align-items:stretch}
+    .rq-panel{width:100%;max-height:none;height:100%;grid-template-columns:1fr;align-content:start;box-shadow:none}
+    .rq-side{display:grid;grid-template-columns:92px 1fr;gap:6px 16px;align-items:center;padding:22px 56px 20px 20px;border-right:0;border-bottom:1px solid var(--line)}
+    .rq-img{margin:0}
+    .rq-img img{max-width:100%;max-height:120px}
+    .rq-side h2{margin:0;font-size:28px}
+    .rq-intro{grid-column:1 / -1;margin-top:10px;font-size:14px;line-height:1.7}
+    .rq-main{padding:24px 20px 40px}
+    .rq-grid{grid-template-columns:1fr}
+    .rq-submit{width:100%;text-align:center}
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var box = document.getElementById('rq'), form = document.getElementById('motifForm');
+    if (!box || !form) return;
+    var img = document.getElementById('rqImg'), sent = document.getElementById('rqSent'), err = document.getElementById('rqErr');
+    var btn = form.querySelector('button[type="submit"]'), btnText = btn.textContent, lastFocus = null;
+    var set = function (name, val) { var el = form.querySelector('input[type="hidden"][name="' + name + '"]'); if (el) el.value = val; };
+
+    function open(el, from) {
+      if (!el) return;
+      var src = el.getAttribute('data-lb') || '', thumb = el.querySelector('img');
+      var file = decodeURIComponent(src.split('/').pop());
+      img.src = (thumb && (thumb.currentSrc || thumb.src)) || src;
+      set('Requested design', file);
+      set('Design image', location.origin + src);
+      set('Open on website', location.origin + location.pathname + '?motiv=' + encodeURIComponent(file));
+      form.setAttribute('data-file', file);
+      // a new request for another image after a sent one: show the form again
+      sent.hidden = true; err.hidden = true; form.style.display = '';
+      lastFocus = from || null;
+      box.classList.add('on'); document.documentElement.style.overflow = 'hidden';
+      box.querySelector('.rq-panel').scrollTop = 0;
+      var first = form.querySelector('input[type="radio"]'); if (first) first.focus({ preventScroll: true });
+    }
+    function close() {
+      box.classList.remove('on'); document.documentElement.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-rq-open]');
+      if (!b) return;
+      e.preventDefault();
+      var item = b.closest('.pf-item');
+      open(item && item.querySelector('[data-rq]'), b);
+    });
+    document.addEventListener('motif:open', function (e) { open(e.detail && e.detail.el, null); });
+    document.getElementById('rqX').addEventListener('click', close);
+    document.getElementById('rqBack').addEventListener('click', close);
+    box.addEventListener('mousedown', function (e) { if (e.target === box) close(); });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('on')) close(); });
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      err.hidden = true;
+      var choice = (form.querySelector('input[name="Request"]:checked') || {}).value || '';
+      var ctx = box.getAttribute('data-context') || '';
+      set('subject', 'Motiv-Anfrage: ' + (ctx ? ctx + ' · ' : '') + (form.getAttribute('data-file') || '') + ' · ' + choice.split(' / ')[0]);
+      set('replyto', (form.querySelector('input[name="email"]') || {}).value || '');
+      set('Submitted from', document.title + ' | ' + location.origin + location.pathname);
+      btn.disabled = true; btn.textContent = form.getAttribute('data-sending');
+      try {
+        var res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+        var data = await res.json();
+        if (!data.success) throw new Error('send failed');
+        form.reset(); form.style.display = 'none';
+        sent.hidden = false; box.querySelector('.rq-panel').scrollTop = 0;
+        var back = document.getElementById('rqBack'); if (back) back.focus({ preventScroll: true });
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'lead_consultation_form', form_id: 'motifForm', form_interest: choice, page_path: location.pathname });
+      } catch (x) {
+        err.hidden = false;
+      }
+      btn.disabled = false; btn.textContent = btnText;
+    });
+  })();
+</script>

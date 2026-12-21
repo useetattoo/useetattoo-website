@@ -2,6 +2,7 @@
 import '../styles/fonts.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
+import Lightbox from '../components/Lightbox.astro';
 import { site } from '../data/site.js';
 
 // Standalone bilingual (DE + EN) THANK-YOU page for the BIKE DAYS BERLIN activation.
@@ -139,7 +140,7 @@ const og = site.domain + '/images/bikedays/bikedays-hero.webp';
   </footer>
 
   {/* Lightbox for flash sheets */}
-  <div class="bd-lb" id="bdLb" role="dialog" aria-label="Flash sheet"><img id="bdLbImg" src="" alt="Flash sheet" /></div>
+  <Lightbox lang="de" />
 
 </div>
 
@@ -184,18 +185,6 @@ const og = site.domain + '/images/bikedays/bikedays-hero.webp';
     } catch (e) {
       document.querySelectorAll('.bd-rise').forEach(function (el) { el.classList.add('in'); });
     }
-  })();
-  // Flash-sheet lightbox
-  (function () {
-    var lb = document.getElementById('bdLb');
-    var lbImg = document.getElementById('bdLbImg');
-    if (!lb || !lbImg) return;
-    var closeLb = function () { lb.classList.remove('on'); lbImg.src = ''; };
-    document.querySelectorAll('[data-lb]').forEach(function (el) {
-      el.addEventListener('click', function () { lbImg.src = el.getAttribute('data-lb'); lb.classList.add('on'); });
-    });
-    lb.addEventListener('click', closeLb);
-    addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
   })();
 </script>
 
@@ -263,9 +252,6 @@ const og = site.domain + '/images/bikedays/bikedays-hero.webp';
     color:var(--ink-soft);padding:14px;text-align:center;border-top:1px solid var(--line)}
 
   /* ---------- LIGHTBOX ---------- */
-  .bd-lb{position:fixed;inset:0;z-index:1000;background:rgba(10,9,9,.93);display:none;align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
-  .bd-lb.on{display:flex}
-  .bd-lb img{max-width:100%;max-height:100%;width:auto;height:auto;box-shadow:0 14px 48px rgba(0,0,0,.55)}
 
   /* ---------- FOOTER ---------- */
   .bd-footer{background:#0b0a0a;color:rgba(244,241,234,.75);padding:48px 0;text-align:center}

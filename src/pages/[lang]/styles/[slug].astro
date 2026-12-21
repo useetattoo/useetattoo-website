@@ -7,6 +7,8 @@ import { styles, stylesBySlug } from '../../../data/styles.js';
 import { site } from '../../../data/site.js';
 import { artistsBySlug } from '../../../data/artists.js';
 import { gallery } from '../../../lib/gallery.js';
+import MotifRequest from '../../../components/MotifRequest.astro';
+import { motifRequest } from '../../../data/motifRequest.js';
 
 export function getStaticPaths() {
 const paths = [];
@@ -20,6 +22,7 @@ return paths;
 const { lang } = Astro.params;
 const { style } = Astro.props;
 const L = t[lang];
+const RQ = motifRequest[lang]; // "Dieses Motiv anfragen" on every work (management 21.12.2026)
 const imgs = gallery(`/images/TattooStyle/${style.folder}`, { exclude: ['Highlight'] });
 const heroImg = style.hero ? `/images/TattooStyle/${style.folder}/${style.hero}` : imgs[0];
 // Don't repeat the hero/cover image inside the gallery grid below it.
@@ -96,7 +99,7 @@ const descParas = style.desc[lang].split('\n\n');
 <div class="eyebrow">{L.stylesTitle}</div>
 <h1>{h1}</h1>
 <div class="spec">{style.tagline[lang]}</div>
-{hasFirst && <FirstWorks works={firstWorks} href={primaryBook} label={mLabel} id={mId} />}
+{hasFirst && <FirstWorks works={firstWorks} href={primaryBook} label={mLabel} id={mId} rq />}
 {descParas.map((para) => <p>{para}</p>)}
 {featured.length === 0 && primaryBook && (<p style="margin-top:24px"><a class="cta primary" style="background:var(--ink);color:var(--paper)" href={primaryBook} target={ext(primaryBook) ? "_blank" : undefined} rel={ext(primaryBook) ? "noopener" : undefined}>{L.bookNow}</a></p>)}{featured.map((a) => (
 <div class="s-artist-card">
@@ -133,13 +136,19 @@ const descParas = style.desc[lang].split('\n\n');
 {freshImgs.length > 0 && (
 <div class="pf-fresh reveal" style={`--fresh-cols:${Math.min(freshImgs.length, 5)}`}>
 {freshImgs.map((src) => (
-<a data-lb={src}><img src={src} alt={`${style.name[lang]}, Usee Tattoo`} loading="lazy" /></a>
+<div class="pf-item">
+<a data-lb={src} data-rq><img src={src} alt={`${style.name[lang]}, Usee Tattoo`} loading="lazy" /></a>
+<button type="button" class="rq-btn" data-rq-open>{RQ.btn}</button>
+</div>
 ))}
 </div>
 )}
 <div class="pf-masonry reveal">
 {restImgs.map((src) => (
-<a data-lb={src}><img src={src} alt={`${style.name[lang]}, Usee Tattoo`} loading="lazy" /></a>
+<div class="pf-item">
+<a data-lb={src} data-rq><img src={src} alt={`${style.name[lang]}, Usee Tattoo`} loading="lazy" /></a>
+<button type="button" class="rq-btn" data-rq-open>{RQ.btn}</button>
+</div>
 ))}
 </div>
 </div>
@@ -163,6 +172,7 @@ const descParas = style.desc[lang].split('\n\n');
 </section>
 )}
 {hasFirst && <FirstWorks part="sticky" href={primaryBook} label={mLabel} id={mId} />}
+<MotifRequest lang={lang} context={`Stil: ${style.name.de}`} />
 {related.length > 0 && (
 <section class="related-styles" style="padding:30px 0 80px">
 <div class="wrap">

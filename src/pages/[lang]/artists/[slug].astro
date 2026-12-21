@@ -6,6 +6,8 @@ import { artists } from '../../../data/artists.js';
 import { gallery } from '../../../lib/gallery.js';
 import FirstWorks from '../../../components/FirstWorks.astro';
 import firstWorksData from '../../../data/firstWorks.json';
+import MotifRequest from '../../../components/MotifRequest.astro';
+import { motifRequest } from '../../../data/motifRequest.js';
 
 export function getStaticPaths() {
   const paths = [];
@@ -37,6 +39,9 @@ const firstWorks = (artist.firstWorks
   ? artist.firstWorks.map((w) => ({ src: w.src, full: w.full, alt: w.alt[lang] }))
   : (firstWorksData[`artist-${artist.slug}`] || []).map((w) => ({ ...w, alt: `${artist.name}, Usee Tattoo` })));
 const hasFirst = firstWorks.length > 0;
+// "Dieses Motiv anfragen" on every tattoo work (management 21.12.2026); not on the piercing page.
+const rqOn = !artist.piercing;
+const RQ = motifRequest[lang];
 const book = artist.pageBook || artist.book; // ND-432: Josef -> Fresha with Josef pre-selected
 const toForm = !!artist.toForm; // ND-485: buttons -> #quick-form on this page
 const mHref = toForm ? '#quick-form' : book;
@@ -91,7 +96,7 @@ const breadcrumbSchema = {
         <div class="eyebrow">{L.nav.artists}</div>
         <h1>{artist.name}</h1>
         <div class="spec">{artist.specialties[lang]}</div>
-        {hasFirst && <FirstWorks works={firstWorks} href={mHref} label={mLabel} id={mId} />}
+        {hasFirst && <FirstWorks works={firstWorks} href={mHref} label={mLabel} id={mId} rq={rqOn} />}
         {consult && (
           <div class="dh-consult" id="beratung">
             <h2>{consult.h}</h2>
@@ -133,13 +138,19 @@ const breadcrumbSchema = {
         {freshImgs.length > 0 && (
           <div class="pf-fresh reveal" style={`--fresh-cols:${Math.min(freshImgs.length, 5)}`}>
             {freshImgs.map((src) => (
-              <a data-lb={src}><img src={src} alt={`${artist.name}, Usee Tattoo`} loading="lazy" /></a>
+              <div class="pf-item">
+                <a data-lb={src} data-rq={rqOn ? '' : undefined}><img src={src} alt={`${artist.name}, Usee Tattoo`} loading="lazy" /></a>
+                {rqOn && <button type="button" class="rq-btn" data-rq-open>{RQ.btn}</button>}
+              </div>
             ))}
           </div>
         )}
         <div class="pf-masonry reveal">
           {restImgs.map((src) => (
-            <a data-lb={src}><img src={src} alt={`${artist.name}, Usee Tattoo`} loading="lazy" /></a>
+            <div class="pf-item">
+              <a data-lb={src} data-rq={rqOn ? '' : undefined}><img src={src} alt={`${artist.name}, Usee Tattoo`} loading="lazy" /></a>
+              {rqOn && <button type="button" class="rq-btn" data-rq-open>{RQ.btn}</button>}
+            </div>
           ))}
         </div>
       </div>
@@ -147,6 +158,7 @@ const breadcrumbSchema = {
   )}
 
   {hasFirst && <FirstWorks part="sticky" href={mHref} label={mLabel} id={mId} />}
+  {rqOn && <MotifRequest lang={lang} context={`Artist: ${artist.name}`} />}
 
   {consult && (
     <style>

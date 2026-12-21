@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import QuickForm from '../components/QuickForm.astro';
 import GiftTeaser from '../components/GiftTeaser.astro';
+import Lightbox from '../components/Lightbox.astro';
 import { site } from '../data/site.js';
 
 const { lang = 'de', title, description, ogImage, noAlternate = false, noLoader = false, alternates = null, noindex = false } = Astro.props;
@@ -402,7 +403,6 @@ const localBusinessSchema = {
     </a>
   </div>
 
-  <div class="lb" id="lb"><span class="x" id="lbx">&times;</span><img id="lbimg" alt="" /></div>
 
   <script is:inline>
     (function(){
@@ -503,16 +503,9 @@ const localBusinessSchema = {
           });
         });
       }catch(e){}
-      // lightbox
-      try{
-        var lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbx=document.getElementById('lbx');
-        document.querySelectorAll('[data-lb]').forEach(function(el){ el.addEventListener('click',function(e){ e.preventDefault(); lbimg.src=el.getAttribute('data-lb'); lb.classList.add('on'); }); });
-        var closeLb=function(){ lb.classList.remove('on'); lbimg.src=''; };
-        if(lbx) lbx.addEventListener('click',closeLb);
-        if(lb) lb.addEventListener('click',function(e){ if(e.target===lb) closeLb(); });
-        addEventListener('keydown',function(e){ if(e.key==='Escape') closeLb(); });
-      }catch(e){}
+      // lightbox: see src/components/Lightbox.astro (slideshow with arrows, keys and swipe)
     })();
   </script>
+  <Lightbox lang={lang} />
 </body>
 </html>

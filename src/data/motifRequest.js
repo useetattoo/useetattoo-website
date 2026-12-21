@@ -1,0 +1,46 @@
+// "Dieses Motiv anfragen / Request this design" (management, Nilou, 21.12.2026).
+// Button on every work in the artist portfolios and the style galleries, form in a dialog,
+// e-mail to info@useetattoo.com that names the image. No prices are shown.
+// Button label, heading, intro text and field labels are management's wording; do not change without them.
+export const motifRequest = {
+  de: {
+    btn: 'Dieses Motiv anfragen',
+    title: 'Dieses Motiv anfragen',
+    intro: 'Du möchtest genau dieses Motiv, eine Variante davon oder erst mehr darüber erfahren? Schick uns deine Anfrage. Jedes Tattoo passen wir an die Person an, die es trägt: Größe, Platzierung und Details stimmt dein Artist mit dir ab, bevor ein Termin entsteht. Die Beratung ist kostenlos, den Preis erfährst du nach dem Gespräch.',
+    want: 'Was möchtest du?',
+    wantOptions: [
+      { v: 'Genau dieses Motiv / Exactly this design', label: 'Genau dieses Motiv' },
+      { v: 'Eine angepasste Variante / An adapted version', label: 'Eine angepasste Variante' },
+      { v: 'Erst Infos und Beratung / Information and a consultation first', label: 'Erst Infos und Beratung' },
+    ],
+    name: 'Name', email: 'E-Mail', phone: 'Telefon / WhatsApp', placement: 'Körperstelle', size: 'Ungefähre Größe', time: 'Wunschzeitraum', message: 'Nachricht',
+    optional: 'optional', required: 'Pflichtfeld',
+    phPlacement: 'z. B. Unterarm', phSize: 'z. B. 10 cm', phTime: 'z. B. nächsten Monat',
+    consent: 'Ich bin einverstanden, dass Usee Tattoo meine Angaben nutzt, um meine Anfrage zu beantworten. Mehr dazu in der <a href="/de/datenschutz/" target="_blank" rel="noopener">Datenschutzerklärung</a>.',
+    submit: 'Anfrage senden', sending: 'Wird gesendet …',
+    sent: 'Danke! Wir haben deine Anfrage zu diesem Motiv erhalten und melden uns per E-Mail bei dir.',
+    sentClose: 'Zurück zur Galerie',
+    error: 'Das hat leider nicht geklappt. Bitte versuch es noch einmal oder schreib uns direkt an info@useetattoo.com.',
+    close: 'Schließen', imgAlt: 'Ausgewähltes Motiv',
+  },
+  en: {
+    btn: 'Request this design',
+    title: 'Request this design',
+    intro: 'You want exactly this design, a variation of it, or first want to know more? Send us your request. Every tattoo is adapted to the person who wears it: your artist agrees size, placement and details with you before an appointment is set. The consultation is free, and you get the price after the conversation.',
+    want: 'What would you like?',
+    wantOptions: [
+      { v: 'Genau dieses Motiv / Exactly this design', label: 'Exactly this design' },
+      { v: 'Eine angepasste Variante / An adapted version', label: 'An adapted version' },
+      { v: 'Erst Infos und Beratung / Information and a consultation first', label: 'Information and a consultation first' },
+    ],
+    name: 'Name', email: 'Email', phone: 'Phone / WhatsApp', placement: 'Placement', size: 'Approximate size', time: 'Preferred time', message: 'Message',
+    optional: 'optional', required: 'required',
+    phPlacement: 'e.g. forearm', phSize: 'e.g. 10 cm', phTime: 'e.g. next month',
+    consent: 'I agree that Usee Tattoo may use my details to answer my request. More in our <a href="/en/datenschutz/" target="_blank" rel="noopener">privacy policy</a>.',
+    submit: 'Send request', sending: 'Sending …',
+    sent: 'Thank you! We have received your request for this design and will get back to you by email.',
+    sentClose: 'Back to the gallery',
+    error: 'Sorry, that did not work. Please try again or email us directly at info@useetattoo.com.',
+    close: 'Close', imgAlt: 'Selected design',
+  },
+};

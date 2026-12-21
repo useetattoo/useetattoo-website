@@ -6,7 +6,8 @@
 //   (never while the cookie banner is open). Must sit outside any .reveal ancestor.
 // Desktop (>960px) is untouched: both parts only display below 960px.
 // works: [{ src (400x500 thumb), full (lightbox), alt }]
-const { part = 'block', works = [], href, label, id } = Astro.props;
+// rq: true marks the works as requestable ("Dieses Motiv anfragen" in the full-screen viewer).
+const { part = 'block', works = [], href, label, id, rq = false } = Astro.props;
 const ext = /^https?:/.test(href || '');
 const target = ext ? '_blank' : undefined;
 const rel = ext ? 'noopener' : undefined;
@@ -16,7 +17,7 @@ const rel = ext ? 'noopener' : undefined;
     <a class="cta primary dh-mbook" id={id ? `${id}-mbook` : undefined} href={href} target={target} rel={rel}>{label}</a>
     <div class="dh-works">
       {works.map((w, i) => (
-        <a data-lb={w.full}><img src={w.src} alt={w.alt} width="400" height="500" loading={i < 3 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" /></a>
+        <a data-lb={w.full} data-rq={rq ? '' : undefined}><img src={w.src} alt={w.alt} width="400" height="500" loading={i < 3 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" /></a>
       ))}
     </div>
   </div>
