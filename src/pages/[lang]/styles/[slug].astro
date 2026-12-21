@@ -66,6 +66,11 @@ function faqAnswerHtml(item) {
       text = text.replace(anchor, `<a href="${href}">${anchor}</a>`);
     }
   }
+  // ND-673 / ND-670: optional closing sentence with a link to a journal article.
+  if (item.more) {
+    const [pre, anchor, href, post] = item.more[lang];
+    text += ` ${pre}<a class="faq-more" href="${href}">${anchor}</a>${post}`;
+  }
   return text;
 }
 const h1 = style.h1?.[lang] || style.name[lang];
@@ -83,7 +88,7 @@ const faqSchema = faq.length > 0 ? {
   mainEntity: faq.map((item) => ({
     '@type': 'Question',
     name: item.q[lang],
-    acceptedAnswer: { '@type': 'Answer', text: item.a[lang] },
+    acceptedAnswer: { '@type': 'Answer', text: item.more ? `${item.a[lang]} ${item.more[lang][0]}${item.more[lang][1]}${item.more[lang][3]}` : item.a[lang] },
   })),
 } : null;
 const descParas = style.desc[lang].split('\n\n');

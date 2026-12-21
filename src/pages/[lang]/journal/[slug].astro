@@ -37,11 +37,15 @@ const proof = lang === 'de'
   ? `${site.reviews.rating.de} von 5 aus ${site.reviews.count} ${site.reviews.de} · Neue Kantstraße 6, Charlottenburg · seit 2020`
   : `${site.reviews.rating.en} out of 5 from ${site.reviews.count} ${site.reviews.en} · Neue Kantstraße 6, Charlottenburg · since 2020`;
 
+// FAQ answers may contain [[/path/|anchor]]: link on the page, plain anchor text in the schema.
+const plain = (s) => s.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, '$1');
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: article.faq[lang].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  mainEntity: article.faq[lang].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })),
 };
+// ND-670: one CTA per article; dataLayer event journal_cta_click on click (GTM tag: DEV-BROWSER).
+const ctaHref = article.ctaHref ? article.ctaHref[lang] : `/${lang}/consultation/`;
 ---
 <Base lang={lang} title={article.metaTitle[lang]} description={article.metaDesc[lang]} alternates={alternates} ogImage={article.hero || article.heroImg?.src || article.heroPair?.[0].src}>
   <article class="jn">
@@ -78,7 +82,7 @@ const faqSchema = {
       )}
 
       <div class="jn-cta reveal">
-        <a class="cta primary" style="background:var(--ink);color:var(--paper)" href={`/${lang}/consultation/`}>{article.cta ? article.cta[lang] : ui.cta}</a>
+        <a id={`journal-cta-${article.id}`} class="cta primary jn-cta-btn" style="background:var(--ink);color:var(--paper)" href={ctaHref} data-article={article.slug.de} data-target={ctaHref}>{article.cta ? article.cta[lang] : ui.cta}</a>
         {!article.noWhatsApp && <p class="jn-wa">{ui.waPre}<a href={site.whatsapp} target="_blank" rel="noopener">{ui.wa}</a></p>}
       </div>
 
@@ -87,7 +91,7 @@ const faqSchema = {
         {article.faq[lang].map(([q, a]) => (
           <details>
             <summary>{q}</summary>
-            <p>{a}</p>
+            <p set:html={rich(a)} />
           </details>
         ))}
         {KLAERUNG_OPEN && article.faqKlaerung && <p class="jn-klaerung">[{article.faqKlaerung[lang]}]</p>}
@@ -114,6 +118,18 @@ const faqSchema = {
     </div>
   </article>
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script is:inline>
+    (function () {
+      var b = document.querySelector('.jn-cta-btn');
+      if (!b) return;
+      b.addEventListener('click', function () {
+        try {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: 'journal_cta_click', journal_article: b.getAttribute('data-article'), cta_target: b.getAttribute('data-target'), cta_lang: document.documentElement.lang });
+        } catch (e) {}
+      });
+    })();
+  </script>
 
   <style>
     .jn{padding:70px 0 100px}
@@ -143,6 +159,7 @@ const faqSchema = {
     .jn-faq details{border-top:1px solid var(--line);padding:16px 0}
     .jn-faq details:last-child{border-bottom:1px solid var(--line)}
     .jn-faq summary{cursor:pointer;font-size:16px;color:var(--ink);line-height:1.5}
+    .jn-faq details p :global(.jn-inline){color:var(--bronze-dk);text-decoration:underline;text-underline-offset:2px}
     .jn-faq details p{color:var(--ink-soft);font-size:15.5px;line-height:1.8;margin:12px 0 0}
     .jn-signoff{font-size:13px;color:var(--ink-soft);margin:0 0 40px}
     .jn-more-h{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze-dk)}

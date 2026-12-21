@@ -201,6 +201,8 @@ export const styles = [
             faq: [
               {
                                     q: { de: 'Welche Größe braucht ein Porträt-Tattoo?', en: 'What size does a portrait tattoo need to be?' },
+                                    // ND-673 / ND-670 internal link (SEO Content 21.12.2026, Teil C3)
+                                    more: { de: ['Welches Foto sich als Vorlage eignet, steht im Artikel ', 'Porträt-Tattoo, die Vorlage', '/de/journal/portraet-tattoo-vorlage/', '.'], en: ['Which photo works as a reference is in our article ', 'Portrait tattoo, the reference photo', '/en/journal/portrait-tattoo-reference-photo/', '.'] },
                                     a: {
                                                                       de: 'Die Technik ist immer Realistic, unabhängig von der Größe. Wie groß dein Porträt werden muss, hängt davon ab, wie viel Gesichtsdetail du willst: Josef sagt dir in der Beratung genau, welche Größe nötig ist, damit die gewünschten Details tatsächlich sichtbar bleiben. Die richtige Größe und die richtige Stelle am Körper wirken sich dabei genauso stark auf das Ergebnis aus wie die Technik selbst.',
                                                                       en: "The technique is always Realistic, regardless of size. How large your portrait needs to be depends on how much facial detail you want: Josef tells you in the consultation exactly what size is needed for that detail to actually read. The right size and the right spot on the body affect the result just as much as the technique itself.",

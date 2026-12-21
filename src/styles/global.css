@@ -228,6 +228,7 @@ summary::-webkit-details-marker{display:none}
 summary .plus{color:var(--bronze);font-size:22px;transition:transform .5s var(--ease);flex-shrink:0}
 details[open] summary .plus{transform:rotate(45deg)}
 details .ans{padding:0 60px 30px 0;color:var(--ink-soft);font-size:15.5px;line-height:1.8;max-width:720px}
+details .ans a.ans-link,.faq-item a.faq-more{color:var(--bronze-dk);text-decoration:underline;text-underline-offset:2px}
 
 /* visit + map */
 .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px}
