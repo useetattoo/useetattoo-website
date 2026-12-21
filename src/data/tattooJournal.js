@@ -255,9 +255,9 @@ const allTattooJournal = [
           'Manche Haut reagiert auf den Klebstoff des Films. Wer schon weiß, dass er auf Pflaster oder Wundauflagen reagiert, sagt das vor dem Termin. Dann arbeiten wir von Anfang an anders.',
           'Ohne Film gilt in den ersten zwei bis drei Tagen nach dem Termin: nicht duschen, nur mit einem feuchten Tuch tupfen, danach eine dünne Schicht Tattoo-Pflegecreme. Einzelheiten in [[a2|Second-Skin auf dem frischen Tattoo]].',
         ] },
-        { h: 'Nachkontrolle und Nachstechen: gehören dazu, ohne Zeitlimit', c: [
+        { h: 'Wenn eine Stelle Nachstechen braucht', c: [
           'Haut hält Pigment unterschiedlich. Zwei Menschen, dieselbe Nadel, dieselbe Tiefe: Nach vier Wochen sieht es nicht gleich aus. Das ist Biologie, kein Fehler.',
-          'Deshalb ist ein Tattoo erst nach der Abheilung fertig, nicht auf dem Stuhl. Nachkontrolle und, wenn eine Stelle es braucht, Nachstechen gehören bei jedem Tattoo aus unserem Studio dazu, ohne Aufpreis und ohne Zeitlimit, wenn die Pflegehinweise befolgt wurden. Nicht als Aktion, sondern als Standard, weil die Arbeit sonst nicht abgeschlossen ist.',
+          'Nicht jedes Tattoo braucht ein Nachstechen. Ob eine Stelle es braucht, zeigt sich erst nach der Abheilung. Sollte es nötig sein, ist es bei uns inklusive, ohne Aufpreis und ohne Zeitlimit, wenn die Pflegehinweise befolgt wurden. Sehr feine Linien und Stellen an Händen und Fingern brauchen es häufiger.',
           { img: IMG_HEALED },
         ] },
         { h: 'Wann du dich meldest', c: [
@@ -297,9 +297,9 @@ const allTattooJournal = [
           'Some skin reacts to the adhesive of the film. If you already know you react to plasters or wound dressings, tell us before the appointment. Then we work differently from the start.',
           'Without the film, for the first two to three days after the appointment: no showering, only dab the tattoo with a damp cloth, then a thin layer of tattoo aftercare cream. Details in [[a2|Second skin on a fresh tattoo]].',
         ] },
-        { h: 'Follow-up check and touch-up: part of the work, no time limit', c: [
+        { h: 'If a spot needs a touch-up', c: [
           'Skin holds ink differently. Two people, the same needle, the same depth: after four weeks it does not look the same. That is biology, not a mistake.',
-          'That is why a tattoo is finished after it has healed, not in the chair. A follow-up check and, if a spot needs it, a touch-up are part of every tattoo from our studio, at no extra cost and with no time limit, provided the aftercare guidance was followed. Not as a promotion, but as the standard, because otherwise the work is not complete.',
+          "Not every tattoo needs a touch-up. Whether a spot needs one only shows once it has healed. If it does, it's included, at no extra cost and with no time limit, provided the aftercare guidance was followed. Very fine lines and spots on hands and fingers need one more often.",
           { img: IMG_HEALED },
         ] },
         { h: 'When to get in touch', c: [
@@ -314,7 +314,7 @@ const allTattooJournal = [
         ['Darf ich mit der Second-Skin duschen?', 'Ja. Der Film ist von außen wasserdicht. Lange Duschen können den Rand lösen. Duschgel und Shampoo laufen nicht über den Film.'],
         ['Ist Flüssigkeit unter dem Film ein schlechtes Zeichen?', 'Nein. Das ist Wundwasser mit etwas Farbe darin und gehört zur Heilung.'],
         ['Wie oft creme ich mein Tattoo ein?', 'Einmal täglich, sehr dünn, ab dem Tag, an dem der Film runter ist, für zwei Wochen. Eine Tattoo-Pflegecreme aus der Apotheke oder einem Fachgeschäft reicht. Die Haut soll danach nicht glänzen.'],
-        ['Ist Nachstechen bei Usee Tattoo inklusive?', 'Ja, bei jedem Tattoo, ohne Aufpreis und ohne Zeitlimit, wenn die Pflegehinweise befolgt wurden. Haut hält Pigment unterschiedlich, deshalb ist ein Tattoo erst nach der Abheilung fertig.'],
+        ['Ist Nachstechen bei Usee Tattoo inklusive?', 'Ja. Nicht jedes Tattoo braucht ein Nachstechen. Sollte deines es nach der Abheilung brauchen, ist es inklusive, ohne Aufpreis und ohne Zeitlimit, wenn die Pflegehinweise befolgt wurden.'],
         ['Wann darf ich wieder ins Schwimmbad oder in die Sauna?', 'Frühestens nach vier Wochen. Die Oberfläche schließt sich früher, die Heilung darunter nicht.'],
       ],
       en: [
@@ -322,7 +322,7 @@ const allTattooJournal = [
         ['Can I shower with the second skin on?', 'Yes. The film is waterproof from the outside. Long showers can loosen the edge. Shower gel and shampoo run off the film.'],
         ['Is fluid under the film a bad sign?', 'No. It is wound fluid with a little ink in it, and part of healing.'],
         ['How often do I put cream on my tattoo?', 'Once a day, very thin, from the day the film comes off, for two weeks. A tattoo aftercare cream from a pharmacy or specialist shop is enough. The skin should not shine afterwards.'],
-        ['Is a touch-up included at Usee Tattoo?', 'Yes, for every tattoo, at no extra cost and with no time limit, provided the aftercare guidance was followed. Skin holds ink differently, so a tattoo is finished once it has healed.'],
+        ['Is a touch-up included at Usee Tattoo?', "Yes. Not every tattoo needs one. If yours needs a touch-up after healing, it's included, at no extra cost and with no time limit, provided the aftercare guidance was followed."],
         ['When can I go swimming or to the sauna again?', 'After four weeks at the earliest. The surface closes sooner; the healing underneath does not.'],
       ],
     },
@@ -518,9 +518,9 @@ const allTattooJournal = [
         { h: 'Woche 4 bis Woche 6: der verlässliche Zeitpunkt', c: [
           'Hier wird beurteilt, nicht früher. Was jetzt zu sehen ist, ist das Tattoo: die Sättigung des Schwarz, die Sauberkeit der Linien, die Übergänge im Grau. Hat eine Stelle Pigment verloren, ist das an dieser Stelle sichtbar und nicht mehr über die ganze Fläche verteilt. Dafür gibt es die Nachkontrolle.',
         ] },
-        { h: 'Warum die Nachkontrolle zur Arbeit gehört', c: [
+        { h: 'Wenn eine Stelle Pigment verloren hat', c: [
           'Haut hält Pigment unterschiedlich. Zwei Menschen, dieselbe Nadel, dieselbe Tiefe, dieselbe Farbe: Nach fünf Wochen sieht es nicht gleich aus. Der Ellenbogen hält anders als der Unterarm, die Rippe anders als die Schulter.',
-          'Deshalb ist ein Tattoo erst nach der Abheilung fertig, nicht auf dem Stuhl. Nachkontrolle und, wenn eine Stelle es braucht, Nachstechen gehören bei jedem Tattoo aus unserem Studio dazu, ohne Aufpreis und ohne Zeitlimit, wenn die Pflegehinweise befolgt wurden. Nicht als Aktion, sondern als Standard.',
+          'Deshalb beurteilst du dein Tattoo nach der Abheilung, nicht auf dem Stuhl. Sollte eine Stelle dann ein Nachstechen brauchen, ist es bei uns inklusive, ohne Aufpreis und ohne Zeitlimit, wenn die Pflegehinweise befolgt wurden. Nicht jedes Tattoo braucht eins.',
         ] },
         { h: 'Was du uns schicken kannst, und wann', c: [
           'Wenn du unsicher bist, schick uns ein Foto. Damit wir etwas erkennen: Tageslicht, kein Blitz, keine Deckenlampe direkt darüber, ein Bild von der ganzen Fläche und eins von der Stelle, die dich stört.',
@@ -553,9 +553,9 @@ const allTattooJournal = [
         { h: 'Week 4 to week 6: the reliable moment', c: [
           'This is when you judge it, not earlier. What you see now is the tattoo: the saturation of the black, the cleanness of the lines, the transitions in the grey. If a spot has lost ink, it shows in that spot and is no longer spread across the whole area. That is what the follow-up check is for.',
         ] },
-        { h: 'Why the follow-up check is part of the work', c: [
+        { h: 'If a spot has lost ink', c: [
           'Skin holds ink differently. Two people, the same needle, the same depth, the same ink: after five weeks it does not look the same. The elbow holds differently from the forearm, the ribs differently from the shoulder.',
-          'That is why a tattoo is finished after it has healed, not in the chair. A follow-up check and, if a spot needs it, a touch-up are part of every tattoo from our studio, at no extra cost and with no time limit, provided the aftercare guidance was followed. Not as a promotion, but as the standard.',
+          "That is why you judge your tattoo once it has healed, not in the chair. If a spot then needs a touch-up, it's included, at no extra cost and with no time limit, provided the aftercare guidance was followed. Not every tattoo needs one.",
         ] },
         { h: 'What you can send us, and when', c: [
           'If you are unsure, send us a photo. So we can actually see something: daylight, no flash, no ceiling light directly above, one picture of the whole area and one of the spot that bothers you.',
@@ -569,14 +569,14 @@ const allTattooJournal = [
         ['Warum sieht mein Tattoo in Woche zwei blass aus?', 'Über den Linien liegt häufig eine Schicht neuer, noch nicht durchsichtiger Haut. Sie macht Farben blass und Konturen weich und klärt sich meist in Woche drei bis vier.'],
         ['Mein Tattoo schuppt. Ist das normal?', 'Ja. Die Haut über dem Tattoo erneuert sich. Schuppen werden nicht abgezogen, sie fallen von selbst ab.'],
         ['Es sieht aus, als fehlt an einer Stelle Farbe. Was jetzt?', 'Vor Woche vier ist das kein verlässliches Urteil. Ab Woche vier schaust du dir die Stelle an und meldest dich für die Nachkontrolle.'],
-        ['Kostet das Nachstechen extra?', 'Nein. Nachkontrolle und Nachstechen gehören bei jedem Tattoo zur Arbeit, ohne Aufpreis und ohne Zeitlimit, wenn die Pflegehinweise befolgt wurden. Ein Tattoo ist erst nach der Abheilung fertig.'],
+        ['Kostet das Nachstechen extra?', 'Nein. Sollte dein Tattoo nach der Abheilung ein Nachstechen brauchen, ist es inklusive, ohne Zeitlimit, wenn die Pflegehinweise befolgt wurden. Nicht jedes Tattoo braucht eins.'],
       ],
       en: [
         ['When is a tattoo fully healed?', 'The surface closes after about two weeks; the healing underneath takes four to six. Judge it from week four.'],
         ['Why does my tattoo look pale in week two?', 'A layer of new, not yet transparent skin often sits over the lines. It makes colours pale and outlines soft, and usually clears in week three to four.'],
         ['My tattoo is flaking. Is that normal?', 'Yes. The skin over the tattoo is renewing itself. Do not peel the flakes; they fall off on their own.'],
         ['It looks like ink is missing in one spot. What now?', 'Before week four, that is not a reliable judgement. From week four, look at the spot and get in touch for the follow-up check.'],
-        ['Does a touch-up cost extra?', 'No. A follow-up check and a touch-up are part of every tattoo, at no extra cost and with no time limit, provided the aftercare guidance was followed. A tattoo is finished once it has healed.'],
+        ['Does a touch-up cost extra?', "No. If your tattoo needs a touch-up after healing, it's included, with no time limit, provided the aftercare guidance was followed. Not every tattoo needs one."],
       ],
     },
   },
