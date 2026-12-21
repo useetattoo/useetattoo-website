@@ -1,10 +1,83 @@
 // Guest Artists switch.
-// false = the guest artists page is off: not built, hidden from the menu, footer, sitemap and homepage,
-// and /de|en/events/guest-artists/ redirects to past events (public/_redirects, remove those lines when switching back on).
-export const guestArtistsActive = false;
+// true  = the guest artists page is on: built, shown in the menu, footer, sitemap and on the homepage.
+// false = the page is off: not built, hidden everywhere. When switching OFF, also add these 4 lines to
+//         the top of public/_redirects so old links do not end on a 404:
+//           /de/events/guest-artists /de/events/past-events/ 302
+//           /de/events/guest-artists/ /de/events/past-events/ 302
+//           /en/events/guest-artists /en/events/past-events/ 302
+//           /en/events/guest-artists/ /en/events/past-events/ 302
+export const guestArtistsActive = true;
 
-// Guest artists to show on the page once it is active again (new artist goes here).
-export const guestArtists = [];
+const MIHAI = '/images/guest_artists/mihai-turuianu';
+
+// Guest artists shown on /de|en/events/guest-artists/. The first one is also the homepage teaser.
+// Text source: "Mihai Turuianu — Text für die Website (DE + EN) — 22.–29.04.2027", Stand 21.12.2026.
+export const guestArtists = [
+  {
+    slug: 'mihai-turuianu',
+    name: 'Mihai Turuianu',
+    ig: 'turuianu.mihai',
+    portrait: `${MIHAI}/profile.webp`,
+    homeImg: `${MIHAI}/home-teaser.webp`,
+    homeImgPos: 'center 10%', // which part of the image the wide desktop crop on the homepage shows
+    // Last day of the residency (Berlin time). After this date the page should be switched off or updated.
+    until: '2027-04-29',
+    // Interest that the contact form preselects on this page (must match an option in QuickForm.astro).
+    formInterest: { de: 'Guest Artist / Event', en: 'Guest artist / event' },
+    spec: {
+      de: 'Black & Grey Realism · vom 22. bis 29. April 2027 bei Usee Tattoo',
+      en: 'Black and grey realism · 22 to 29 April 2027 at Usee Tattoo',
+    },
+    metaTitle: {
+      de: 'Mihai Turuianu, Black & Grey Realism, vom 22. bis 29. April 2027 bei Usee Tattoo',
+      en: 'Mihai Turuianu, black and grey realism, 22 to 29 April 2027 at Usee Tattoo',
+    },
+    metaDescription: {
+      de: 'Guest Artist Mihai Turuianu: Black & Grey Realism und Surrealism. Vom 22. bis 29. April 2027 bei Usee Tattoo in Berlin. Schick uns deine Idee und Referenzbilder.',
+      en: 'Guest artist Mihai Turuianu: black and grey realism and surrealism. From 22 to 29 April 2027 at Usee Tattoo in Berlin. Send us your idea and reference images.',
+    },
+    text: {
+      de: [
+        'Mihai Turuianu baut seine Bilder aus zwei Welten. Ein Gesicht, so fein schattiert, dass du die Falten um die Augen und das Licht in der Pupille siehst, und direkt daneben tiefes Schwarz, Pinselspuren und Schrift, die das Motiv aufbrechen. Aus diesem Wechsel entsteht die Tiefe seiner Arbeiten.',
+        'Er arbeitet in Black & Grey Realism und Surrealism, am liebsten auf großen Flächen. Bei Rücken, Beinen oder Brust folgt seine Komposition der Form des Körpers. Geboren in Bukarest, ist er lange durch Europa gereist. Heute ist er Resident Artist bei No Regrets in Bristol.',
+        'Vom 22. bis 29. April 2027 arbeitet er bei Usee Tattoo in Berlin. Eine Sitzung geht von 12 bis 18 Uhr, größere Projekte brauchen oft zwei oder drei Sitzungen. Schick uns deine Idee und Referenzbilder. Mihai schaut sie sich an und sagt uns, wie viel Zeit dein Motiv braucht. Danach legen wir deine Termine fest.',
+        'Mihai nimmt Black & Grey Realism und abstrakte schwarze Kompositionen an. Fine Line und Minimal-Tattoos macht er nicht.',
+      ],
+      en: [
+        'Mihai Turuianu builds his images from two worlds. A face shaded so finely that you see the lines around the eyes and the light in the pupil, and right next to it deep black, brush strokes and lettering that break the image open. That contrast is where the depth in his work comes from.',
+        'He works in black and grey realism and surrealism, and he is at his best on large areas. On backs, legs or chests his composition follows the shape of the body. Born in Bucharest, he travelled through Europe for years and is now a resident artist at No Regrets in Bristol.',
+        'From 22 to 29 April 2027 he is working at Usee Tattoo in Berlin. A session runs from 12:00 to 18:00, and larger projects often need two or three sessions. Send us your idea and reference images. Mihai looks at them and tells us how much time your piece needs, then we set your dates.',
+        'Mihai takes on black and grey realism and abstract black compositions. He does not do fine line or minimal tattoos.',
+      ],
+    },
+    // Homepage teaser (sentences taken from the text above).
+    home: {
+      de: 'Black & Grey Realism und Surrealism, am liebsten auf großen Flächen. Vom 22. bis 29. April 2027 arbeitet Mihai Turuianu bei Usee Tattoo in Berlin.',
+      en: 'Black and grey realism and surrealism, at his best on large areas. From 22 to 29 April 2027 Mihai Turuianu is working at Usee Tattoo in Berlin.',
+    },
+    // Gallery, in this order. Management note (21.12.2026): works with well-known film or cartoon
+    // figures must not be the first image, so they stay at the very end (13, 14, 15).
+    works: [
+      { img: '01-portrait-child' },
+      { img: '02-full-back' },
+      { img: '03-hand-machine' },
+      { img: '04-bear' },
+      { img: '05-portrait-beard' },
+      { img: '06-chest' },
+      { img: '07-sleeve' },
+      { img: '08-forearm-lettering' },
+      { img: '09-calf' },
+      { img: '10-sleeve-lettering' },
+      { video: '11-back-lion' },
+      { video: '12-portrait' },
+      { img: '13-leg' },
+      { img: '14-arm' },
+      { img: '15-healed-fresh' },
+    ].map((w) => (w.img
+      ? { type: 'img', thumb: `${MIHAI}/${w.img}-thumb.webp`, full: `${MIHAI}/${w.img}.webp` }
+      : { type: 'video', src: `${MIHAI}/${w.video}.mp4`, poster: `${MIHAI}/${w.video}-poster.webp` })),
+  },
+];
 
 // BACKUP: the five past guest artists, removed from the site on 18.12.2026 at management's request.
 // Kept for reference only; nothing imports this list. Their photos stay in public/images/guest_artists/.

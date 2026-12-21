@@ -8,7 +8,7 @@ import { gallery } from '../../lib/gallery.js';
 import { googleReviews } from '../../data/reviews.js';
 import CampaignStrip from '../../components/CampaignStrip.astro';
 import GiftSeasonBand from '../../components/GiftSeasonBand.astro';
-import { guestArtistsActive } from '../../data/guestArtists.js';
+import { guestArtistsActive, guestArtists } from '../../data/guestArtists.js';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -16,6 +16,7 @@ export function getStaticPaths() {
 const { lang } = Astro.params;
 const L = t[lang];
 const base = `/${lang}`;
+const guest = guestArtists[0]; // current guest artist for the homepage teaser (src/data/guestArtists.js)
 
 // Reviews carousel: group into slides of `perSlide`. Monogram initials for avatars without a photo.
 const rvInitials = (name) => name.trim().split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
@@ -326,13 +327,22 @@ const homeGallery = [
   <section id="events">
     <div class="wrap">
       <div class="events-row home-ev-row reveal">
+        {guest ? (
+        <div class="txt">
+          <div class="eyebrow">Guest Artist</div>
+          <h2>{guest.name}</h2>
+          <p>{guest.home[lang]}</p>
+          <a class="link-underline" href={`${base}/events/guest-artists/`}>{lang === 'de' ? 'Zum Guest Artist' : 'Meet the guest artist'}</a>
+        </div>
+        ) : (
         <div class="txt">
           <div class="eyebrow">{L.eventsEyebrow}</div>
           <h2 set:html={L.eventsTitle.replace(/<br>/g, " <br>")}></h2>
           <p>{L.eventsText}</p>
           <a class="link-underline" href={`${base}/events/guest-artists/`}>{L.eventsLink}</a>
         </div>
-        <div class="ph"><img src="/images/past_events/opening/Opening_6.webp" alt="Guest artist tattooing at Usee Tattoo" loading="lazy" /></div>
+        )}
+        <div class="ph"><img src={guest ? guest.homeImg : '/images/past_events/opening/Opening_6.webp'} style={guest?.homeImgPos ? `object-position:${guest.homeImgPos}` : undefined} alt={guest ? `${guest.name}, Guest Artist, Usee Tattoo` : 'Guest artist tattooing at Usee Tattoo'} loading="lazy" /></div>
       </div>
     </div>
   </section>

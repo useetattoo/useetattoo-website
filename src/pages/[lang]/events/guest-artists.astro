@@ -2,87 +2,115 @@
 import Base from '../../../layouts/Base.astro';
 import { langs, t } from '../../../data/i18n.js';
 import { site } from '../../../data/site.js';
-import { guestArtistsActive } from '../../../data/guestArtists.js';
+import { guestArtistsActive, guestArtists } from '../../../data/guestArtists.js';
 
 export function getStaticPaths() {
   // page is only built while guest artists are switched on (src/data/guestArtists.js)
   return guestArtistsActive ? langs.map((lang) => ({ params: { lang } })) : [];
 }
 const { lang } = Astro.params;
-const base = `/${lang}`;
-
-const past = []; // the five past artists were removed 18.12.2026; backup in src/data/guestArtists.js
-
-const monthDe = { May: 'Mai', June: 'Juni', July: 'Juli', October: 'Oktober', December: 'Dezember', March: 'März' };
-const whenLabel = (w) => (lang === 'de' ? w.replace(/^\w+/, (m) => monthDe[m] || m) : w);
+const L = t[lang];
+const first = guestArtists[0];
 
 const c = {
   de: { title: 'Guest Artists | UseeTattoo Studio, Berlin', description: 'Guest Artist Residencies bei Usee Tattoo Berlin. Artists aus aller Welt, limitierte Plätze.',
-    crumb: 'Events', eyebrow: 'Events', h1: 'Guest Artist<br>Residencies',
-    lead: 'Wir laden Artists aus aller Welt für limitierte Residencies in unser Studio. Von konzeptioneller Fine Line bis Lettering. Wenige Plätze, jedes Mal.',
-    upcoming: 'Kommende Artists', tba: 'In Kürze', tbaText: 'Der nächste Gast-Artist wird bald bekannt gegeben. Folge uns, um deinen Platz zu sichern.',
-    pastTitle: 'Vergangene Artists', follow: 'Auf Instagram folgen', fromLabel: 'aus' },
+    eyebrow: 'Guest Artist', h1: 'Guest Artist<br>Residencies',
+    tba: 'In Kürze', tbaText: 'Der nächste Gast-Artist wird bald bekannt gegeben. Folge uns, um deinen Platz zu sichern.',
+    follow: 'Auf Instagram folgen', videoLabel: 'Video einer Arbeit von' },
   en: { title: 'Guest Artists | UseeTattoo Studio, Berlin', description: 'Guest artist residencies at Usee Tattoo Berlin. Artists from around the world, limited seats.',
-    crumb: 'Events', eyebrow: 'Events', h1: 'Guest Artist<br>Residencies',
-    lead: 'We invite artists from around the world for limited residencies at our studio. From conceptual fine line to lettering. A few seats, each time.',
-    upcoming: 'Upcoming Artists', tba: 'To be announced', tbaText: 'Our next guest artist will be revealed soon. Follow us to secure your spot.',
-    pastTitle: 'Past Artists', follow: 'Follow on Instagram', fromLabel: 'from' },
+    eyebrow: 'Guest Artist', h1: 'Guest Artist<br>Residencies',
+    tba: 'To be announced', tbaText: 'Our next guest artist will be revealed soon. Follow us to secure your spot.',
+    follow: 'Follow on Instagram', videoLabel: 'Video of a piece by' },
 }[lang];
+
+const title = first ? `${first.metaTitle[lang]} | Berlin` : c.title;
+const description = first ? first.metaDescription[lang] : c.description;
 ---
-<Base lang={lang} title={c.title} description={c.description}>
-  <section class="detail-hero">
-    <div class="wrap">
-      <a class="link-underline" href={`${base}/events/`} style="font-size:11px">{lang === 'de' ? 'Zurück zu' : 'Back to'} {c.crumb}</a>
-      <div class="dh-txt reveal" style="max-width:760px;margin-top:30px">
-        <div class="eyebrow">{c.eyebrow}</div>
-        <h1 set:html={c.h1}></h1>
-        <p class="bio" style="max-width:560px">{c.lead}</p>
+<Base lang={lang} title={title} description={description} ogImage={first?.portrait}>
+  {guestArtists.length === 0 && (
+    <section class="detail-hero" style="padding-bottom:96px">
+      <div class="wrap">
+        <div class="dh-txt reveal" style="max-width:760px;margin-top:30px">
+          <div class="eyebrow">Events</div>
+          <h1 set:html={c.h1}></h1>
+        </div>
+        <div class="upcoming reveal">
+          <div class="tba">{c.tba}</div>
+          <p>{c.tbaText}</p>
+          <a class="link-underline" href={site.social.instagram} target="_blank" rel="noopener">{c.follow}</a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  )}
 
-  <section style="padding-top:20px">
-    <div class="wrap">
-      <div class="sec-head reveal"><span class="idx">01</span><h2>{c.upcoming}</h2></div>
-      <div class="upcoming reveal">
-        <div class="tba">{c.tba}</div>
-        <p>{c.tbaText}</p>
-        <a class="link-underline" href={site.social.instagram} target="_blank" rel="noopener">{c.follow}</a>
-      </div>
-    </div>
-  </section>
+  {guestArtists.map((g, i) => (
+    <>
+      <section class="detail-hero ga-hero">
+        <div class="wrap dh-grid">
+          <div class="portrait reveal"><img src={g.portrait} alt={g.name} /></div>
+          <div class="dh-txt reveal">
+            <div class="eyebrow">{c.eyebrow}</div>
+            {i === 0 ? <h1>{g.name}</h1> : <h2 class="ga-h">{g.name}</h2>}
+            <div class="spec">{g.spec[lang]}</div>
+            <div class="ga-text">{g.text[lang].map((p) => <p class="bio">{p}</p>)}</div>
+            <div class="cta-row" style="margin-top:0">
+              <a class="cta primary" style="background:var(--ink);color:var(--paper)" href="#quick-form">{L.sendIdeaPhoto}</a>
+            </div>
+            <p class="ga-links">
+              <a href={site.whatsapp} target="_blank" rel="noopener">{L.whatsappCta}</a>
+              <span aria-hidden="true"> · </span>
+              <a href={`https://www.instagram.com/${g.ig}`} target="_blank" rel="noopener">Instagram @{g.ig}</a>
+            </p>
+          </div>
+        </div>
+      </section>
 
-  {past.length > 0 && (
-  <section class="artists" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head reveal"><span class="idx">02</span><h2>{c.pastTitle}</h2></div>
-      <div class="guest-grid reveal">
-        {past.map((g) => (
-          <article class="guest">
-            <div class="ph"><img src={g.img} alt={g.name} loading="lazy" /></div>
-            <h3>{g.name}</h3>
-            <div class="meta">{whenLabel(g.when)} · {c.fromLabel} {lang === 'de' ? g.fromDe : g.fromEn}</div>
-            <p>{g[lang]}</p>
-            <a href={`https://www.instagram.com/${g.ig}`} target="_blank" rel="noopener">@{g.ig}</a>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
+      <section class="pf">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="idx">{L.portfolio}</span>
+            <h2>{g.name}</h2>
+            <a href="#quick-form">{L.sendIdea}</a>
+          </div>
+          <div class="pf-fresh ga-grid reveal" style="--fresh-cols:5">
+            {g.works.map((w) => (w.type === 'img'
+              ? <a data-lb={w.full}><img src={w.thumb} alt={`${g.name}, Guest Artist, Usee Tattoo`} loading="lazy" /></a>
+              : <div class="ga-video"><video src={w.src} poster={w.poster} autoplay muted loop playsinline preload="metadata" aria-label={`${c.videoLabel} ${g.name}`}></video></div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  ))}
+
+  {first?.formInterest && (
+    <script is:inline define:vars={{ interest: first.formInterest[lang] }}>
+      // Preselect "Guest Artist / Event" in the contact form on this page.
+      // The form sits below <main>, so wait until the whole page is parsed.
+      document.addEventListener('DOMContentLoaded', function () {
+        var sel = document.querySelector('#quickForm select[name="interest"]');
+        if (sel) Array.prototype.forEach.call(sel.options, function (o) { if (o.value === interest) sel.value = interest; });
+      });
+    </script>
   )}
 
   <style>
-    .upcoming{border:1px solid var(--line);padding:56px;text-align:center;max-width:720px;margin:0 auto}
+    .upcoming{border:1px solid var(--line);padding:56px;text-align:center;max-width:720px;margin:40px auto 0}
     .upcoming .tba{font-family:'Cormorant Garamond',serif;font-size:32px;margin-bottom:14px}
     .upcoming p{color:var(--ink-soft);max-width:440px;margin:0 auto 24px}
-    .guest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 32px}
-    .guest .ph{width:170px;height:170px;border-radius:50%;overflow:hidden;background:var(--paper-2);margin-bottom:22px}
-    .guest .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.02)}
-    .guest h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:24px}
-    .guest .meta{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze-dk);margin:6px 0 14px}
-    .guest p{color:var(--ink-soft);font-size:14.5px;line-height:1.7;margin-bottom:14px}
-    .guest a{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--bronze);padding-bottom:3px}
-    @media(max-width:860px){.guest-grid{grid-template-columns:repeat(2,1fr)}.upcoming{padding:40px 24px}}
-    @media(max-width:560px){.guest-grid{grid-template-columns:1fr}}
+    /* profile photo: the artist stands right of centre */
+    .ga-hero .portrait img{object-position:68% center}
+    .ga-hero .ga-text{margin-bottom:32px}
+    .ga-hero .dh-txt .bio{margin-bottom:18px}
+    .ga-hero .ga-h{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(40px,6vw,72px);line-height:1;margin-bottom:16px}
+    .ga-links{margin-top:16px;font-size:14.5px}
+    .ga-links a{color:var(--bronze-dk);text-decoration:underline;text-underline-offset:2px}
+    .ga-grid{margin-bottom:0}
+    .ga-video{overflow:hidden;background:#e6e0d4}
+    .ga-video video{display:block;width:100%;aspect-ratio:4 / 5;object-fit:cover}
+    @media(max-width:960px){.upcoming{padding:40px 24px}.ga-hero .dh-txt .spec{line-height:1.7}}
+    @media(min-width:601px) and (max-width:960px){.ga-grid{grid-template-columns:repeat(3,1fr)}}
+    /* phones: 15 works in 2 columns would leave the last one alone, so the first one is shown large */
+    @media(max-width:600px){.ga-grid>:first-child{grid-column:span 2}}
   </style>
 </Base>
