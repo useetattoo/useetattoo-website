@@ -1,0 +1,10 @@
+---
+// Switches a guest artist from the "now" to the "past" version once the residency is over.
+// Place it BEFORE the markup that carries data-ga="now" / data-ga="past" (CSS in global.css),
+// so the right version is chosen before anything is painted. The site is static, so the
+// date is checked in the visitor's browser: no rebuild is needed on the day.
+const { endsAt } = Astro.props;
+---
+<script is:inline define:vars={{ endsAt }}>
+  if (Date.now() >= Date.parse(endsAt)) document.documentElement.classList.add('ga-past');
+</script>

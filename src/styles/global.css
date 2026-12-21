@@ -374,3 +374,7 @@ footer{background:#0e0d0d;color:#b9b2a5;padding:80px 0 46px}
   .s-artist-card{flex-wrap:wrap;gap:14px 18px;padding:26px}
   .s-artist-card .cta{margin-left:0;width:100%;text-align:center}
 }
+
+/* Guest artist "now" / "past" versions (src/components/GuestPast.astro sets .ga-past on <html> after the residency) */
+html:not(.ga-past) [data-ga="past"]{display:none!important}
+html.ga-past [data-ga="now"]{display:none!important}

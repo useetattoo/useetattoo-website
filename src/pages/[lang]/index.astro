@@ -9,6 +9,7 @@ import { googleReviews } from '../../data/reviews.js';
 import CampaignStrip from '../../components/CampaignStrip.astro';
 import GiftSeasonBand from '../../components/GiftSeasonBand.astro';
 import { guestArtistsActive, guestArtists } from '../../data/guestArtists.js';
+import GuestPast from '../../components/GuestPast.astro';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -328,12 +329,21 @@ const homeGallery = [
     <div class="wrap">
       <div class="events-row home-ev-row reveal">
         {guest ? (
-        <div class="txt">
+        <>
+        <GuestPast endsAt={guest.endsAt} />
+        <div class="txt" data-ga="now">
           <div class="eyebrow">Guest Artist</div>
           <h2>{guest.name}</h2>
           <p>{guest.home[lang]}</p>
           <a class="link-underline" href={`${base}/events/guest-artists/`}>{lang === 'de' ? 'Zum Guest Artist' : 'Meet the guest artist'}</a>
         </div>
+        <div class="txt" data-ga="past">
+          <div class="eyebrow">{guest.past.eyebrow[lang]}</div>
+          <h2>{guest.name}</h2>
+          <p>{guest.past.home[lang]}</p>
+          <a class="link-underline" href={`${base}/events/guest-artists/`}>{guest.past.homeLink[lang]}</a>
+        </div>
+        </>
         ) : (
         <div class="txt">
           <div class="eyebrow">{L.eventsEyebrow}</div>

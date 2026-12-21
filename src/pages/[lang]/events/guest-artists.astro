@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import GuestPast from '../../../components/GuestPast.astro';
 import { langs, t } from '../../../data/i18n.js';
 import { site } from '../../../data/site.js';
 import { guestArtistsActive, guestArtists } from '../../../data/guestArtists.js';
@@ -10,23 +11,32 @@ export function getStaticPaths() {
 }
 const { lang } = Astro.params;
 const L = t[lang];
+const base = `/${lang}`;
 const first = guestArtists[0];
 
 const c = {
   de: { title: 'Guest Artists | UseeTattoo Studio, Berlin', description: 'Guest Artist Residencies bei Usee Tattoo Berlin. Artists aus aller Welt, limitierte Plätze.',
     eyebrow: 'Guest Artist', h1: 'Guest Artist<br>Residencies',
     tba: 'In Kürze', tbaText: 'Der nächste Gast-Artist wird bald bekannt gegeben. Folge uns, um deinen Platz zu sichern.',
-    follow: 'Auf Instagram folgen', videoLabel: 'Video einer Arbeit von' },
+    follow: 'Auf Instagram folgen', videoLabel: 'Video einer Arbeit von', ourArtists: 'Zu unseren Artists' },
   en: { title: 'Guest Artists | UseeTattoo Studio, Berlin', description: 'Guest artist residencies at Usee Tattoo Berlin. Artists from around the world, limited seats.',
     eyebrow: 'Guest Artist', h1: 'Guest Artist<br>Residencies',
     tba: 'To be announced', tbaText: 'Our next guest artist will be revealed soon. Follow us to secure your spot.',
-    follow: 'Follow on Instagram', videoLabel: 'Video of a piece by' },
+    follow: 'Follow on Instagram', videoLabel: 'Video of a piece by', ourArtists: 'See our artists' },
 }[lang];
 
-const title = first ? `${first.metaTitle[lang]} | Berlin` : c.title;
-const description = first ? first.metaDescription[lang] : c.description;
+// Title and description are fixed at build time: a build after the residency uses the "past" wording.
+// The visible page switches by itself in the browser (GuestPast.astro).
+const pastAtBuild = !!first && Date.now() >= Date.parse(first.endsAt);
+const meta = first ? (pastAtBuild ? first.past : first) : null;
+const title = meta ? `${meta.metaTitle[lang]} | Berlin` : c.title;
+const description = meta ? meta.metaDescription[lang] : c.description;
+// 5 columns only when the works fill complete rows of five; otherwise 4.
+const cols = (n) => (n % 5 === 0 ? 5 : 4);
 ---
 <Base lang={lang} title={title} description={description} ogImage={first?.portrait}>
+  {first && <GuestPast endsAt={first.endsAt} />}
+
   {guestArtists.length === 0 && (
     <section class="detail-hero" style="padding-bottom:96px">
       <div class="wrap">
@@ -49,17 +59,27 @@ const description = first ? first.metaDescription[lang] : c.description;
         <div class="wrap dh-grid">
           <div class="portrait reveal"><img src={g.portrait} alt={g.name} /></div>
           <div class="dh-txt reveal">
-            <div class="eyebrow">{c.eyebrow}</div>
+            <div class="eyebrow" data-ga="now">{c.eyebrow}</div>
+            <div class="eyebrow" data-ga="past">{g.past.eyebrow[lang]}</div>
             {i === 0 ? <h1>{g.name}</h1> : <h2 class="ga-h">{g.name}</h2>}
-            <div class="spec">{g.spec[lang]}</div>
-            <div class="ga-text">{g.text[lang].map((p) => <p class="bio">{p}</p>)}</div>
-            <div class="cta-row" style="margin-top:0">
+            <div class="spec" data-ga="now">{g.spec[lang]}</div>
+            <div class="spec" data-ga="past">{g.past.spec[lang]}</div>
+            <p class="ga-note" data-ga="past">{g.past.note[lang]}</p>
+            <div class="ga-text">
+              {g.text[lang].map((p, k) => <p class="bio" data-ga={k < g.past.keepParagraphs ? undefined : 'now'}>{p}</p>)}
+            </div>
+            <div class="cta-row" style="margin-top:0" data-ga="now">
               <a class="cta primary" style="background:var(--ink);color:var(--paper)" href="#quick-form">{L.sendIdeaPhoto}</a>
             </div>
-            <p class="ga-links">
+            <p class="ga-links" data-ga="now">
               <a href={site.whatsapp} target="_blank" rel="noopener">{L.whatsappCta}</a>
               <span aria-hidden="true"> · </span>
               <a href={`https://www.instagram.com/${g.ig}`} target="_blank" rel="noopener">Instagram @{g.ig}</a>
+            </p>
+            <p class="ga-links" data-ga="past" style="margin-top:0">
+              <a href={`https://www.instagram.com/${g.ig}`} target="_blank" rel="noopener">Instagram @{g.ig}</a>
+              <span aria-hidden="true"> · </span>
+              <a href={`${base}/#artists`}>{c.ourArtists}</a>
             </p>
           </div>
         </div>
@@ -72,7 +92,7 @@ const description = first ? first.metaDescription[lang] : c.description;
             <h2>{g.name}</h2>
             <a href="#quick-form">{L.sendIdea}</a>
           </div>
-          <div class="pf-fresh ga-grid reveal" style="--fresh-cols:5">
+          <div class={`pf-fresh ga-grid reveal${g.works.length % 2 ? ' ga-odd' : ''}`} style={`--fresh-cols:${cols(g.works.length)}`}>
             {g.works.map((w) => (w.type === 'img'
               ? <a data-lb={w.full}><img src={w.thumb} alt={`${g.name}, Guest Artist, Usee Tattoo`} loading="lazy" /></a>
               : <div class="ga-video"><video src={w.src} poster={w.poster} autoplay muted loop playsinline preload="metadata" aria-label={`${c.videoLabel} ${g.name}`}></video></div>
@@ -85,9 +105,10 @@ const description = first ? first.metaDescription[lang] : c.description;
 
   {first?.formInterest && (
     <script is:inline define:vars={{ interest: first.formInterest[lang] }}>
-      // Preselect "Guest Artist / Event" in the contact form on this page.
+      // Preselect "Guest Artist / Event" in the contact form on this page (only while the residency is still ahead).
       // The form sits below <main>, so wait until the whole page is parsed.
       document.addEventListener('DOMContentLoaded', function () {
+        if (document.documentElement.classList.contains('ga-past')) return;
         var sel = document.querySelector('#quickForm select[name="interest"]');
         if (sel) Array.prototype.forEach.call(sel.options, function (o) { if (o.value === interest) sel.value = interest; });
       });
@@ -103,6 +124,7 @@ const description = first ? first.metaDescription[lang] : c.description;
     .ga-hero .ga-text{margin-bottom:32px}
     .ga-hero .dh-txt .bio{margin-bottom:18px}
     .ga-hero .ga-h{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(40px,6vw,72px);line-height:1;margin-bottom:16px}
+    .ga-note{border:1px solid var(--line);background:var(--paper-2);padding:16px 18px;margin:0 0 26px;max-width:520px;font-size:15px;line-height:1.65;color:var(--ink);font-weight:600}
     .ga-links{margin-top:16px;font-size:14.5px}
     .ga-links a{color:var(--bronze-dk);text-decoration:underline;text-underline-offset:2px}
     .ga-grid{margin-bottom:0}
@@ -110,7 +132,7 @@ const description = first ? first.metaDescription[lang] : c.description;
     .ga-video video{display:block;width:100%;aspect-ratio:4 / 5;object-fit:cover}
     @media(max-width:960px){.upcoming{padding:40px 24px}.ga-hero .dh-txt .spec{line-height:1.7}}
     @media(min-width:601px) and (max-width:960px){.ga-grid{grid-template-columns:repeat(3,1fr)}}
-    /* phones: 15 works in 2 columns would leave the last one alone, so the first one is shown large */
-    @media(max-width:600px){.ga-grid>:first-child{grid-column:span 2}}
+    /* phones, odd number of works: 2 columns would leave the last one alone, so the first one is shown large */
+    @media(max-width:600px){.ga-grid.ga-odd>:first-child{grid-column:span 2}}
   </style>
 </Base>

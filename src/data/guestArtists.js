@@ -20,8 +20,9 @@ export const guestArtists = [
     portrait: `${MIHAI}/profile.webp`,
     homeImg: `${MIHAI}/home-teaser.webp`,
     homeImgPos: 'center 10%', // which part of the image the wide desktop crop on the homepage shows
-    // Last day of the residency (Berlin time). After this date the page should be switched off or updated.
-    until: '2027-04-29',
+    // End of the residency (Berlin time, midnight after the last day). From this moment the page and the
+    // homepage block switch by themselves to the "past" version below (script in src/components/GuestPast.astro).
+    endsAt: '2027-04-30T00:00:00+02:00',
     // Interest that the contact form preselects on this page (must match an option in QuickForm.astro).
     formInterest: { de: 'Guest Artist / Event', en: 'Guest artist / event' },
     spec: {
@@ -55,8 +56,39 @@ export const guestArtists = [
       de: 'Black & Grey Realism und Surrealism, am liebsten auf großen Flächen. Vom 22. bis 29. April 2027 arbeitet Mihai Turuianu bei Usee Tattoo in Berlin.',
       en: 'Black and grey realism and surrealism, at his best on large areas. From 22 to 29 April 2027 Mihai Turuianu is working at Usee Tattoo in Berlin.',
     },
-    // Gallery, in this order. Management note (21.12.2026): works with well-known film or cartoon
-    // figures must not be the first image, so they stay at the very end (13, 14, 15).
+    // "Past" version, shown automatically after endsAt: the visitor sees that this is a look back.
+    // Paragraphs 1 and 2 of the text stay; the booking paragraphs, the form button and WhatsApp are hidden.
+    past: {
+      keepParagraphs: 2,
+      eyebrow: { de: 'Guest Artist · Rückblick', en: 'Guest Artist · Looking back' },
+      spec: {
+        de: 'Black & Grey Realism · 22. bis 29. April 2027 bei Usee Tattoo',
+        en: 'Black and grey realism · 22 to 29 April 2027 at Usee Tattoo',
+      },
+      note: {
+        de: 'Diese Residency ist vorbei. Mihai Turuianu war vom 22. bis 29. April 2027 als Guest Artist bei Usee Tattoo in Berlin.',
+        en: 'This residency is over. Mihai Turuianu was a guest artist at Usee Tattoo in Berlin from 22 to 29 April 2027.',
+      },
+      home: {
+        de: 'Black & Grey Realism und Surrealism auf großen Flächen. Mihai Turuianu war vom 22. bis 29. April 2027 als Guest Artist bei Usee Tattoo in Berlin.',
+        en: 'Black and grey realism and surrealism on large areas. Mihai Turuianu was a guest artist at Usee Tattoo in Berlin from 22 to 29 April 2027.',
+      },
+      homeLink: { de: 'Zum Rückblick', en: 'Look back' },
+      metaTitle: {
+        de: 'Mihai Turuianu, Guest Artist bei Usee Tattoo, 22. bis 29. April 2027 (Rückblick)',
+        en: 'Mihai Turuianu, guest artist at Usee Tattoo, 22 to 29 April 2027 (looking back)',
+      },
+      metaDescription: {
+        de: 'Rückblick: Mihai Turuianu, Black & Grey Realism und Surrealism, war vom 22. bis 29. April 2027 als Guest Artist bei Usee Tattoo in Berlin.',
+        en: 'Looking back: Mihai Turuianu, black and grey realism and surrealism, was a guest artist at Usee Tattoo in Berlin from 22 to 29 April 2027.',
+      },
+    },
+    // Gallery, in this order.
+    // ON HOLD (21.12.2026, Hossein): the three works with well-known film or cartoon figures are removed
+    // until management answers. Files: held-assets/guest_artists/mihai-turuianu/ (13-leg, 14-arm,
+    // 15-healed-fresh, each with -thumb). To bring them back: move the six files to
+    // public/images/guest_artists/mihai-turuianu/ and add { img: '13-leg' }, { img: '14-arm' },
+    // { img: '15-healed-fresh' } at the END of this list (management: never as the first image).
     works: [
       { img: '01-portrait-child' },
       { img: '02-full-back' },
@@ -70,9 +102,6 @@ export const guestArtists = [
       { img: '10-sleeve-lettering' },
       { video: '11-back-lion' },
       { video: '12-portrait' },
-      { img: '13-leg' },
-      { img: '14-arm' },
-      { img: '15-healed-fresh' },
     ].map((w) => (w.img
       ? { type: 'img', thumb: `${MIHAI}/${w.img}-thumb.webp`, full: `${MIHAI}/${w.img}.webp` }
       : { type: 'video', src: `${MIHAI}/${w.video}.mp4`, poster: `${MIHAI}/${w.video}-poster.webp` })),
