@@ -337,7 +337,7 @@ const homeGallery = [
           <p>{guest.home[lang]}</p>
           <a class="link-underline" href={`${base}/events/guest-artists/`}>{lang === 'de' ? 'Zum Guest Artist' : 'Meet the guest artist'}</a>
         </div>
-        <div class="txt" data-ga="past">
+        <div class="txt" data-ga="past" data-nosnippet={Date.now() >= Date.parse(guest.endsAt) ? undefined : ''}>
           <div class="eyebrow">{guest.past.eyebrow[lang]}</div>
           <h2>{guest.name}</h2>
           <p>{guest.past.home[lang]}</p>

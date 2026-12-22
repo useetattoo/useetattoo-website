@@ -28,6 +28,9 @@ const c = {
 // Title and description are fixed at build time: a build after the residency uses the "past" wording.
 // The visible page switches by itself in the browser (GuestPast.astro).
 const pastAtBuild = !!first && Date.now() >= Date.parse(first.endsAt);
+// The "past" wording is in the HTML from the start and only hidden by CSS. Until the residency is over,
+// keep it out of Google snippets. data-nosnippet is valid on div, span and section only, so <p> gets a wrapper.
+const noSnippet = pastAtBuild ? undefined : '';
 const meta = first ? (pastAtBuild ? first.past : first) : null;
 const title = meta ? `${meta.metaTitle[lang]} | Berlin` : c.title;
 const description = meta ? meta.metaDescription[lang] : c.description;
@@ -60,11 +63,11 @@ const cols = (n) => (n % 5 === 0 ? 5 : 4);
           <div class="portrait reveal"><img src={g.portrait} alt={g.name} /></div>
           <div class="dh-txt reveal">
             <div class="eyebrow" data-ga="now">{c.eyebrow}</div>
-            <div class="eyebrow" data-ga="past">{g.past.eyebrow[lang]}</div>
+            <div class="eyebrow" data-ga="past" data-nosnippet={noSnippet}>{g.past.eyebrow[lang]}</div>
             {i === 0 ? <h1>{g.name}</h1> : <h2 class="ga-h">{g.name}</h2>}
             <div class="spec" data-ga="now">{g.spec[lang]}</div>
-            <div class="spec" data-ga="past">{g.past.spec[lang]}</div>
-            <p class="ga-note" data-ga="past">{g.past.note[lang]}</p>
+            <div class="spec" data-ga="past" data-nosnippet={noSnippet}>{g.past.spec[lang]}</div>
+            <div data-ga="past" data-nosnippet={noSnippet}><p class="ga-note">{g.past.note[lang]}</p></div>
             <div class="ga-text">
               {g.text[lang].map((p, k) => <p class="bio" data-ga={k < g.past.keepParagraphs ? undefined : 'now'}>{p}</p>)}
             </div>
@@ -76,11 +79,11 @@ const cols = (n) => (n % 5 === 0 ? 5 : 4);
               <span aria-hidden="true"> · </span>
               <a href={`https://www.instagram.com/${g.ig}`} target="_blank" rel="noopener">Instagram @{g.ig}</a>
             </p>
-            <p class="ga-links" data-ga="past" style="margin-top:0">
+            <div data-ga="past" data-nosnippet={noSnippet}><p class="ga-links" style="margin-top:0">
               <a href={`https://www.instagram.com/${g.ig}`} target="_blank" rel="noopener">Instagram @{g.ig}</a>
               <span aria-hidden="true"> · </span>
               <a href={`${base}/#artists`}>{c.ourArtists}</a>
-            </p>
+            </p></div>
           </div>
         </div>
       </section>
