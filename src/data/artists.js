@@ -19,9 +19,10 @@ export const artists = [
         lines: [
           'Ein Entwurf ohne Gespräch hat keine Grundlage. Deshalb steht das Gespräch am Anfang und nicht auf der Rechnung.',
           'Vor Ort in Charlottenburg oder per Video, wenn du nicht in Berlin bist.',
-          'Die Skizze entsteht im Gespräch, vor deinen Augen. Nicht später per Mail.',
+          'Die Skizze entsteht im Gespräch, vor deinen Augen.',
           'Am Ende kennst du Preisrahmen und Zahl der Sitzungen.',
-          'Die Anzahlung kommt mit dem Tattoo-Termin, nicht mit der Beratung, und wird von deinem Endpreis abgezogen.',
+          'Ab der Beratung schreibst du direkt mit Josef, für Fragen und für jede Änderung am Entwurf, bis zum Tattoo-Tag.',
+          'Die Anzahlung wird erst mit dem Tattoo-Termin fällig und von deinem Endpreis abgezogen.',
         ],
         cta: 'Beratung anfragen',
       },
