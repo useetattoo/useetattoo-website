@@ -32,9 +32,10 @@ export const artists = [
         lines: [
           'A design without a conversation has no foundation. That is why the conversation comes first and is not on the bill.',
           'At the studio in Charlottenburg or by video if you are not in Berlin.',
-          'The sketch is made during the conversation, in front of you. Not later by email.',
+          'The sketch is made during the conversation, in front of you.',
           'At the end you know the price range and the number of sessions.',
-          'The deposit comes with the tattoo appointment, not with the consultation, and is deducted from your final price.',
+          'From the consultation on, you message Josef directly, with questions and with any change to the design, right up to tattoo day.',
+          'The deposit is only due with the tattoo appointment and is deducted from your final price.',
         ],
         cta: 'Request a consultation',
       },
