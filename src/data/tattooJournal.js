@@ -396,6 +396,10 @@ const allTattooJournal = [
         { h: 'Und danach', c: [
           'Die weitere Pflege steht in [[a1|Tattoo-Nachsorge: die ersten vier Wochen]]. Kurz: zwei Wochen nur Wasser auf dem Tattoo und einmal täglich eine sehr dünne Schicht Pflegecreme.',
         ] },
+        { h: 'Wenn du schon an das nächste Motiv denkst', c: [
+          'Vielleicht sitzt du gerade mit dem Film auf dem Arm auf dem Sofa und überlegst, was daneben passen würde. Dann merk dir aus diesen Tagen zwei Dinge für das nächste Gespräch, nämlich wie gut der Film an deiner Stelle gehalten hat und ob deine Haut auf den Klebstoff reagiert.',
+          'Beides hilft deinem Artist bei Usee, die nächste Stelle und die Pflege danach mit dir zu planen. In der Beratung prüft ihr das neue Motiv an deinem Körper, und du kennst Skizze und Festpreis, bevor du dich entscheidest. Hier steht, [[/de/consultation/|wie die Tattoo-Beratung abläuft]].',
+        ] },
       ],
       en: [
         { c: [
@@ -445,6 +449,10 @@ const allTattooJournal = [
         ] },
         { h: 'And after that', c: [
           'Further care is in [[a1|Tattoo aftercare: the first four weeks]]. In short: two weeks of only water on the tattoo, and once a day a very thin layer of aftercare cream.',
+        ] },
+        { h: "If you're already thinking about the next piece", c: [
+          "Maybe you're on the sofa right now with the film on your arm, wondering what would look good next to it. Then remember two things from these days for the next conversation, how well the film held on that spot and whether your skin reacted to the adhesive.",
+          'Both help your artist at Usee plan the next placement and the care that follows. In the consultation you check the new idea on your own body, and you know the sketch and the fixed price before you decide. Here is [[/en/consultation/|how the tattoo consultation works]].',
         ] },
       ],
     },

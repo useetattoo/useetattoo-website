@@ -18,11 +18,11 @@ const c = {
   de: { title: 'Guest Artists | UseeTattoo Studio, Berlin', description: 'Guest Artist Residencies bei Usee Tattoo Berlin. Artists aus aller Welt, limitierte Plätze.',
     eyebrow: 'Guest Artist', h1: 'Guest Artist<br>Residencies',
     tba: 'In Kürze', tbaText: 'Der nächste Gast-Artist wird bald bekannt gegeben. Folge uns, um deinen Platz zu sichern.',
-    follow: 'Auf Instagram folgen', videoLabel: 'Video einer Arbeit von', ourArtists: 'Zu unseren Artists' },
+    follow: 'Auf Instagram folgen', ourArtists: 'Zu unseren Artists' },
   en: { title: 'Guest Artists | UseeTattoo Studio, Berlin', description: 'Guest artist residencies at Usee Tattoo Berlin. Artists from around the world, limited seats.',
     eyebrow: 'Guest Artist', h1: 'Guest Artist<br>Residencies',
     tba: 'To be announced', tbaText: 'Our next guest artist will be revealed soon. Follow us to secure your spot.',
-    follow: 'Follow on Instagram', videoLabel: 'Video of a piece by', ourArtists: 'See our artists' },
+    follow: 'Follow on Instagram', ourArtists: 'See our artists' },
 }[lang];
 
 // Title and description are fixed at build time: a build after the residency uses the "past" wording.
@@ -97,8 +97,8 @@ const cols = (n) => (n % 5 === 0 ? 5 : 4);
           </div>
           <div class={`pf-fresh ga-grid reveal${g.works.length % 2 ? ' ga-odd' : ''}`} style={`--fresh-cols:${cols(g.works.length)}`}>
             {g.works.map((w) => (w.type === 'img'
-              ? <a data-lb={w.full}><img src={w.thumb} alt={`${g.name}, Guest Artist, Usee Tattoo`} loading="lazy" /></a>
-              : <div class="ga-video"><video src={w.src} poster={w.poster} autoplay muted loop playsinline preload="metadata" aria-label={`${c.videoLabel} ${g.name}`}></video></div>
+              ? <a data-lb={w.full}><img src={w.thumb} alt={w.alt[lang]} loading="lazy" /></a>
+              : <div class="ga-video"><video src={w.src} poster={w.poster} autoplay muted loop playsinline preload="metadata" aria-label={w.alt[lang]}></video></div>
             ))}
           </div>
         </div>
