@@ -1,0 +1,20 @@
+---
+// Consent Mode default (all denied) + dataLayer. Goes into <head>; always used together
+// with ConsentBanner.astro, which holds the banner and loads GTM after a choice.
+// Used by Base.astro, CampaignPage.astro and bikedays.astro (NQ-69).
+---
+<!-- Google Consent Mode v2, BASIC mode (ND-390, niloo 13.11.2026).
+     Nothing that needs consent loads before a choice: gtm.js is injected only
+     after the visitor allows Statistik or Marketing (see the banner script).
+     The banner is plain site code and does not depend on GTM. dataLayer exists
+     from the start so form events can be pushed; without GTM they go nowhere. -->
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+  });
+</script>

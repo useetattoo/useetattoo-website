@@ -3,6 +3,8 @@ import '../styles/fonts.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Lightbox from '../components/Lightbox.astro';
+import ConsentHead from '../components/ConsentHead.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
 import { site } from '../data/site.js';
 
 // Standalone bilingual (DE + EN) THANK-YOU page for the BIKE DAYS BERLIN activation.
@@ -32,6 +34,7 @@ const og = site.domain + '/images/bikedays/bikedays-hero.webp';
   <meta property="og:description" content={description} />
   <meta property="og:image" content={og} />
   <meta name="twitter:card" content="summary_large_image" />
+  <ConsentHead />
 </head>
 <body>
 {/* Main site header/menu, added so visitors can navigate the rest of the site */}
@@ -136,6 +139,7 @@ const og = site.domain + '/images/bikedays/bikedays-hero.webp';
     <div class="wrap">
       <span class="bd-foot-mark">Usee<span>·</span>Tattoo</span>
       <p>Usee Tattoo · Neue Kantstraße 6 · 14057 Berlin</p>
+      <p class="bd-cookie"><button type="button" data-cookie-settings>Cookie-Einstellungen / Cookie settings</button></p>
     </div>
   </footer>
 
@@ -143,6 +147,9 @@ const og = site.domain + '/images/bikedays/bikedays-hero.webp';
   <Lightbox lang="de" />
 
 </div>
+
+{/* NQ-69: same consent banner and GTM loader as every other page. The banner text says the choice can be changed in the footer, so the footer carries the settings button. */}
+<ConsentBanner lang="de" />
 
 <script is:inline>
   document.documentElement.classList.add('bd-js');
@@ -258,6 +265,8 @@ const og = site.domain + '/images/bikedays/bikedays-hero.webp';
   .bd-foot-mark{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:.28em;text-transform:uppercase;color:var(--paper);display:block;margin-bottom:14px}
   .bd-foot-mark span{color:var(--bd-red)}
   .bd-footer p{font-family:'Inter',sans-serif;font-size:13px;letter-spacing:.06em;color:rgba(244,241,234,.6)}
+  .bd-cookie{margin-top:12px}
+  .bd-cookie button{background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 
   /* ---------- REVEAL (safe: only hides when JS is present) ---------- */
   .bd-js .bd-rise{opacity:0;transform:translateY(24px)}
