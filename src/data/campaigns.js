@@ -28,7 +28,7 @@ export const campaigns = [
       small: { de: 'Gültig für Buchungen vom 01.-31.01.2027, Termine bis 31.03.2027.', en: 'Valid for bookings from 1-31 Jan 2027, appointments until 31 Mar 2027.' },
     },
     details: [
-      { label: { de: 'Beratung', en: 'Consultation' }, title: { de: 'Kostenlos', en: 'Free' }, text: { de: 'Wir planen dein Motiv gemeinsam mit dir, im Studio oder online.', en: 'We plan your design with you, in the studio or online.' } },
+      { label: { de: 'Beratung', en: 'Consultation' }, title: { de: 'Steht nicht auf der Rechnung', en: 'Not on the invoice' }, text: { de: 'Die Skizze entsteht im Gespräch, im Studio oder per Video. Ohne dieses Gespräch könnte dein Artist nur raten.', en: 'The sketch is made while you talk, in the studio or by video. Without that conversation your artist would only be guessing.' } },
       { label: { de: 'Artists', en: 'Artists' }, title: { de: 'Josef · Cali · Jvd · Nana', en: 'Josef · Cali · Jvd · Nana' }, text: { de: 'Sichere dir jetzt deinen Termin für den Jahresanfang.', en: 'Secure your appointment for the start of the year now.' } },
     ],
     ctas: ['book', 'consult'],
