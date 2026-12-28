@@ -6,7 +6,7 @@ export const motifRequest = {
   de: {
     btn: 'Dieses Motiv anfragen',
     title: 'Dieses Motiv anfragen',
-    intro: 'Du möchtest genau dieses Motiv, eine Variante davon oder erst mehr darüber erfahren? Schick uns deine Anfrage. Jedes Tattoo passen wir an die Person an, die es trägt: Größe, Platzierung und Details stimmt dein Artist mit dir ab, bevor ein Termin entsteht. Die Beratung ist kostenlos, den Preis erfährst du nach dem Gespräch.',
+    intro: 'Du möchtest genau dieses Motiv, eine Variante davon oder erst mehr darüber erfahren? Schick uns deine Anfrage. Jedes Tattoo passen wir an die Person an, die es trägt: Größe, Platzierung und Details stimmt dein Artist mit dir ab, bevor ein Termin entsteht. Die Beratung steht nicht auf der Rechnung, und den Preis kennst du, bevor du einen Termin bestätigst.',
     want: 'Was möchtest du?',
     wantOptions: [
       { v: 'Genau dieses Motiv / Exactly this design', label: 'Genau dieses Motiv' },
@@ -26,7 +26,7 @@ export const motifRequest = {
   en: {
     btn: 'Request this design',
     title: 'Request this design',
-    intro: 'You want exactly this design, a variation of it, or first want to know more? Send us your request. Every tattoo is adapted to the person who wears it: your artist agrees size, placement and details with you before an appointment is set. The consultation is free, and you get the price after the conversation.',
+    intro: 'You want exactly this design, a variation of it, or first want to know more? Send us your request. Every tattoo is adapted to the person who wears it: your artist agrees size, placement and details with you before an appointment is set. The consultation isn\'t on the invoice, and you know the price before you confirm an appointment.',
     want: 'What would you like?',
     wantOptions: [
       { v: 'Genau dieses Motiv / Exactly this design', label: 'Exactly this design' },

@@ -87,24 +87,24 @@ export const guestArtists = [
     // management's note says they must never be the first image. They were on hold on 21.12.2026 and were
     // put back the same day after management's OK (Hossein).
     works: [
-      { img: '01-portrait-child' },
-      { img: '02-full-back' },
-      { img: '03-hand-machine' },
-      { img: '04-bear' },
-      { img: '05-portrait-beard' },
-      { img: '06-chest' },
-      { img: '07-sleeve' },
-      { img: '08-forearm-lettering' },
-      { img: '09-calf' },
-      { img: '10-sleeve-lettering' },
-      { video: '11-back-lion' },
-      { video: '12-portrait' },
-      { img: '13-leg' },
-      { img: '14-arm' },
-      { img: '15-healed-fresh' },
+      { img: '01-portrait-child', alt: { de: 'Black & Grey Tattoo, Porträt eines lachenden Kindes', en: 'Black and grey tattoo, portrait of a laughing child' } },
+      { img: '02-full-back', alt: { de: 'Black & Grey Rückentattoo mit drei bärtigen Männern, der mittlere mit Krone', en: 'Black and grey back tattoo of three bearded men, the one in the middle wearing a crown' } },
+      { img: '03-hand-machine', alt: { de: 'Tattoo am Oberarm, zwei Hände halten eine Tätowiermaschine', en: 'Upper arm tattoo of two hands holding a tattoo machine' } },
+      { img: '04-bear', alt: { de: 'Black & Grey Tattoo eines Bären mit aufgerissenem Maul', en: 'Black and grey tattoo of a bear with its jaws wide open' } },
+      { img: '05-portrait-beard', alt: { de: 'Realistisches Tattoo, Gesicht eines alten Mannes mit langem Bart', en: 'Realistic tattoo, face of an old man with a long beard' } },
+      { img: '06-chest', alt: { de: 'Brusttattoo mit bärtigen Gesichtern und dem Schriftzug «Banned»', en: 'Chest tattoo with bearded faces and the word "Banned"' } },
+      { img: '07-sleeve', alt: { de: 'Sleeve in Schwarz-Grau mit Nonne, tiefem Schwarz und Schriftzügen', en: 'Black and grey sleeve with a nun, deep black areas and lettering' } },
+      { img: '08-forearm-lettering', alt: { de: 'Unterarmtattoo, Flasche mit Smiley-Etikett und rumänischer Schriftzug', en: 'Forearm tattoo of a bottle with a smiley label and Romanian lettering' } },
+      { img: '09-calf', alt: { de: 'Wadentattoo, helle Maske mit dunklen Lippen, von Händen gehalten', en: 'Calf tattoo of a pale mask with dark lips, held by hands' } },
+      { img: '10-sleeve-lettering', alt: { de: 'Armtattoo mit Clownsgesicht und dem Schriftzug «Sometimes»', en: 'Arm tattoo with a clown face and the word "Sometimes"' } },
+      { video: '11-back-lion', alt: { de: 'Video, Rückentattoo mit Löwe und Schriftzügen', en: 'Video, back tattoo with a lion and lettering' } },
+      { video: '12-portrait', alt: { de: 'Video, realistisches Porträt eines lächelnden Mannes', en: 'Video, realistic portrait of a smiling man' } },
+      { img: '13-leg', alt: { de: 'Beintattoo mit schreiendem Gesicht, der Zahl 5 und einer Comic-Ente', en: 'Leg tattoo with a screaming face, the number 5 and a cartoon duck' } },
+      { img: '14-arm', alt: { de: 'Armtattoo mit grinsendem Gesicht, schreiender Frau und Zeitungsausschnitt', en: 'Arm tattoo with a grinning face, a screaming woman and a newspaper clipping' } },
+      { img: '15-healed-fresh', alt: { de: 'Dasselbe Tattoo eines grinsenden Esels in zwei Aufnahmen nebeneinander', en: 'The same tattoo of a grinning donkey in two photos side by side' } },
     ].map((w) => (w.img
-      ? { type: 'img', thumb: `${MIHAI}/${w.img}-thumb.webp`, full: `${MIHAI}/${w.img}.webp` }
-      : { type: 'video', src: `${MIHAI}/${w.video}.mp4`, poster: `${MIHAI}/${w.video}-poster.webp` })),
+      ? { type: 'img', alt: w.alt, thumb: `${MIHAI}/${w.img}-thumb.webp`, full: `${MIHAI}/${w.img}.webp` }
+      : { type: 'video', alt: w.alt, src: `${MIHAI}/${w.video}.mp4`, poster: `${MIHAI}/${w.video}-poster.webp` })),
   },
 ];
 
