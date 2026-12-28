@@ -5,6 +5,8 @@
 import '../styles/fonts.css';
 import '../styles/global.css';
 import Header from './Header.astro';
+import ConsentHead from './ConsentHead.astro';
+import ConsentBanner from './ConsentBanner.astro';
 import { site } from '../data/site.js';
 import { campaignBySlug, BOOK_URL, CONSULT_URL, GIFT_URL } from '../data/campaigns.js';
 
@@ -49,6 +51,7 @@ const description = `${c.sub.de} ${c.offer.de} ${c.sub.en}`;
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={site.domain + site.heroImage} />
+  <ConsentHead />
   <script is:inline define:vars={{ start: c.start, end: c.end }}>
     (function () {
       var state = 'live';
@@ -135,9 +138,13 @@ const description = `${c.sub.de} ${c.offer.de} ${c.sub.en}`;
     <div class="wrap">
       <span class="cp-foot-mark">Usee<span>·</span>Tattoo</span>
       <p>Usee Tattoo · Neue Kantstraße 6 · 14057 Berlin · Mo-Sa 11-19 Uhr</p>
+      <p class="cp-cookie"><button type="button" data-cookie-settings>Cookie-Einstellungen / Cookie settings</button></p>
     </div>
   </footer>
 </div>
+
+{/* NQ-69: same consent banner and GTM loader as every other page. The banner text says the choice can be changed in the footer, so the footer carries the settings button. */}
+<ConsentBanner lang="de" />
 
 <script is:inline>
   // Site header: mobile burger menu + submenu accordion + scroll state (same as /bikedays)
@@ -250,6 +257,9 @@ const description = `${c.sub.de} ${c.offer.de} ${c.sub.en}`;
   .cp-foot-mark{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:.28em;text-transform:uppercase;color:var(--paper);display:block;margin-bottom:14px}
   .cp-foot-mark span{color:var(--cp-accent-text)}
   .cp-footer p{font-family:'Inter',sans-serif;font-size:13px;letter-spacing:.06em;color:rgba(244,241,234,.6)}
+
+  .cp-cookie{margin-top:12px}
+  .cp-cookie button{background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 
   @media(max-width:720px){
     .cp-hero{min-height:56vh}

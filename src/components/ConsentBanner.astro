@@ -1,0 +1,261 @@
+---
+// Cookie banner + consent logic + GTM loader, one source for every page (NQ-69):
+// Base.astro, CampaignPage.astro and bikedays.astro. Needs ConsentHead.astro in <head>.
+const { lang = 'de' } = Astro.props;
+// ND-390 (niloo 13.11.2026): Basic Consent Mode. First-layer text = ND-420 version 1
+// (niloo 16.11.2026); the Google Maps sentence lives in the Einstellungen layer.
+const ck = {
+  de: {
+    text: 'Statistik (Google Analytics) und Marketing (Google Ads, Meta) nutzen wir nur mit deiner Zustimmung. Du kannst sie jederzeit im Footer ändern. Mehr in der',
+    mapsNote: 'Google Maps lädt erst mit „Alle akzeptieren“ oder wenn du die Karte selbst lädst.',
+    privacy: 'Datenschutzerklärung',
+    acceptAll: 'Alle akzeptieren',
+    rejectAll: 'Alle ablehnen',
+    settings: 'Einstellungen',
+    save: 'Auswahl speichern',
+    necessary: 'Notwendig',
+    necessaryNote: 'Immer aktiv. Speichert nur deine Cookie-Auswahl.',
+    analytics: 'Statistik',
+    analyticsNote: 'Google Analytics 4 (über Google Tag Manager): Nutzungsstatistik der Website.',
+    marketing: 'Marketing',
+    marketingNote: 'Google Ads und Meta Pixel (über Google Tag Manager): Messung von Anzeigen.',
+  },
+  en: {
+    text: 'We use statistics (Google Analytics) and marketing (Google Ads, Meta) only with your consent. You can change it any time in the footer. More in our',
+    mapsNote: 'Google Maps loads only with "Accept all" or when you load the map yourself.',
+    privacy: 'privacy policy',
+    acceptAll: 'Accept all',
+    rejectAll: 'Reject all',
+    settings: 'Settings',
+    save: 'Save selection',
+    necessary: 'Necessary',
+    necessaryNote: 'Always active. Only stores your cookie choice.',
+    analytics: 'Statistics',
+    analyticsNote: 'Google Analytics 4 (through Google Tag Manager): website usage statistics.',
+    marketing: 'Marketing',
+    marketingNote: 'Google Ads and Meta Pixel (through Google Tag Manager): ad measurement.',
+  },
+}[lang];
+---
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie" hidden>
+    <div class="ck-inner">
+      <p class="ck-text">{ck.text} <a href={`/${lang}/datenschutz/`}>{ck.privacy}</a>.</p>
+      <div class="ck-actions">
+        <button type="button" class="ck-btn" data-ck="reject">{ck.rejectAll}</button>
+        <button type="button" class="ck-btn" data-ck="settings" aria-expanded="false" aria-controls="ckPrefs">{ck.settings}</button>
+        <button type="button" class="ck-btn" data-ck="accept">{ck.acceptAll}</button>
+      </div>
+    </div>
+    <div class="ck-prefs" id="ckPrefs" hidden>
+      <label class="ck-row"><input type="checkbox" checked disabled /><span><b>{ck.necessary}</b>{ck.necessaryNote}</span></label>
+      <label class="ck-row"><input type="checkbox" id="ckAnalytics" /><span><b>{ck.analytics}</b>{ck.analyticsNote}</span></label>
+      <label class="ck-row"><input type="checkbox" id="ckMarketing" /><span><b>{ck.marketing}</b>{ck.marketingNote}</span></label>
+      <p class="ck-row ck-note">{ck.mapsNote}</p>
+      <div class="ck-actions">
+        <button type="button" class="ck-btn" data-ck="save">{ck.save}</button>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      // ND-390 Basic Consent Mode. Stored choice: {"a":bool,"m":bool,"maps":bool,"t":ms}.
+      // The old one-button key is dropped, so every visitor chooses again once.
+      var KEY = 'usee-consent-v2', OLD = 'usee-cookie-consent', GTM_ID = 'GTM-TFXZ2D2F';
+      var banner = document.getElementById('cookieBanner');
+      var prefs = document.getElementById('ckPrefs');
+      var boxA = document.getElementById('ckAnalytics'), boxM = document.getElementById('ckMarketing');
+      var gtmLoaded = false;
+      function getC(){ try { var v = localStorage.getItem(KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+      function putC(c){ try { localStorage.setItem(KEY, JSON.stringify(c)); localStorage.removeItem(OLD); } catch (e) {} }
+      function loadEmbeds(){
+        document.querySelectorAll('iframe[data-consent-src]').forEach(function (f) {
+          if (!f.getAttribute('src')) f.setAttribute('src', f.getAttribute('data-consent-src'));
+          var box = f.closest('.consent-embed'); if (box) box.classList.add('loaded');
+        });
+      }
+      function loadGtm(){
+        if (gtmLoaded) return;
+        // ND-546.1 / ND-616: GTM (GA4, Ads, Meta) only on the production host, never on
+        // *.pages.dev previews, so preview tests do not reach the real GA4/Ads data.
+        var h = location.hostname;
+        if (h !== 'useetattoo.com' && h !== 'www.useetattoo.com') return;
+        gtmLoaded = true;
+        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var j = document.createElement('script'); j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
+        document.head.appendChild(j);
+      }
+      // ND-390 c (fix 15.11.): remove the cookies of every category that is not (or no
+      // longer) allowed. gtag and the Meta pixel write them on the widest parent domain
+      // they can (e.g. .useetattoo.com, or .useetattoo-website.pages.dev on previews),
+      // so try the bare host and every parent domain down to (but not including) the TLD.
+      var GA_RE = /^(_ga|_gid|_gat)/, ADS_RE = /^(_gcl|_fbp|_fbc)/;
+      function cookieDomains(){
+        var parts = location.hostname.split('.'), out = [''];
+        for (var i = 0; i < parts.length - 1; i++) { var d = parts.slice(i).join('.'); out.push(d, '.' + d); }
+        return out;
+      }
+      function clearTrackingCookies(a, m){
+        var doms = cookieDomains();
+        document.cookie.split(';').forEach(function (p) {
+          var n = p.split('=')[0].trim();
+          if ((!a && GA_RE.test(n)) || (!m && ADS_RE.test(n))) doms.forEach(function (d) {
+            document.cookie = n + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
+          });
+        });
+      }
+      // ND-408 (niloo 14.11.2026): hidden form fields so a lead shows where it came from.
+      // "page" = path the form was sent from, "landing_page" = first path of this visit
+      // (sessionStorage, path only, no query string). Google click IDs (gclid/gbraid/wbraid)
+      // are kept only with Marketing consent; without it they are never stored or sent.
+      var CLICK = ['gclid', 'gbraid', 'wbraid'], SKEY = 'usee-visit';
+      function visit(){ try { return JSON.parse(sessionStorage.getItem(SKEY)) || {}; } catch (e) { return {}; } }
+      function putVisit(v){ try { sessionStorage.setItem(SKEY, JSON.stringify(v)); } catch (e) {} }
+      // ND-406 (16.11.): landing path is written to the device only after Statistik or
+      // Marketing consent (§ 25 TDDDG; "Notwendig" stores only the cookie choice).
+      function keepLanding(){ var v = visit(); if (!v.landing) { v.landing = location.pathname; putVisit(v); } }
+      function dropVisit(){ try { sessionStorage.removeItem(SKEY); } catch (e) {} }
+      function keepClickIds(){
+        var q = new URLSearchParams(location.search), v = visit(), hit = false;
+        CLICK.forEach(function (k) { var x = q.get(k); if (x) { v[k] = x.slice(0, 200); hit = true; } });
+        if (hit) putVisit(v);
+      }
+      function dropClickIds(){ var v = visit(); CLICK.forEach(function (k) { delete v[k]; }); putVisit(v); }
+      function setHidden(form, name, val){
+        var el = form.querySelector('input[type="hidden"][name="' + name + '"]');
+        if (!val) { if (el) el.remove(); return; }
+        if (!el) { el = document.createElement('input'); el.type = 'hidden'; el.name = name; form.appendChild(el); }
+        el.value = val;
+      }
+      function stampForm(form){
+        if (!form || !/web3forms\.com/.test(form.getAttribute('action') || '')) return;
+        var v = visit(), c = getC() || {};
+        setHidden(form, 'page', location.pathname);
+        setHidden(form, 'landing_page', (c.a || c.m) ? (v.landing || location.pathname) : '');
+        CLICK.forEach(function (k) { setHidden(form, k, c.m ? v[k] : ''); });
+      }
+      // Capture phase: runs before each form's own submit handler builds its FormData.
+      document.addEventListener('submit', function (e) { stampForm(e.target); }, true);
+      document.querySelectorAll('form').forEach(stampForm);
+      function apply(c){
+        gtag('consent', 'update', {
+          analytics_storage: c.a ? 'granted' : 'denied',
+          ad_storage: c.m ? 'granted' : 'denied',
+          ad_user_data: c.m ? 'granted' : 'denied',
+          ad_personalization: c.m ? 'granted' : 'denied',
+        });
+        clearTrackingCookies(c.a, c.m);
+        if (c.a || c.m) loadGtm();
+        if (c.maps) loadEmbeds();
+        if (c.a || c.m) keepLanding();
+        if (c.m) keepClickIds();
+      }
+      // ND-27: while the banner is visible it occupies its own space at the bottom.
+      function reserve(){ if (banner && !banner.hidden) document.body.style.paddingBottom = banner.offsetHeight + 'px'; }
+      function release(){ document.body.style.paddingBottom = ''; }
+      function hide(){ if (banner) { banner.classList.remove('show'); banner.hidden = true; } release(); }
+      function openPrefs(open){
+        if (!prefs) return; prefs.hidden = !open;
+        var b = banner.querySelector('[data-ck="settings"]'); if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+        reserve();
+      }
+      function show(withPrefs){
+        if (!banner) return;
+        var c = getC() || {};
+        if (boxA) boxA.checked = !!c.a; if (boxM) boxM.checked = !!c.m;
+        banner.hidden = false; openPrefs(!!withPrefs); reserve();
+        requestAnimationFrame(function(){ banner.classList.add('show'); });
+      }
+      function choose(a, m, maps){
+        var prev = getC();
+        var c = { a: !!a, m: !!m, maps: !!maps, t: Date.now() };
+        putC(c); hide();
+        var withdrawn = prev && ((prev.a && !c.a) || (prev.m && !c.m));
+        if (withdrawn) {
+          // Tags that already ran cannot be unloaded: clear their cookies and reload
+          // so the page starts again without them.
+          clearTrackingCookies(c.a, c.m);
+          if (!c.a && !c.m) dropVisit(); else if (!c.m) dropClickIds();
+          gtag('consent', 'update', { analytics_storage: c.a ? 'granted' : 'denied', ad_storage: c.m ? 'granted' : 'denied', ad_user_data: c.m ? 'granted' : 'denied', ad_personalization: c.m ? 'granted' : 'denied' });
+          if (gtmLoaded) { location.reload(); return; }
+        }
+        apply(c);
+      }
+      addEventListener('resize', reserve);
+      if (banner && window.ResizeObserver) new ResizeObserver(reserve).observe(banner);
+      var cur = getC();
+      if (cur) apply(cur); else show(false);
+      if (banner) banner.querySelectorAll('[data-ck]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var k = b.getAttribute('data-ck'), prev = getC() || {};
+          if (k === 'accept') choose(true, true, true);
+          else if (k === 'reject') choose(false, false, false);
+          else if (k === 'settings') openPrefs(prefs.hidden);
+          else if (k === 'save') choose(boxA && boxA.checked, boxM && boxM.checked, !!prev.maps);
+        });
+      });
+      document.querySelectorAll('[data-cookie-settings]').forEach(function (el) {
+        el.addEventListener('click', function (e) { e.preventDefault(); show(true); });
+      });
+      // "Karte laden" consents to Google Maps only; Statistik and Marketing stay as they are.
+      document.querySelectorAll('[data-load-embeds]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          var c = getC() || { a: false, m: false };
+          c.maps = true; c.t = Date.now(); putC(c); loadEmbeds();
+        });
+      });
+    })();
+  </script>
+
+<style is:global>
+    /* Cookie consent banner */
+    .cookie-banner{position:fixed;left:0;right:0;bottom:0;z-index:9000;background:var(--ink);color:var(--paper);
+      transform:translateY(110%);transition:transform .5s cubic-bezier(.22,1,.36,1);box-shadow:0 -8px 40px rgba(0,0,0,.25)}
+    .cookie-banner.show{transform:translateY(0)}
+    .ck-inner{max-width:1200px;margin:0 auto;padding:20px 28px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;justify-content:space-between}
+    .ck-text{font-family:'Inter',sans-serif;font-size:13.5px;line-height:1.6;margin:0;max-width:820px;color:rgba(255,255,255,.86)}
+    .ck-text a{color:var(--paper);text-decoration:underline;text-underline-offset:2px}
+    .ck-actions{display:flex;gap:12px;flex-shrink:0;flex-wrap:wrap}
+    /* ND-390: all three first-layer buttons have the same size and weight. */
+    .ck-btn{font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:12px 22px;border:1px solid var(--paper);
+      background:var(--paper);color:var(--ink);font-weight:600;cursor:pointer;border-radius:0;transition:all .3s var(--ease);min-width:200px}
+    .ck-btn:hover{background:var(--bronze);border-color:var(--bronze)}
+    .ck-prefs{max-width:1200px;margin:0 auto;padding:0 28px 20px;font-family:'Inter',sans-serif;color:rgba(255,255,255,.86)}
+    .ck-prefs[hidden]{display:none}
+    .ck-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid rgba(255,255,255,.18);font-size:13.5px;line-height:1.5}
+    .ck-row input{margin-top:3px;width:18px;height:18px;flex-shrink:0;accent-color:var(--bronze)}
+    .ck-row b{display:block;color:var(--paper);font-weight:600}
+    .ck-prefs .ck-actions{margin-top:12px}
+    .ck-note{margin:0}
+    /* CRO H-3 (proposal, needs niloo OK per ND-379): on desktop the full-width bar
+       covered the hero CTAs. From 1024px it becomes a compact card at the right edge,
+       ABOVE the floating call/WhatsApp buttons (bottom:150px). The homepage hero is centred
+       and its booking buttons sit at the bottom of the screen, so a card at the bottom
+       covered "Walk-In (selber Tag)"; at this height it covers no link or button on
+       /de|en/, walk-in, consultation, booking, cover-up, piercing, styles, artists, faq
+       (1024 to 1920 wide, Playwright, 15.12). Text, consent logic and equal button size (ND-390) unchanged. */
+    @media(min-width:1024px){
+      .cookie-banner{left:auto;right:20px;bottom:150px;width:340px;max-height:calc(100vh - 170px);overflow-y:auto;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+      .ck-inner{padding:20px 22px;gap:16px;flex-direction:column;align-items:stretch}
+      .ck-text{max-width:none;font-size:13px}
+      .ck-actions{flex-direction:column;gap:8px}
+      .ck-btn{min-width:0;width:100%;padding:11px 16px}
+      .ck-prefs{padding:0 22px 20px}
+    }
+    @media(min-width:1024px) and (max-width:1279px){.cookie-banner{width:300px}}
+    @media(max-width:640px){.ck-inner{padding:16px 18px;gap:14px}.ck-prefs{padding:0 18px 16px}.ck-actions{width:100%;gap:8px}.ck-btn{flex:1 1 100%;min-width:0;padding:12px 10px}
+      .cookie-banner{max-height:100vh;overflow-y:auto}}
+    /* CRO H-3 mobile (PREVIEW, needs niloo OK per ND-379): at 390x844 the bar was 271px
+       and covered the form after the jump and Josef's sticky CTA. Phones only: the three
+       first-layer buttons sit in one row of three equal columns (ND-390 equal size and
+       weight kept), tighter padding and a slightly smaller text size. Text, links, button
+       labels, order and consent logic unchanged. The Einstellungen layer keeps its layout. */
+    @media(max-width:640px){
+      .ck-inner{padding:12px 14px;gap:10px}
+      .ck-text{font-size:12.5px;line-height:1.5}
+      .ck-inner .ck-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+      .ck-inner .ck-btn{font-size:11px;letter-spacing:.05em;line-height:1.25;padding:10px 4px;white-space:normal}
+    }
+</style>
