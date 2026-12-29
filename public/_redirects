@@ -506,6 +506,11 @@
 /de/index.php/impressum /de/impressum/ 301
 /en/index.php/impressum /en/impressum/ 301
 /de/index.php/gastkuenstler /de/events/guest-artists/ 301
+/de/index.php/gastkuenstler/ /de/events/guest-artists/ 301
+/de/index.php/kontakt /de/contact/ 301
+/de/index.php/kontakt/ /de/contact/ 301
+/de/index.php/ueber-usee /de/about/ 301
+/de/index.php/ueber-usee/ /de/about/ 301
 
 # ---- ND-179: legacy Joomla /tattoo-stile/ URLs (were 404) ----
 /de/tattoo-stile/realistic /de/styles/realistic/ 301
