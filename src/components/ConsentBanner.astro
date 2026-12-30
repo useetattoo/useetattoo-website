@@ -152,8 +152,9 @@ const ck = {
         if (c.m) keepClickIds();
       }
       // ND-27: while the banner is visible it occupies its own space at the bottom.
-      function reserve(){ if (banner && !banner.hidden) document.body.style.paddingBottom = banner.offsetHeight + 'px'; }
-      function release(){ document.body.style.paddingBottom = ''; }
+      // --ck-h lets the full-screen overlays (MotifRequest, Lightbox) end above the banner.
+      function reserve(){ if (banner && !banner.hidden) { document.body.style.paddingBottom = banner.offsetHeight + 'px'; document.documentElement.style.setProperty('--ck-h', banner.offsetHeight + 'px'); } }
+      function release(){ document.body.style.paddingBottom = ''; document.documentElement.style.removeProperty('--ck-h'); }
       function hide(){ if (banner) { banner.classList.remove('show'); banner.hidden = true; } release(); }
       function openPrefs(open){
         if (!prefs) return; prefs.hidden = !open;

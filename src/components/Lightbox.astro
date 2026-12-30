@@ -53,6 +53,8 @@ const L = {
     .lb:not(.has-rq) .lb-bar{bottom:28px}
     .lb-rq{padding:14px 14px;font-size:11px;letter-spacing:.1em;max-width:calc(100vw - 128px)}
   }
+  /* end above the open cookie banner (full-width bar below 1024px), see ConsentBanner.astro */
+  @media(max-width:1023px){.lb{bottom:var(--ck-h,0px)}}
 </style>
 
 <script is:inline>

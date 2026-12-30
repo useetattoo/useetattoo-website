@@ -118,6 +118,10 @@ const c = motifRequest[lang];
     .rq-grid{grid-template-columns:1fr}
     .rq-submit{width:100%;text-align:center}
   }
+  /* The cookie banner is a full-width bar below 1024px and lies above this dialog: while it is
+     open the dialog ends at its top edge, otherwise "Anfrage senden" stays under the banner. */
+  @media(max-width:1023px){.rq{bottom:var(--ck-h,0px)}}
+  @media(min-width:861px) and (max-width:1023px){.rq-panel{max-height:100%}}
 </style>
 
 <script is:inline>
