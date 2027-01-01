@@ -1,46 +1,131 @@
 ---
-// Tattoo Journal overview (ND-346c). ND-392: simple title until SEO Content sends the
-// final title/meta; the description is built only from the approved article labels.
+// Tattoo Journal overview (ND-346c). Redesigned 1.1.2027 with the article packages of 28.12.2026:
+// latest article large, then the groups from JOURNAL_GROUPS, then the piercing guides.
+// NOTE for SEO Content: title, description, intro line and the group titles on this page were
+// written with the build (no package covered them); replace them here when the final wording arrives.
 import Base from '../../../layouts/Base.astro';
+import JournalCard from '../../../components/JournalCard.astro';
 import { langs } from '../../../data/i18n.js';
-import { tattooJournal, tattooArticlePath } from '../../../data/tattooJournal.js';
+import { site } from '../../../data/site.js';
+import { tattooJournal, tattooArticlePath, JOURNAL_GROUPS } from '../../../data/tattooJournal.js';
+import { journal as piercingJournal } from '../../../data/journal.js';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
 }
 const { lang } = Astro.params;
 const ui = {
-  de: { title: 'Journal | Usee Tattoo Berlin', h1: 'Journal', read: 'Lesezeit' },
-  en: { title: 'Journal | Usee Tattoo Berlin', h1: 'Journal', read: 'Reading time' },
+  de: {
+    title: 'Tattoo Journal: Preise, Cover-up, Porträt, Heilung | Usee Tattoo Berlin',
+    description: 'Das Journal von Usee Tattoo in Berlin-Charlottenburg: was ein Tattoo kostet, wann ein Cover-up geht, welches Foto ein Porträt trägt und wie ein Tattoo heilt.',
+    h1: 'Journal',
+    intro: 'Antworten aus dem Studio: was ein Tattoo kostet, was vor dem Termin zählt und wie deine Haut danach heilt.',
+    latest: 'Neu im Journal', piercing: 'Piercing', read: 'Lesezeit', crumbHome: 'Start',
+  },
+  en: {
+    title: 'Tattoo Journal: prices, cover-ups, portraits, healing | Usee Tattoo Berlin',
+    description: 'The journal of Usee Tattoo in Berlin-Charlottenburg: what a tattoo costs, when a cover-up works, which photo carries a portrait and how a tattoo heals.',
+    h1: 'Journal',
+    intro: 'Answers from the studio: what a tattoo costs, what matters before your appointment and how your skin heals afterwards.',
+    latest: 'New in the journal', piercing: 'Piercing', read: 'Reading time', crumbHome: 'Home',
+  },
 }[lang];
-const description = tattooJournal.map((a) => a.label[lang]).join(', ') + '. Usee Tattoo, Berlin-Charlottenburg.';
+
+const latest = tattooJournal[0];
+const groups = JOURNAL_GROUPS
+  .map((g) => ({ ...g, items: tattooJournal.filter((a) => a.series === g.series && a.id !== latest.id) }))
+  .filter((g) => g.items.length > 0);
+
+const abs = (p) => site.domain + p;
+const listSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  '@id': abs(`/${lang}/journal/#blog`),
+  name: 'Usee Tattoo Journal',
+  description: ui.description,
+  url: abs(`/${lang}/journal/`),
+  inLanguage: lang,
+  publisher: { '@id': `${site.domain}/#business` },
+  blogPost: tattooJournal.map((a) => ({
+    '@type': 'BlogPosting',
+    headline: a.h1[lang],
+    url: abs(tattooArticlePath(a, lang)),
+    ...(a.date ? { datePublished: a.date } : {}),
+  })),
+};
+const crumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: ui.crumbHome, item: abs(`/${lang}/`) },
+    { '@type': 'ListItem', position: 2, name: 'Journal', item: abs(`/${lang}/journal/`) },
+  ],
+};
 ---
-<Base lang={lang} title={ui.title} description={description}>
+<Base lang={lang} title={ui.title} description={ui.description}>
   <section class="jx">
-    <div class="wrap jx-wrap">
-      <h1 class="jx-title reveal">{ui.h1}</h1>
-      <div class="jx-list">
-        {tattooJournal.map((a) => (
-          <a class="jx-card reveal" href={tattooArticlePath(a, lang)}>
-            <span class="t">{a.label[lang]}</span>
-            <h2>{a.h1[lang]}</h2>
-            <p>{a.metaDesc[lang]}</p>
-            <span class="r">{ui.read}: {a.readTime[lang]}</span>
-          </a>
-        ))}
+    <div class="wrap">
+      <div class="jx-head reveal">
+        <div class="eyebrow">Usee Tattoo</div>
+        <h1 class="jx-title">{ui.h1}</h1>
+        <p class="jx-intro">{ui.intro}</p>
+      </div>
+
+      <div class="jx-latest reveal">
+        <span class="jx-label">{ui.latest}</span>
+        <JournalCard article={latest} lang={lang} big heading="h2" />
+      </div>
+
+      {groups.map((g) => (
+        <div class="jx-group">
+          <div class="jx-group-head reveal"><h2>{g.title[lang]}</h2></div>
+          <div class="jx-grid">
+            {g.items.map((a) => <div class="reveal"><JournalCard article={a} lang={lang} /></div>)}
+          </div>
+        </div>
+      ))}
+
+      <div class="jx-group">
+        <div class="jx-group-head reveal"><h2>{ui.piercing}</h2></div>
+        <div class="jx-grid jx-grid-text">
+          {piercingJournal.map((a) => (
+            <a class="jc jc-noimg reveal" href={`/${lang}/piercing/journal/${a.slug}/`}>
+              <div class="jc-txt">
+                <span class="jc-tag">{a.tag[lang]}</span>
+                <h3 class="jc-title">{a.title[lang]}</h3>
+                <p>{a.excerpt[lang]}</p>
+                <span class="jc-read">{ui.read}: {a.readTime[lang]}</span>
+              </div>
+            </a>
+          ))}
+        </div>
       </div>
     </div>
   </section>
+  <script type="application/ld+json" set:html={JSON.stringify(listSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(crumbSchema)} />
+
   <style>
-    .jx{padding:70px 0 100px}
-    .jx-wrap{max-width:860px}
-    .jx-title{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(36px,6vw,60px);line-height:1.05;margin:0 0 36px}
-    .jx-list{display:grid;gap:18px}
-    .jx-card{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:26px 24px;transition:border-color .5s var(--ease)}
-    .jx-card:hover{border-color:var(--bronze)}
-    .jx-card .t{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze);font-weight:600}
-    .jx-card h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(22px,3vw,28px);margin:10px 0 10px;line-height:1.2}
-    .jx-card p{color:var(--ink-soft);font-size:15.5px;line-height:1.75;margin:0 0 12px}
-    .jx-card .r{font-size:12px;letter-spacing:.06em;color:var(--ink-soft)}
+    .jx{padding:70px 0 110px}
+    .jx-head{max-width:720px;margin:0 0 46px}
+    .jx-title{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(44px,7vw,84px);line-height:1;margin:14px 0 18px}
+    .jx-intro{color:var(--ink-soft);font-size:clamp(16px,1.6vw,18.5px);line-height:1.75;margin:0;max-width:600px}
+    .jx-label{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze-dk);margin:0 0 14px}
+    .jx-latest{margin:0 0 70px}
+    .jx-group{margin:0 0 64px}
+    .jx-group:last-child{margin-bottom:0}
+    .jx-group-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:28px}
+    .jx-group-head h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(26px,3.2vw,36px);line-height:1.1;margin:0}
+    .jx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .jx-grid>div{display:flex}
+    .jx-grid>div>:global(.jc){flex:1}
+    @media(max-width:980px){.jx-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:620px){
+      .jx{padding:44px 0 80px}
+      .jx-head{margin-bottom:34px}
+      .jx-latest{margin-bottom:50px}
+      .jx-grid{grid-template-columns:1fr;gap:18px}
+      .jx-group{margin-bottom:50px}
+    }
   </style>
 </Base>

@@ -10,7 +10,7 @@ import ConsentHead from '../components/ConsentHead.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import { site } from '../data/site.js';
 
-const { lang = 'de', title, description, ogImage, noAlternate = false, noLoader = false, alternates = null, noindex = false } = Astro.props;
+const { lang = 'de', title, description, ogImage, noAlternate = false, noLoader = false, alternates = null, noindex = false, ogType = 'website' } = Astro.props;
 // noindex: private utility pages (gift card balance page) stay out of search results.
 // alternates: { de: '/de/…/', en: '/en/…/' } for pages whose slug differs per language
 // (Tattoo Journal, ND-377). Overrides the default "swap the /de|/en prefix" pairing
@@ -88,7 +88,7 @@ const localBusinessSchema = {
   {!noAlternate && <link rel="alternate" hreflang="de" href={site.domain + hrefLangPath('de')} />}
   {!noAlternate && <link rel="alternate" hreflang="en" href={site.domain + hrefLangPath('en')} />}
   {!noAlternate && <link rel="alternate" hreflang="x-default" href={site.domain + hrefLangPath('de')} />}
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={ogType} />
   <meta property="og:site_name" content="Usee Tattoo" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />

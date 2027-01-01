@@ -3,7 +3,7 @@ export const langs = ['de', 'en'];
 export const t = {
   de: {
     label: 'Deutsch',
-  nav: { home: 'Start', artists: 'Artists', styles: 'Stile', services: 'Services', consultation: 'Beratung', walkin: 'Walk-In', piercing: 'Piercing', coverup: 'Cover-up', events: 'Events', about: 'Über', faq: 'FAQ', contact: 'Kontakt', booking: 'Booking Hub', firstTattoo: 'Erstes Tattoo' },
+  nav: { home: 'Start', artists: 'Artists', styles: 'Stile', services: 'Services', consultation: 'Beratung', walkin: 'Walk-In', piercing: 'Piercing', coverup: 'Cover-up', events: 'Events', about: 'Über', faq: 'FAQ', contact: 'Kontakt', booking: 'Booking Hub', firstTattoo: 'Erstes Tattoo', guide: 'Ratgeber', journal: 'Journal' },
     navGuestArtists: 'Guest Artists', navPastEvents: 'Vergangene Events',
     book: 'Beratung',
     bookConsult: 'Beratung buchen',
@@ -58,7 +58,7 @@ export const t = {
   },
   en: {
     label: 'English',
-    nav: { home: 'Home', artists: 'Artists', styles: 'Styles', services: 'Services', consultation: 'Consultation', walkin: 'Walk-In', piercing: 'Piercing', coverup: 'Cover-up', events: 'Events', about: 'About', faq: 'FAQ', contact: 'Contact', booking: 'Booking Hub', firstTattoo: 'First Tattoo' },
+    nav: { home: 'Home', artists: 'Artists', styles: 'Styles', services: 'Services', consultation: 'Consultation', walkin: 'Walk-In', piercing: 'Piercing', coverup: 'Cover-up', events: 'Events', about: 'About', faq: 'FAQ', contact: 'Contact', booking: 'Booking Hub', firstTattoo: 'First Tattoo', guide: 'Guides', journal: 'Journal' },
     navGuestArtists: 'Guest Artists', navPastEvents: 'Past Events',
     book: 'Book',
     bookConsult: 'Book a consultation',

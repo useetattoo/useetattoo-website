@@ -7,6 +7,7 @@ import { styles, stylesBySlug } from '../../../data/styles.js';
 import { site } from '../../../data/site.js';
 import { artistsBySlug } from '../../../data/artists.js';
 import { gallery, imgSize } from '../../../lib/gallery.js';
+import { backlinkHtml, backlinkText } from '../../../data/tattooJournal.js';
 import MotifRequest from '../../../components/MotifRequest.astro';
 import { motifRequest } from '../../../data/motifRequest.js';
 
@@ -73,8 +74,14 @@ function faqAnswerHtml(item) {
       text = text.replace(anchor, `<a href="${href}">${anchor}</a>`);
     }
   }
-  return text;
+  return [text, faqJournalLink(item) ? backlinkHtml(faqJournalLink(item), lang) : ''].filter(Boolean).join(' ');
 }
+// Journal links (article packages 28.12.2026): portraits FAQ on size -> reference-photo article;
+// black & grey text, after the paragraph on controlled saturation -> fresh/healed article.
+function faqJournalLink(item) {
+  return style.slug === 'portraits' && item.q.de.startsWith('Welche Größe braucht ein Porträt-Tattoo') ? 'portraitsFaq' : null;
+}
+const descJournalLink = (para) => (style.slug === 'black-and-grey' && /^Josef (arbeitet mit kontrollierter Sättigung|works with controlled saturation)/.test(para) ? 'bgStyle' : null);
 const h1 = style.h1?.[lang] || style.name[lang];
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -90,7 +97,7 @@ const faqSchema = faq.length > 0 ? {
   mainEntity: faq.map((item) => ({
     '@type': 'Question',
     name: item.q[lang],
-    acceptedAnswer: { '@type': 'Answer', text: item.a[lang] },
+    acceptedAnswer: { '@type': 'Answer', text: [item.a[lang], faqJournalLink(item) ? backlinkText(faqJournalLink(item), lang) : ''].filter(Boolean).join(' ') },
   })),
 } : null;
 const descParas = style.desc[lang].split('\n\n');
@@ -104,7 +111,7 @@ const descParas = style.desc[lang].split('\n\n');
 <h1>{h1}</h1>
 <div class="spec">{style.tagline[lang]}</div>
 {hasFirst && <FirstWorks works={firstWorks} href={primaryBook} label={mLabel} id={mId} rq />}
-{descParas.map((para) => <p>{para}</p>)}
+{descParas.map((para) => <><p>{para}</p>{descJournalLink(para) && backlinkHtml(descJournalLink(para), lang) && <p set:html={backlinkHtml(descJournalLink(para), lang)} />}</>)}
 {featured.length === 0 && primaryBook && (<p style="margin-top:24px"><a class="cta primary" style="background:var(--ink);color:var(--paper)" href={primaryBook} target={ext(primaryBook) ? "_blank" : undefined} rel={ext(primaryBook) ? "noopener" : undefined}>{L.bookNow}</a></p>)}{featured.map((a) => (
 <div class="s-artist-card">
 <img src={a.portrait} alt={a.name} />

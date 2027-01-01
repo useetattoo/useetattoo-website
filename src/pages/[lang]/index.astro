@@ -10,6 +10,8 @@ import CampaignStrip from '../../components/CampaignStrip.astro';
 import GiftSeasonBand from '../../components/GiftSeasonBand.astro';
 import { guestArtistsActive, guestArtists } from '../../data/guestArtists.js';
 import GuestPast from '../../components/GuestPast.astro';
+import JournalCard from '../../components/JournalCard.astro';
+import { tattooJournal } from '../../data/tattooJournal.js';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -378,6 +380,20 @@ const homeGallery = [
   </section>
   </div></div>
 
+  <!-- Journal: the three newest articles (src/data/tattooJournal.js) -->
+  <section id="journal-home" class="journal-home">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="idx">Journal</span>
+        <h2>{lang === 'de' ? 'Aus dem Journal' : 'From the journal'}</h2>
+        <a href={`${base}/journal/`}>{lang === 'de' ? 'Alle Artikel' : 'All articles'}</a>
+      </div>
+      <div class="journal-home-grid">
+        {tattooJournal.slice(0, 3).map((a) => <div class="reveal"><JournalCard article={a} lang={lang} showDesc={false} /></div>)}
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section class="faq" id="faq">
     <div class="wrap">
@@ -428,6 +444,11 @@ const homeGallery = [
   </section>
 
   <style>
+    /* Journal block: three newest articles */
+    .journal-home-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .journal-home-grid>div{display:flex}
+    .journal-home-grid>div>:global(.jc){flex:1}
+    @media(max-width:900px){.journal-home-grid{grid-template-columns:1fr;gap:18px}}
     .hero-logo{display:block;height:82px;width:auto;margin:0 auto 26px;opacity:.96}
     @media(max-width:640px){ .hero-logo{display:none} }
 

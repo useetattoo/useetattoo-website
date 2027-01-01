@@ -1,3 +1,5 @@
+import { packageArticles } from './tattooJournalPackages.js';
+
 // Tattoo Journal (ND-346c / ND-347b / ND-377 / ND-380).
 // Text source: Inbox file "Usee-Tattoo_Journal-Nachsorge_3-Artikel_DE-EN_v2.3_2026-11-11"
 // (SEO Content, based on v2.2 approved by niloo 28.10.2026 + her answers 9.11.2026).
@@ -9,6 +11,8 @@
 // Body format: array of sections { h?, c: [ 'paragraph' | { ul: [] } | { ol: [] } ] }.
 // Inline links inside a paragraph: [[a1|anchor text]] points at another article in the
 // same language; [[/de/walk-in/|anchor]] at a site path. **x** = bold lead-in.
+// { backlink: 'key' } = a sentence linking to a newer article (BACKLINKS at the end of this file); a FAQ
+// entry may carry the key as its third element.
 // { klaerung: '…' } = open question for niloo, rendered in the PREVIEW ONLY: it must be
 // answered or deleted before merge (KLAERUNG_OPEN below then becomes false).
 //
@@ -23,183 +27,37 @@ const IMG_FRESH_HERO = { src: '/images/journal/tattoo-frisch-16x9.webp', w: 1600
 const IMG_FRESH = { src: '/images/journal/tattoo-frisch.webp', w: 1200, h: 1500, alt: IMG_FRESH_HERO.alt };
 const IMG_HEALED = { src: '/images/journal/tattoo-abgeheilt.webp', w: 1200, h: 1500, alt: { de: 'Dasselbe Black-&-Grey-Realism-Porträt-Tattoo am Unterarm, abgeheilt', en: 'The same black and grey realism portrait tattoo on the forearm, healed' } };
 
-// published: false keeps an article out of every page, the overview and the sitemap.
-// ND-392 (niloo 13.11.2026): the price article p1 waits for SEO Content v2 (ND-391);
-// the three aftercare articles go live first.
-const allTattooJournal = [
-  {
-    // Calendar article 1 (ND-380), SEO Content v1 12.11.2026. The two [KLÄRUNG] items
-    // are shown in the PREVIEW ONLY (klaerung blocks); before merge they are either
-    // filled with niloo's answer or deleted (the text works without them).
-    id: 'p1',
-    published: false,
-    series: 'price',
-    slug: { de: 'was-kostet-ein-tattoo', en: 'tattoo-cost-berlin' },
-    metaTitle: {
-      de: 'Was kostet ein Tattoo in Berlin? So entsteht der Festpreis',
-      en: 'How Much Does a Tattoo Cost in Berlin? The Fixed Price',
-    },
-    metaDesc: {
-      de: 'Stundensatz, Mindestpreis, Aufpreis am Tag selbst? Wie der Preis eines Tattoos entsteht, was ihn bestimmt und warum er bei uns vor der ersten Linie steht.',
-      en: 'Hourly rate, minimum charge, extras on the day? How a tattoo price is built, what drives it, and why ours is fixed before the first line is drawn.',
-    },
-    label: { de: 'Preis', en: 'Price' },
-    h1: {
-      de: 'Was kostet ein Tattoo? Die Antwort steht vor der ersten Linie.',
-      en: 'What does a tattoo cost? The answer comes before the first line.',
-    },
-    readTime: { de: '6–7 Min.', en: '6–7 min' },
-    hero: '/images/experience/Tattoo_Experience_2.webp',
-    cta: { de: 'Beratung buchen', en: 'Book a consultation' },
-    noWhatsApp: true,
-    proofLine: true,
-    extraLinks: [],
-    body: {
-      de: [
-        { h: '„Was kostet das am Ende wirklich?“', c: [
-          'Das ist die Frage hinter fast jeder Preisanfrage. Nicht: Was kostet ein Tattoo. Sondern: Was kostet es, wenn die Sitzung länger dauert als geplant. Wenn am Tag selbst etwas dazukommt. Wenn das günstige Angebot sich als Anfang einer Rechnung herausstellt.',
-          'Bei uns hat diese Frage eine feste Antwort. Der Preis steht, bevor die Nadel ansetzt. Am Tag selbst kommt nichts dazu.',
-        ] },
-        { h: 'Warum es keine Preisliste gibt', c: [
-          'Ein Tattoo ist kein Produkt mit Etikett. Zwei Motive in derselben Größe können sehr unterschiedlich viel Arbeit sein. Eine Linie aus drei Strichen und ein Porträt mit Hautstruktur füllen dieselbe Fläche. Der Aufwand liegt Welten auseinander.',
-          'Deshalb gibt es für größere Motive keine Preisliste, sondern einen Festpreis. Er wird in der Beratung festgelegt, zusammen mit dem Entwurf. Bei Projekten über mehrere Termine mit Sitzungsplan.',
-        ] },
-        { h: 'Was den Preis bestimmt', c: [
-          'Vier Dinge, und nur diese:',
-          { ul: [
-            '**Größe.** Mehr Fläche heißt mehr Zeit an der Haut.',
-            '**Detailgrad.** Feine Übergänge, Hautstruktur, Lichtkanten in Realism oder Micro Realism brauchen mehr Durchgänge als klare Linien.',
-            '**Körperstelle.** Manche Stellen lassen sich nur langsam stechen: Rippen, Ellenbogen, Knöchel, Hände. Die Haut dort verlangt eine andere Arbeitsweise.',
-            '**Anzahl der Sitzungen.** Ein Sleeve oder ein großes Rückenstück wird über mehrere Termine aufgebaut. Der Sitzungsplan steht vorher fest.',
-          ] },
-          'Was den Preis nicht bestimmt: wie lange du am Tag überlegst, ob alles richtig sitzt. Den Sitz des Stencils gibst du frei, bevor die erste Linie gezogen wird. Diese Zeit gehört zur Arbeit.',
-        ] },
-        { h: 'Stundensatz oder Festpreis', c: [
-          'Viele Studios rechnen nach Stunden. Das klingt transparent. Für dich heißt es: Der Endpreis ist offen, bis die Maschine ausgeht. Jede Pause, jede Korrektur, jede langsame Stelle verschiebt ihn.',
-          'Ein Festpreis legt dieses Risiko dorthin, wo es hingehört. Zum Artist, der den Aufwand vorher einschätzen kann. Nicht zu dir.',
-        ] },
-        { h: 'Was das günstige Angebot oft ist', c: [
-          'Ein niedriger Preis am Telefon, ohne Foto, ohne Gespräch, ist meist kein Preis. Er ist eine Schätzung für ein Motiv, das noch niemand gesehen hat.',
-          'Bei uns gibt es diese Zahl nicht. Erst das Gespräch, dann der Entwurf, dann der Preis. Ein Preis ohne Entwurf hätte keine Grundlage.',
-        ] },
-        { h: 'Kleine Motive: ab 100 €', c: [
-          'Kleinere Motive stechen wir auch als Walk-in, Montag bis Samstag von 11 bis 19 Uhr, je nach Auslastung des Tages. Sie beginnen bei 100 €. Der genaue Preis richtet sich nach Größe und Detailgrad und steht fest, bevor gestochen wird.',
-          'Begonnen wird nur, was in derselben Sitzung fertig wird. Gestochen wird nur von Resident-Artists. → [[/de/walk-in/|Walk-in Tattoo Berlin]]',
-        ] },
-        { h: 'Was die Beratung kostet', c: [
-          'Nichts. Ein Entwurf ohne Gespräch hat keine Grundlage. Deshalb steht das Gespräch am Anfang und nicht auf der Rechnung.',
-          'Die Beratung dauert 30 bis 120 Minuten, im Studio in Charlottenburg oder per Video. Du gehst mit einer Live-Skizze, einem Preisrahmen und einer geschätzten Zahl an Sitzungen. → [[/de/consultation/|Tattoo-Beratung]]',
-        ] },
-        { h: 'Die Anzahlung', c: [
-          'Bezahlt wird ab dem Tattoo-Termin, nicht ab dem Gespräch. Buchst du einen Termin, sichert ihn eine Anzahlung. Danach arbeitet dein Artist den finalen Entwurf aus, und diese Zeit ist für dich reserviert.',
-          { ul: [
-            '**Du kommst:** Die volle Anzahlung wird vom Endpreis abgezogen.',
-            '**Du verschiebst:** Sie bleibt auf deinen neuen Termin gutgeschrieben.',
-            '**Du erscheinst ohne Absage nicht:** Sie verfällt, weil die Arbeit am Entwurf schon getan ist.',
-          ] },
-          { klaerung: 'KLÄRUNG niloo — Frage 2: Höhe der Anzahlung nennen oder nicht?' },
-        ] },
-        { h: 'Was nach dem Stechen im Preis liegt', c: [
-          'Jede Haut nimmt Farbe anders an. Das zeigt sich erst nach der Heilung. Deshalb sehen wir uns das Motiv nach der Abheilung gemeinsam an. Wo die Farbe nicht gleichmäßig angenommen wurde, wird nachgestochen. Das gehört zur Arbeit am Motiv, ohne Aufpreis.',
-          'Die Pflegeanleitung bekommst du, bevor du das Studio verlässt. → [[a1|Tattoo-Nachsorge]]',
-        ] },
-        { h: 'Wenn die Idee über dem Budget liegt', c: [
-          'Das ist ein normaler Teil des Gesprächs. Wir schauen, was sich anpassen lässt: Größe, Detail, Anzahl der Sitzungen. Ohne das Stück zu kompromittieren. Und wenn ein Motiv in deiner Wunschgröße nicht lesbar bliebe, sagen wir das, bevor es auf der Haut ist.',
-        ] },
-        { h: 'Der Ablauf, kurz', c: [
-          { ol: [
-            'Idee schicken — Foto, Referenz oder nur ein Gefühl.',
-            'Beratung — Stelle, Größe, Stil, Live-Skizze.',
-            'Entwurf und Festpreis — bevor du einen Termin bestätigst.',
-            'Termin — Stencil auf der Haut, Freigabe, dann die erste Linie.',
-            'Nachkontrolle nach der Heilung — und wenn nötig Nachstechen.',
-          ] },
-        ] },
-      ],
-      en: [
-        { h: '“What will it actually cost in the end?”', c: [
-          'That is the question behind almost every price enquiry. Not: what does a tattoo cost. But: what does it cost if the session runs long. If something is added on the day. If the cheap quote turns out to be the start of a bill.',
-          'Here that question has a fixed answer. The price is set before the needle touches skin. Nothing is added on the day.',
-        ] },
-        { h: 'Why there is no price list', c: [
-          'A tattoo is not a product with a tag. Two designs of the same size can be very different amounts of work. Three clean lines and a portrait with skin texture cover the same area. The effort is worlds apart.',
-          'That is why larger pieces get a fixed price instead of a price list. It is set in the consultation, together with the design. For projects across several sessions, with a session plan.',
-        ] },
-        { h: 'What sets the price', c: [
-          'Four things, and only these:',
-          { ul: [
-            '**Size.** More area means more time on the skin.',
-            '**Detail.** Soft transitions, skin texture and highlights in realism or micro realism take more passes than clean lines.',
-            '**Placement.** Some areas can only be tattooed slowly: ribs, elbows, ankles, hands. The skin there asks for a different way of working.',
-            '**Number of sessions.** A sleeve or a large back piece is built across several appointments. The session plan is set beforehand.',
-          ] },
-          'What does not set the price: how long you take on the day to check that everything sits right. You approve the stencil placement before the first line is drawn. That time is part of the work.',
-        ] },
-        { h: 'Hourly rate or fixed price', c: [
-          'Many studios charge by the hour. It sounds transparent. For you it means the final price stays open until the machine stops. Every break, every correction, every slow area moves it.',
-          'A fixed price puts that risk where it belongs. With the artist, who can judge the effort in advance. Not with you.',
-        ] },
-        { h: 'What the cheap quote usually is', c: [
-          'A low number on the phone, with no photo and no conversation, is rarely a price. It is an estimate for a design nobody has seen yet.',
-          "We don't give that number. First the conversation, then the design, then the price. A price without a design would have nothing to stand on.",
-        ] },
-        { h: 'Small pieces: from €100', c: [
-          'Smaller pieces are also available as walk-ins, Monday to Saturday, 11:00 to 19:00, depending on the day. They start at €100. The exact price depends on size and detail and is set before we start.',
-          'We only begin what can be finished in the same session. Walk-ins are tattooed by resident artists only. → [[/en/walk-in/|Walk-in tattoo Berlin]]',
-        ] },
-        { h: 'What the consultation costs', c: [
-          'Nothing. A design without a conversation has no foundation. That is why the conversation comes first, not on the invoice.',
-          'It takes 30 to 120 minutes, at the studio in Charlottenburg or by video. You leave with a live sketch, a price range and an estimated number of sessions. → [[/en/consultation/|Tattoo consultation]]',
-        ] },
-        { h: 'The deposit', c: [
-          'Payment starts with the tattoo appointment, not with the conversation. When you book a session, a deposit secures it. Your artist then works out the final design, and that time is reserved for you.',
-          { ul: [
-            '**You show up:** the full deposit comes off your final price.',
-            '**You reschedule:** it stays credited to your new date.',
-            "**You don't show up without cancelling:** it is forfeited, because the design work is already done.",
-          ] },
-          { klaerung: 'KLÄRUNG niloo — question 2: state the deposit amount or not?' },
-        ] },
-        { h: 'What is included after the session', c: [
-          "Every skin takes ink differently. That only shows after healing. So we look at the piece together once it has healed. Where the ink didn't settle evenly, we touch it up. It is part of the work on the piece, at no extra cost.",
-          'You get the aftercare instructions before you leave the studio. → [[a1|Tattoo aftercare]]',
-        ] },
-        { h: 'If the idea is above your budget', c: [
-          'That is a normal part of the conversation. We look at what can be adjusted: size, detail, number of sessions. Without compromising the piece. And if a design would not stay readable at the size you want, we tell you before it is on your skin.',
-        ] },
-        { h: 'The process, briefly', c: [
-          { ol: [
-            'Send your idea — a photo, a reference or just a feeling.',
-            'Consultation — placement, size, style, live sketch.',
-            'Design and fixed price — before you confirm an appointment.',
-            'Appointment — stencil on the skin, your approval, then the first line.',
-            'Check after healing — and a touch-up if it needs one.',
-          ] },
-        ] },
-      ],
-    },
-    faqKlaerung: { de: 'KLÄRUNG niloo — Frage 3 (FAQ Sleeve): Festpreis für das ganze Projekt oder pro Sitzung?', en: 'KLÄRUNG niloo — question 3 (FAQ sleeve): fixed price for the whole project or per session?' },
-    faq: {
-      de: [
-        ['Was kostet ein kleines Tattoo?', 'Kleine Walk-in-Motive beginnen bei 100 €. Der genaue Preis richtet sich nach Größe und Detailgrad und steht fest, bevor gestochen wird.'],
-        ['Rechnet ihr nach Stunden?', 'Nein. Größere Motive bekommen einen Festpreis, festgelegt in der Beratung zusammen mit dem Entwurf. Dauert die Sitzung länger, ändert sich der Preis nicht.'],
-        ['Kann sich der Preis am Tag des Termins noch ändern?', 'Nein. Der Preis steht, bevor du den Termin bestätigst. Am Tag selbst kommt nichts dazu.'],
-        ['Bekomme ich einen Preis per Nachricht, ohne Beratung?', 'Für Walk-in-Motive bekommst du den Preis im Studio, bevor gestochen wird. Für größere Motive nicht: Ein Preis ohne Entwurf hätte keine Grundlage. Die Beratung kostet nichts und geht auch per Video.'],
-        ['Ist das Nachstechen im Preis enthalten?', 'Ja. Nach der Heilung sehen wir uns das Motiv an. Wo die Farbe nicht gleichmäßig angenommen wurde, wird nachgestochen, ohne Aufpreis.'],
-        ['Was passiert mit der Anzahlung, wenn ich verschieben muss?', 'Sie bleibt vollständig auf deinen neuen Termin gutgeschrieben.'],
-        ['Wie wird ein Sleeve berechnet?', 'Über einen Festpreis mit Sitzungsplan. Wie viele Termine nötig sind, erfährst du in der Beratung.'],
-      ],
-      en: [
-        ['What does a small tattoo cost?', 'Small walk-in pieces start at €100. The exact price depends on size and detail and is set before we start.'],
-        ['Do you charge by the hour?', "No. Larger pieces get a fixed price, set in the consultation together with the design. If the session runs longer, the price doesn't change."],
-        ['Can the price change on the day of the appointment?', 'No. The price is set before you confirm the appointment. Nothing is added on the day.'],
-        ['Can I get a price by message, without a consultation?', 'For walk-in pieces, you get the price at the studio before we start. For larger pieces, no: a price without a design would have nothing to stand on. The consultation costs nothing and also works by video.'],
-        ['Is the touch-up included?', "Yes. Once it has healed, we look at the piece. Where the ink didn't settle evenly, we touch it up, at no extra cost."],
-        ['What happens to my deposit if I need to reschedule?', 'It stays fully credited to your new date.'],
-        ['How is a sleeve priced?', 'With a fixed price and a session plan. How many sessions it needs, you find out in the consultation.'],
-      ],
-    },
-  },
+// The three aftercare articles (a1-a3) live here. The article packages of 28.12.2026
+// (p1 price v2, c1 cover-up, r1 portrait reference, g1 black & grey healed) live in
+// tattooJournalPackages.js, converted 1:1 from SEO Content's Word files. The old price
+// article v1 (never published, ND-391/392) was removed when v2 arrived.
+//
+// PUBLISH SWITCH: an id listed in ARTICLE_INFO with published: false stays out of every page,
+// the overview, the homepage block and the sitemap, and links to it fall back to plain text.
+// `date` = day the article went live (YYYY-MM-DD), `updated` = last text change. Both feed the
+// structured data (Article schema) and the date line on the page; newest date comes first.
+export const ARTICLE_INFO = {
+  a1: { published: true, date: '2026-11-14', updated: '2026-12-28' },
+  a2: { published: true, date: '2026-11-14', updated: '2026-12-28' },
+  a3: { published: true, date: '2026-11-14', updated: '2026-12-28' },
+  p1: { published: true, date: '2027-01-01' },
+  c1: { published: true, date: '2027-01-01' },
+  r1: { published: true, date: '2027-01-01' },
+  g1: { published: true, date: '2027-01-01', card: 'none' },
+};
+// `card` picks the picture on overview cards. The journal has few photos so far (one portrait,
+// fresh and healed, appears in four articles), so repeats are avoided by hand:
+// 'pair' = the fresh/healed pair side by side, 'inline' = first picture inside the text,
+// 'none' = no photo, the topic is set large instead. Remove an entry when the article gets its own photo.
+ARTICLE_INFO.a3.card = 'pair';
+
+// Overview groups, in this order. Every article belongs to one through its `series`.
+export const JOURNAL_GROUPS = [
+  { series: 'guide', title: { de: 'Planen und entscheiden', en: 'Planning your tattoo' } },
+  { series: 'aftercare', title: { de: 'Heilung und Pflege', en: 'Healing and aftercare' } },
+];
+
+const ownArticles = [
   {
     id: 'a1',
     series: 'aftercare',
@@ -314,7 +172,7 @@ const allTattooJournal = [
         ['Darf ich mit der Second-Skin duschen?', 'Ja. Der Film ist von außen wasserdicht. Lange Duschen können den Rand lösen. Duschgel und Shampoo laufen nicht über den Film.'],
         ['Ist Flüssigkeit unter dem Film ein schlechtes Zeichen?', 'Nein. Das ist Wundwasser mit etwas Farbe darin und gehört zur Heilung.'],
         ['Wie oft creme ich mein Tattoo ein?', 'Einmal täglich, sehr dünn, ab dem Tag, an dem der Film runter ist, für zwei Wochen. Eine Tattoo-Pflegecreme aus der Apotheke oder einem Fachgeschäft reicht. Die Haut soll danach nicht glänzen.'],
-        ['Ist Nachstechen bei Usee Tattoo inklusive?', 'Ja. Nicht jedes Tattoo braucht ein Nachstechen. Sollte deines es nach der Abheilung brauchen, ist es inklusive, ohne Aufpreis und ohne Zeitlimit, wenn die Pflegehinweise befolgt wurden.'],
+        ['Ist Nachstechen bei Usee Tattoo inklusive?', 'Ja. Nicht jedes Tattoo braucht ein Nachstechen. Sollte deines es nach der Abheilung brauchen, ist es inklusive, ohne Aufpreis und ohne Zeitlimit, wenn die Pflegehinweise befolgt wurden.', 'aftercareFaq'],
         ['Wann darf ich wieder ins Schwimmbad oder in die Sauna?', 'Frühestens nach vier Wochen. Die Oberfläche schließt sich früher, die Heilung darunter nicht.'],
       ],
       en: [
@@ -322,7 +180,7 @@ const allTattooJournal = [
         ['Can I shower with the second skin on?', 'Yes. The film is waterproof from the outside. Long showers can loosen the edge. Shower gel and shampoo run off the film.'],
         ['Is fluid under the film a bad sign?', 'No. It is wound fluid with a little ink in it, and part of healing.'],
         ['How often do I put cream on my tattoo?', 'Once a day, very thin, from the day the film comes off, for two weeks. A tattoo aftercare cream from a pharmacy or specialist shop is enough. The skin should not shine afterwards.'],
-        ['Is a touch-up included at Usee Tattoo?', "Yes. Not every tattoo needs one. If yours needs a touch-up after healing, it's included, at no extra cost and with no time limit, provided the aftercare guidance was followed."],
+        ['Is a touch-up included at Usee Tattoo?', "Yes. Not every tattoo needs one. If yours needs a touch-up after healing, it's included, at no extra cost and with no time limit, provided the aftercare guidance was followed.", 'aftercareFaq'],
         ['When can I go swimming or to the sauna again?', 'After four weeks at the earliest. The surface closes sooner; the healing underneath does not.'],
       ],
     },
@@ -525,6 +383,7 @@ const allTattooJournal = [
         ] },
         { h: 'Woche 4 bis Woche 6: der verlässliche Zeitpunkt', c: [
           'Hier wird beurteilt, nicht früher. Was jetzt zu sehen ist, ist das Tattoo: die Sättigung des Schwarz, die Sauberkeit der Linien, die Übergänge im Grau. Hat eine Stelle Pigment verloren, ist das an dieser Stelle sichtbar und nicht mehr über die ganze Fläche verteilt. Dafür gibt es die Nachkontrolle.',
+          { backlink: 'judgeWeek4' },
         ] },
         { h: 'Wenn eine Stelle Pigment verloren hat', c: [
           'Haut hält Pigment unterschiedlich. Zwei Menschen, dieselbe Nadel, dieselbe Tiefe, dieselbe Farbe: Nach fünf Wochen sieht es nicht gleich aus. Der Ellenbogen hält anders als der Unterarm, die Rippe anders als die Schulter.',
@@ -560,6 +419,7 @@ const allTattooJournal = [
         ] },
         { h: 'Week 4 to week 6: the reliable moment', c: [
           'This is when you judge it, not earlier. What you see now is the tattoo: the saturation of the black, the cleanness of the lines, the transitions in the grey. If a spot has lost ink, it shows in that spot and is no longer spread across the whole area. That is what the follow-up check is for.',
+          { backlink: 'judgeWeek4' },
         ] },
         { h: 'If a spot has lost ink', c: [
           'Skin holds ink differently. Two people, the same needle, the same depth, the same ink: after five weeks it does not look the same. The elbow holds differently from the forearm, the ribs differently from the shoulder.',
@@ -590,6 +450,55 @@ const allTattooJournal = [
   },
 ];
 
-export const tattooJournal = allTattooJournal.filter((a) => a.published !== false);
+const allTattooJournal = [...packageArticles, ...ownArticles].map((a) => ({ ...a, ...(ARTICLE_INFO[a.id] || {}) }));
+
+// Published articles, newest first (articles of the same day keep the order above).
+export const tattooJournal = allTattooJournal
+  .filter((a) => a.published !== false)
+  .map((a, i) => ({ a, i }))
+  .sort((x, y) => (y.a.date || '').localeCompare(x.a.date || '') || x.i - y.i)
+  .map((x) => x.a);
 export const tattooJournalById = Object.fromEntries(tattooJournal.map((a) => [a.id, a]));
 export const tattooArticlePath = (a, lang) => `/${lang}/journal/${a.slug[lang]}/`;
+
+// Pictures for an article card (overview, homepage, "continue reading"): one picture, the
+// fresh/healed pair, or none (text-only card). Only pictures that belong to the article are used.
+export const articleThumbs = (a) => {
+  const inline = a.body.de.flatMap((b) => b.c).find((c) => c && c.img)?.img;
+  if (a.card === 'none') return [];
+  if (a.card === 'pair' && a.heroPair) return a.heroPair;
+  if (a.card === 'inline' && inline) return [inline];
+  const one = a.heroFig || a.heroImg || a.heroPair?.[1] || inline;
+  return one ? [one] : [];
+};
+
+// Text with the [[..|anchor]] and **bold** marks removed (structured data, plain answers).
+export const plainText = (s) => s.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, '$1').replace(/\*\*([^*]+)\*\*/g, '$1');
+
+// Sentences on OTHER pages that point to a journal article. Wording and place are from the packages
+// of 28.12.2026 ("Links von bestehenden Seiten hierher"). A sentence is shown only while its article
+// is published, so switching an article off never leaves a sentence that points nowhere.
+const BACKLINKS = {
+  faqCover: { to: 'c1', de: ['Wann ein Cover-up geht und wann Laser der bessere erste Schritt ist, steht im Artikel ', 'Cover-up Tattoo'], en: ['When a cover-up works and when laser is the better first step is in our article ', 'Cover-up tattoo'] },
+  coverupScars: { to: 'c1', de: ['Mehr zu Narben, Dehnungsstreifen und dem Weg über Laser im Artikel ', 'Cover-up Tattoo'], en: ['More on scars, stretch marks and the laser route in our article ', 'Cover-up tattoo'] },
+  portraitsFaq: { to: 'r1', de: ['Welches Foto sich als Vorlage eignet, steht im Artikel ', 'Porträt-Tattoo, die Vorlage'], en: ['Which photo works as a reference is in our article ', 'Portrait tattoo, the reference photo'] },
+  faqPrice: { to: 'p1', de: ['Wie der Festpreis entsteht und was schon drinsteckt, steht im Artikel ', 'Was kostet ein Tattoo in Berlin?'], en: ['How the fixed price comes together and what it already includes is in our article ', 'How much does a tattoo cost in Berlin?'] },
+  aftercareFaq: { to: 'p1', de: ['Was sonst schon im Preis steckt, steht im Artikel ', 'Was kostet ein Tattoo in Berlin?'], en: ['What else the price already includes is in our article ', 'How much does a tattoo cost in Berlin?'] },
+  bgStyle: { to: 'g1', de: ['Wie dasselbe Tattoo frisch und verheilt aussieht, zeigt der Artikel ', 'Grau statt Schwarz'], en: ['See the same tattoo fresh and healed in our article ', 'Grey instead of black'] },
+  judgeWeek4: { to: 'g1', de: ['Was Schwarz beim Heilen macht, steht im Artikel ', 'Grau statt Schwarz'], en: ['What black does as it heals is in our article ', 'Grey instead of black'] },
+};
+const LINK_STYLE = 'color:var(--bronze-dk);text-decoration:underline;text-underline-offset:2px';
+const escHtml = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// HTML of a backlink sentence ('' while the article is not published) and its plain text (structured data).
+export const backlinkHtml = (key, lang) => {
+  const b = BACKLINKS[key]; const target = b && tattooJournalById[b.to];
+  if (!target) return '';
+  const [pre, anchor] = b[lang];
+  return `${escHtml(pre)}<a href="${tattooArticlePath(target, lang)}" style="${LINK_STYLE}">${escHtml(anchor)}</a>${/[.?!]$/.test(anchor) ? '' : '.'}`;
+};
+export const backlinkText = (key, lang) => {
+  const b = BACKLINKS[key];
+  if (!b || !tattooJournalById[b.to]) return '';
+  const [pre, anchor] = b[lang];
+  return pre + anchor + (/[.?!]$/.test(anchor) ? '' : '.');
+};

@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { langs } from '../../data/i18n.js';
 import { site } from '../../data/site.js';
+import { backlinkHtml } from '../../data/tattooJournal.js';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -222,6 +223,7 @@ const c = {
         <h2 class="cu-h2">{c.scarTitle}</h2>
         <p class="cu-p">{c.scar}</p>
         <p class="cu-p">{c.scar2}</p>
+        {backlinkHtml('coverupScars', lang) && <p class="cu-p" set:html={backlinkHtml('coverupScars', lang)} />}
         <p class="cu-p">{c.scar3}</p>
       </div>
     </div>

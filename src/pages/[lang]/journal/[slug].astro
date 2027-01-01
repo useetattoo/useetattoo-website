@@ -1,10 +1,13 @@
 ---
-// Tattoo Journal article (ND-346c / ND-377). Text: src/data/tattooJournal.js (v2.3, SEO Content).
-// Layout follows the live Piercing Journal (/de/piercing/journal/<slug>/).
+// Tattoo Journal article (ND-346c / ND-377). Text: src/data/tattooJournal.js (a1-a3, v2.3) and
+// src/data/tattooJournalPackages.js (packages of 28.12.2026), both from SEO Content.
+// 1.1.2027: breadcrumb, date line, portrait header picture (heroFig), per-article button target,
+// links inside FAQ answers, "continue reading" cards with pictures, Article + Breadcrumb schema.
 import Base from '../../../layouts/Base.astro';
+import JournalCard from '../../../components/JournalCard.astro';
 import { langs } from '../../../data/i18n.js';
 import { site } from '../../../data/site.js';
-import { tattooJournal, tattooJournalById, tattooArticlePath, HEALED_PAGE_LIVE, KLAERUNG_OPEN } from '../../../data/tattooJournal.js';
+import { tattooJournal, tattooJournalById, tattooArticlePath, articleThumbs, plainText, backlinkHtml, backlinkText, HEALED_PAGE_LIVE, KLAERUNG_OPEN } from '../../../data/tattooJournal.js';
 
 export function getStaticPaths() {
   const paths = [];
@@ -17,19 +20,27 @@ export function getStaticPaths() {
 }
 const { lang } = Astro.params;
 const { article } = Astro.props;
-const others = tattooJournal.filter((a) => a.id !== article.id && a.series === article.series);
+// Continue reading: same group first, then the rest, newest first; three cards.
+const others = [
+  ...tattooJournal.filter((a) => a.id !== article.id && a.series === article.series),
+  ...tattooJournal.filter((a) => a.id !== article.id && a.series !== article.series),
+].slice(0, 3);
 const alternates = { de: tattooArticlePath(article, 'de'), en: tattooArticlePath(article, 'en') };
 
 const ui = {
-  de: { crumb: 'Journal', read: 'Lesezeit', cta: 'Neues Tattoo planen', waPre: 'Fragen zu deinem Tattoo? ', wa: 'Schreib uns auf WhatsApp.', more: 'Weiterlesen', faq: 'FAQ', signoff: 'Usee Tattoo, Neue Kantstraße 6, Berlin-Charlottenburg. Seit 2020.' },
-  en: { crumb: 'Journal', read: 'Reading time', cta: 'Plan a new tattoo', waPre: 'Questions about your tattoo? ', wa: 'Message us on WhatsApp.', more: 'Continue reading', faq: 'FAQ', signoff: 'Usee Tattoo, Neue Kantstraße 6, Berlin-Charlottenburg. Since 2020.' },
+  de: { home: 'Start', crumb: 'Journal', read: 'Lesezeit', published: 'Veröffentlicht', updated: 'Aktualisiert', cta: 'Neues Tattoo planen', waPre: 'Fragen zu deinem Tattoo? ', wa: 'Schreib uns auf WhatsApp.', more: 'Weiterlesen', all: 'Alle Artikel', faq: 'FAQ', signoff: 'Usee Tattoo, Neue Kantstraße 6, Berlin-Charlottenburg. Seit 2020.' },
+  en: { home: 'Home', crumb: 'Journal', read: 'Reading time', published: 'Published', updated: 'Updated', cta: 'Plan a new tattoo', waPre: 'Questions about your tattoo? ', wa: 'Message us on WhatsApp.', more: 'Continue reading', all: 'All articles', faq: 'FAQ', signoff: 'Usee Tattoo, Neue Kantstraße 6, Berlin-Charlottenburg. Since 2020.' },
 }[lang];
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-// [[a2|anchor]] -> link to that article in the same language
+// [[a2|anchor]] -> link to that article in the same language; [[/de/walk-in/|anchor]] -> site page.
+// A link to an article that is not published (yet) stays plain text, so nothing leads to a 404.
 const rich = (s) => esc(s)
-  .replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, (_, to, text) =>
-    `<a class="jn-inline" href="${to.startsWith('/') ? to : tattooArticlePath(tattooJournalById[to], lang)}">${text}</a>`)
+  .replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, (_, to, text) => {
+    if (to.startsWith('/')) return `<a class="jn-inline" href="${to}">${text}</a>`;
+    const target = tattooJournalById[to];
+    return target ? `<a class="jn-inline" href="${tattooArticlePath(target, lang)}">${text}</a>` : text;
+  })
   .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
 
 // Proof line for the price article: rating and count only from site.js, never typed.
@@ -37,19 +48,62 @@ const proof = lang === 'de'
   ? `${site.reviews.rating.de} von 5 aus ${site.reviews.count} ${site.reviews.de} · Neue Kantstraße 6, Charlottenburg · seit 2020`
   : `${site.reviews.rating.en} out of 5 from ${site.reviews.count} ${site.reviews.en} · Neue Kantstraße 6, Charlottenburg · since 2020`;
 
+const fmtDate = (d) => new Intl.DateTimeFormat(lang === 'de' ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d + 'T00:00:00Z'));
+const shownDate = article.updated && article.updated !== article.date
+  ? `${ui.updated}: ${fmtDate(article.updated)}`
+  : article.date ? `${ui.published}: ${fmtDate(article.date)}` : null;
+
+const abs = (p) => site.domain + p;
+const pageUrl = abs(tattooArticlePath(article, lang));
+const pictures = [article.heroFig, article.heroImg, ...(article.heroPair || []), ...articleThumbs(article)].filter(Boolean).map((im) => abs(im.src));
+if (article.hero) pictures.unshift(abs(article.hero));
+const ogImage = article.hero || article.heroFig?.src || article.heroImg?.src || article.heroPair?.[0].src || articleThumbs(article)[0]?.src;
+
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: article.faq[lang].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  mainEntity: article.faq[lang].map(([q, a, bl]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: [plainText(a), bl ? backlinkText(bl, lang) : ''].filter(Boolean).join(' ') } })),
+};
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  '@id': `${pageUrl}#article`,
+  mainEntityOfPage: pageUrl,
+  headline: article.h1[lang],
+  description: article.metaDesc[lang],
+  inLanguage: lang,
+  ...(pictures.length ? { image: [...new Set(pictures)] } : {}),
+  ...(article.date ? { datePublished: article.date } : {}),
+  ...(article.date ? { dateModified: article.updated || article.date } : {}),
+  articleSection: article.label[lang],
+  author: { '@type': 'Organization', '@id': `${site.domain}/#business`, name: site.name, url: abs(`/${lang}/about/`) },
+  publisher: { '@type': 'Organization', '@id': `${site.domain}/#business`, name: site.name, logo: { '@type': 'ImageObject', url: abs('/images/brand/LOGO_white_TransparentBG.png') } },
+  isPartOf: { '@id': abs(`/${lang}/journal/#blog`) },
+};
+const crumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: ui.home, item: abs(`/${lang}/`) },
+    { '@type': 'ListItem', position: 2, name: ui.crumb, item: abs(`/${lang}/journal/`) },
+    { '@type': 'ListItem', position: 3, name: article.h1[lang], item: pageUrl },
+  ],
 };
 ---
-<Base lang={lang} title={article.metaTitle[lang]} description={article.metaDesc[lang]} alternates={alternates} ogImage={article.hero || article.heroImg?.src || article.heroPair?.[0].src}>
+<Base lang={lang} title={article.metaTitle[lang]} description={article.metaDesc[lang]} alternates={alternates} ogImage={ogImage} ogType="article">
   <article class="jn">
     <div class="wrap jn-wrap">
-      <a class="link-underline jn-crumb" href={`/${lang}/journal/`}>{lang === 'de' ? 'Zurück zum' : 'Back to'} {ui.crumb}</a>
-      <div class="jn-tag reveal">{article.label[lang]}</div>
-      <h1 class="jn-title reveal">{article.h1[lang]}</h1>
-      <div class="jn-meta reveal">{ui.read}: {article.readTime[lang]}</div>
+      <div class="jn-crumb" role="navigation" aria-label="Breadcrumb">
+        <a href={`/${lang}/`}>{ui.home}</a><span aria-hidden="true">/</span><a href={`/${lang}/journal/`}>{ui.crumb}</a><span aria-hidden="true">/</span><span>{article.label[lang]}</span>
+      </div>
+      <div class:list={['jn-head', { 'jn-head-fig': !!article.heroFig }]}>
+        <div class="jn-head-txt">
+          <div class="jn-tag reveal">{article.label[lang]}</div>
+          <h1 class="jn-title reveal">{article.h1[lang]}</h1>
+          <div class="jn-meta reveal">{ui.read}: {article.readTime[lang]}{shownDate && <><span aria-hidden="true"> · </span><time datetime={article.updated || article.date}>{shownDate}</time></>}</div>
+        </div>
+        {article.heroFig && <img class="jn-fig" src={article.heroFig.src} alt={article.heroFig.alt[lang]} width={article.heroFig.w} height={article.heroFig.h} loading="eager" fetchpriority="high" />}
+      </div>
       {article.hero && <img class="jn-hero" src={article.hero} alt="" width="768" height="1024" loading="eager" />}
       {article.heroImg && <img class="jn-hero jn-hero-wide" src={article.heroImg.src} alt={article.heroImg.alt[lang]} width={article.heroImg.w} height={article.heroImg.h} loading="eager" fetchpriority="high" />}
       {article.heroPair && (
@@ -65,6 +119,7 @@ const faqSchema = {
             {blk.c.map((item) =>
               typeof item === 'string' ? <p set:html={rich(item)} /> :
               item.img ? <img class="jn-inline-img" src={item.img.src} alt={item.img.alt[lang]} width={item.img.w} height={item.img.h} loading="lazy" decoding="async" /> :
+              item.backlink ? (backlinkHtml(item.backlink, lang) && <p set:html={backlinkHtml(item.backlink, lang)} />) :
               item.klaerung ? (KLAERUNG_OPEN && <p class="jn-klaerung">[{item.klaerung}]</p>) :
               item.ul ? <ul>{item.ul.map((li) => <li set:html={rich(li)} />)}</ul> :
               <ol>{item.ol.map((li) => <li set:html={rich(li)} />)}</ol>
@@ -78,56 +133,66 @@ const faqSchema = {
       )}
 
       <div class="jn-cta reveal">
-        <a class="cta primary" style="background:var(--ink);color:var(--paper)" href={`/${lang}/consultation/`}>{article.cta ? article.cta[lang] : ui.cta}</a>
+        <a class="cta primary" style="background:var(--ink);color:var(--paper)" href={article.ctaHref ? article.ctaHref[lang] : `/${lang}/consultation/`}>{article.cta ? article.cta[lang] : ui.cta}</a>
         {!article.noWhatsApp && <p class="jn-wa">{ui.waPre}<a href={site.whatsapp} target="_blank" rel="noopener">{ui.wa}</a></p>}
       </div>
 
       <section class="jn-faq reveal">
-        <h2>{ui.faq}</h2>
-        {article.faq[lang].map(([q, a]) => (
+        <h2>{article.faqTitle ? article.faqTitle[lang] : ui.faq}</h2>
+        {article.faq[lang].map(([q, a, bl]) => (
           <details>
             <summary>{q}</summary>
-            <p>{a}</p>
+            <p set:html={[rich(a), bl ? backlinkHtml(bl, lang) : ''].filter(Boolean).join(' ')} />
           </details>
         ))}
         {KLAERUNG_OPEN && article.faqKlaerung && <p class="jn-klaerung">[{article.faqKlaerung[lang]}]</p>}
       </section>
 
       <p class="jn-signoff">{article.proofLine ? proof : ui.signoff}</p>
-
-      {(others.length > 0 || article.extraLinks.length > 0) && <div class="jn-more reveal">
-        <span class="jn-more-h">{ui.more}</span>
-        <div class="jn-more-grid">
-          {others.map((a) => (
-            <a class="jn-more-card" href={tattooArticlePath(a, lang)}>
-              <span class="t">{a.label[lang]}</span>
-              <h3>{a.h1[lang]}</h3>
-            </a>
-          ))}
-          {article.extraLinks.map((l) => (
-            <a class="jn-more-card" href={l.href[lang]}>
-              <h3>{l.text[lang]}</h3>
-            </a>
-          ))}
-        </div>
-      </div>}
     </div>
+
+    {(others.length > 0 || article.extraLinks.length > 0) && <div class="wrap jn-more reveal">
+      <div class="jn-more-head">
+        <span class="jn-more-h">{ui.more}</span>
+        <a class="link-underline" href={`/${lang}/journal/`}>{ui.all}</a>
+      </div>
+      <div class="jn-more-grid">
+        {others.map((a) => <JournalCard article={a} lang={lang} showDesc={false} />)}
+      </div>
+      {article.extraLinks.length > 0 && (
+        <div class="jn-extra">
+          {article.extraLinks.map((l) => <a class="link-underline" href={l.href[lang]}>{l.text[lang]}</a>)}
+        </div>
+      )}
+    </div>}
   </article>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(crumbSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
   <style>
-    .jn{padding:70px 0 100px}
+    .jn{padding:56px 0 100px}
     .jn-wrap{max-width:760px}
-    .jn-crumb{font-size:11px;display:inline-block;margin-bottom:36px}
+    .jn-crumb{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:34px}
+    .jn-crumb a{color:var(--bronze-dk);text-decoration:none}
+    .jn-crumb a:hover{text-decoration:underline;text-underline-offset:3px}
+    .jn-head{border-bottom:1px solid var(--line);padding-bottom:30px;margin-bottom:30px}
     .jn-tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze);margin-bottom:14px}
     .jn-title{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(30px,5vw,50px);line-height:1.12;margin:0 0 14px}
-    .jn-meta{font-size:12px;letter-spacing:.06em;color:var(--ink-soft);padding-bottom:30px;border-bottom:1px solid var(--line);margin-bottom:30px}
+    .jn-meta{font-size:12px;letter-spacing:.06em;color:var(--ink-soft)}
+    /* header with a portrait-format picture: text left, picture right; stacked on phones */
+    .jn-head-fig{display:grid;grid-template-columns:1fr 250px;gap:38px;align-items:end}
+    .jn-head-fig .jn-title{font-size:clamp(28px,3.7vw,40px);line-height:1.14}
+    .jn-fig{display:block;width:100%;height:auto;aspect-ratio:4 / 5;object-fit:cover;object-position:center 30%}
+    /* the site-wide rule section{padding:120px 0} must not apply to text blocks inside an article */
+    .jn-block,.jn-faq{padding:0}
     .jn-block{margin-bottom:34px}
     .jn-block h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(22px,3vw,28px);margin:0 0 14px}
     .jn-block p{color:var(--ink-soft);font-size:16.5px;line-height:1.85;margin:0 0 16px}
     .jn-block ul,.jn-block ol{margin:0 0 16px;padding-left:20px}
     .jn-block li{color:var(--ink-soft);font-size:16px;line-height:1.7;margin-bottom:8px}
-    .jn-block :global(.jn-inline){color:var(--bronze-dk);text-decoration:underline;text-underline-offset:2px;font-style:italic}
+    .jn-block :global(strong){color:var(--ink);font-weight:600}
+    .jn-block :global(.jn-inline),.jn-faq :global(.jn-inline){color:var(--bronze-dk);text-decoration:underline;text-underline-offset:2px;font-style:italic}
     .jn-healed{margin:0 0 30px}
     .jn-hero{display:block;width:100%;height:auto;max-height:460px;object-fit:cover;margin:0 0 34px}
     .jn-hero-wide{aspect-ratio:16/9;max-height:none}
@@ -144,13 +209,23 @@ const faqSchema = {
     .jn-faq details:last-child{border-bottom:1px solid var(--line)}
     .jn-faq summary{cursor:pointer;font-size:16px;color:var(--ink);line-height:1.5}
     .jn-faq details p{color:var(--ink-soft);font-size:15.5px;line-height:1.8;margin:12px 0 0}
-    .jn-signoff{font-size:13px;color:var(--ink-soft);margin:0 0 40px}
-    .jn-more-h{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze-dk)}
-    .jn-more-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
-    .jn-more-card{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:22px 20px;transition:border-color .5s var(--ease)}
-    .jn-more-card:hover{border-color:var(--bronze)}
-    .jn-more-card .t{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze);font-weight:600}
-    .jn-more-card h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:19px;margin-top:8px;line-height:1.25}
-    @media(max-width:560px){.jn-more-grid{grid-template-columns:1fr}}
+    .jn-signoff{font-size:13px;color:var(--ink-soft);margin:0}
+    .jn-more{margin-top:70px;padding-top:44px;border-top:1px solid var(--line)}
+    .jn-more-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:24px}
+    .jn-more-head a{font-size:11px}
+    .jn-more-h{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3.2vw,34px);line-height:1.1;color:var(--ink)}
+    .jn-more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .jn-extra{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:30px}
+    .jn-extra a{font-size:11px}
+    @media(max-width:860px){.jn-more-grid{grid-template-columns:1fr 1fr}.jn-more-grid>:global(.jc:nth-child(3)){display:none}}
+    @media(max-width:620px){
+      .jn{padding:36px 0 80px}
+      .jn-crumb{margin-bottom:26px}
+      .jn-head-fig{grid-template-columns:1fr;gap:24px}
+      .jn-pair{gap:8px}
+      .jn-cta{padding:30px 20px}
+      .jn-more-grid{grid-template-columns:1fr}
+      .jn-more-grid>:global(.jc:nth-child(3)){display:flex}
+    }
   </style>
 </Base>

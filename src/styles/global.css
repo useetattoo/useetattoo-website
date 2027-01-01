@@ -34,6 +34,8 @@ nav a{color:#c9c3b8;text-decoration:none;font-size:12px;letter-spacing:.12em;
   text-transform:uppercase;font-weight:400;position:relative;padding-bottom:4px;transition:color .5s var(--ease)}
 nav a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--bronze);transition:width .55s var(--ease)}
 nav a:hover{color:var(--paper)}nav a:hover::after{width:100%}
+/* "Start" is a phone-menu item only: on desktop the logo is the home link */
+@media(min-width:961px){.nav-home{display:none}}
 /* styles dropdown */
 .has-sub{position:relative}
 .sub-parent{cursor:pointer}

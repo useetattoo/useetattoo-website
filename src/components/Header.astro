@@ -7,13 +7,15 @@ import { artists } from '../data/artists.js';
 const { lang, altPath, altLabel } = Astro.props;
 const L = t[lang];
 const base = `/${lang}`;
+// Main menu (1.1.2027): Artists, Styles, Services, Events, Guides (First Tattoo, Journal, FAQ), About, Contact.
+// "Start" shows in the phone menu only (the logo is the home link on desktop).
 ---
 <header id="hd">
 <div class="wrap nav">
 <a href={`${base}/`} class="brand">Usee<span>·</span>Tattoo</a>
 <nav>
 <ul>
-<li><a href={`${base}/`}>{L.nav.home}</a></li>
+<li class="nav-home"><a href={`${base}/`}>{L.nav.home}</a></li>
 <li class="has-sub">
 <a class="sub-parent" href={`${base}/#artists`}>{L.nav.artists}<span class="sub-caret" aria-hidden="true">+</span></a>
 <ul class="submenu">
@@ -26,7 +28,6 @@ const base = `/${lang}`;
 {styles.map((s) => <li><a href={`${base}/styles/${s.slug}/`}>{s.name[lang]}</a></li>)}
 </ul>
 </li>
-<li><a href={`${base}/erstes-tattoo/`}>{L.nav.firstTattoo}</a></li>
 <li class="has-sub">
 <a class="sub-parent" role="button" tabindex="0">{L.nav.services}<span class="sub-caret" aria-hidden="true">+</span></a>
 <ul class="submenu">
@@ -46,8 +47,15 @@ const base = `/${lang}`;
 <li><a href={`${base}/events/past-events/`}>{L.navPastEvents}</a></li>
 </ul>
 </li>
-<li><a href={`${base}/about/`}>{L.nav.about}</a></li>
+<li class="has-sub">
+<a class="sub-parent" role="button" tabindex="0">{L.nav.guide}<span class="sub-caret" aria-hidden="true">+</span></a>
+<ul class="submenu">
+<li><a href={`${base}/erstes-tattoo/`}>{L.nav.firstTattoo}</a></li>
+<li><a href={`${base}/journal/`}>{L.nav.journal}</a></li>
 <li><a href={`${base}/faq/`}>{L.nav.faq}</a></li>
+</ul>
+</li>
+<li><a href={`${base}/about/`}>{L.nav.about}</a></li>
 <li><a href={`${base}/contact/`}>{L.nav.contact}</a></li>
 </ul>
 </nav>

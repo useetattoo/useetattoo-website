@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { langs, t } from '../../data/i18n.js';
 import { site } from '../../data/site.js';
+import { backlinkHtml, backlinkText } from '../../data/tattooJournal.js';
 
 export function getStaticPaths() {
   return langs.map((lang) => ({ params: { lang } }));
@@ -66,13 +67,17 @@ const faq = {
 // FAQPage structured data (schema.org / JSON-LD) — makes the studio eligible
 // for expandable FAQ rich results in Google Search and improves how AI
 // search engines can read and cite our own answers.
+// Journal links (article packages 28.12.2026): one sentence after the price answer and one after the
+// cover-up answer, each shown only while its article is published.
+const journalLink = (q) => (/^(Wie viel kostet ein Tattoo|How much does a tattoo cost)\?/.test(q) ? 'faqPrice'
+  : /^(Kann ich meine alten Tattoos covern lassen|Can I have my old tattoos covered up)\?/.test(q) ? 'faqCover' : null);
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: faq.items.map(([q, a]) => ({
     '@type': 'Question',
     name: q,
-    acceptedAnswer: { '@type': 'Answer', text: a },
+    acceptedAnswer: { '@type': 'Answer', text: [a, journalLink(q) ? backlinkText(journalLink(q), lang) : ''].filter(Boolean).join(' ') },
   })),
 };
 ---
@@ -93,7 +98,7 @@ const faqSchema = {
         {faq.items.map(([q, a, id], i) => (
           <details id={id} open={i === 0}>
             <summary><span>{q}</span><span class="plus">+</span></summary>
-            <div class="ans">{a}</div>
+            <div class="ans">{a}{journalLink(q) && backlinkHtml(journalLink(q), lang) && <> <span set:html={backlinkHtml(journalLink(q), lang)} /></>}</div>
           </details>
         ))}
       </div>

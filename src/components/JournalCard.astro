@@ -1,0 +1,51 @@
+---
+// One article card of the Tattoo Journal (overview, homepage block, "continue reading").
+// Picture = the article's own picture(s); without one the card is text only.
+import { tattooArticlePath, articleThumbs } from '../data/tattooJournal.js';
+const { article: a, lang, big = false, heading = 'h3', showDesc = true } = Astro.props;
+const H = heading;
+const thumbs = articleThumbs(a);
+const read = lang === 'de' ? 'Lesezeit' : 'Reading time';
+---
+<a class:list={['jc', { 'jc-big': big }]} href={tattooArticlePath(a, lang)}>
+  {thumbs.length > 0 && (
+    <div class:list={['jc-img', { 'jc-pair': thumbs.length > 1 }]}>
+      {thumbs.map((im) => <img src={im.src} alt={im.alt[lang]} width={im.w} height={im.h} loading="lazy" decoding="async" />)}
+    </div>
+  )}
+  {thumbs.length === 0 && <div class="jc-img jc-type" aria-hidden="true"><span>{a.label[lang]}</span></div>}
+  <div class="jc-txt">
+    <span class="jc-tag">{a.label[lang]}</span>
+    <H class="jc-title">{a.h1[lang]}</H>
+    {showDesc && <p>{a.metaDesc[lang]}</p>}
+    <span class="jc-read">{read}: {a.readTime[lang]}</span>
+  </div>
+</a>
+
+<style is:global>
+  .jc{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--paper);transition:border-color .5s var(--ease)}
+  .jc:hover{border-color:var(--bronze)}
+  .jc-img{aspect-ratio:4 / 3;overflow:hidden;background:#e6e0d4}
+  .jc-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:grayscale(.15);transition:transform 1.1s var(--ease),filter .6s}
+  .jc:hover .jc-img img{transform:scale(1.03);filter:grayscale(0)}
+  .jc-pair{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+  .jc-txt{display:flex;flex-direction:column;flex:1;padding:24px 24px 22px}
+  .jc-tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze-dk);font-weight:600}
+  .jc-title{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(22px,2.4vw,27px);line-height:1.2;margin:10px 0 10px}
+  .jc p{color:var(--ink-soft);font-size:15px;line-height:1.7;margin:0 0 16px}
+  .jc-read{margin-top:auto;font-size:12px;letter-spacing:.06em;color:var(--ink-soft)}
+  /* article without a picture: its topic set large on a paper tone takes the picture's place */
+  .jc-type{display:flex;align-items:center;justify-content:center;background:var(--paper-2);border-bottom:1px solid var(--line)}
+  .jc-type span{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(30px,3.4vw,44px);line-height:1.1;color:var(--bronze-dk);padding:0 20px;text-align:center}
+  /* text-only card (piercing guides): a quiet paper tone */
+  .jc-noimg{background:var(--paper-2)}
+  /* large card (latest article): picture beside the text on wide screens */
+  @media(min-width:861px){
+    .jc-big{flex-direction:row;min-height:340px}
+    .jc-big .jc-img{flex:0 0 46%;aspect-ratio:auto}
+    .jc-big .jc-txt{padding:40px 40px 34px;justify-content:center}
+    .jc-big .jc-title{font-size:clamp(28px,3vw,38px);line-height:1.12;margin:12px 0 14px}
+    .jc-big p{font-size:16px;margin-bottom:22px}
+    .jc-big .jc-read{margin-top:0}
+  }
+</style>
