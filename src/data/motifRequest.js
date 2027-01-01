@@ -2,14 +2,16 @@
 // Button on every work in the artist portfolios and the style galleries, form in a dialog,
 // e-mail to info@useetattoo.com that names the image. No prices are shown.
 // Button label, heading, intro text and field labels are management's wording; do not change without them.
+// 21.12.2026 (Yousef/Nilou via Hossein), live 1.1.2027: the option "Genau dieses Motiv / Exactly this design"
+// was removed, because the studio tattoos every design only once; a design is always adapted. The first
+// intro sentence no longer offers "genau dieses Motiv" either (the rest of the intro is unchanged).
 export const motifRequest = {
   de: {
     btn: 'Dieses Motiv anfragen',
     title: 'Dieses Motiv anfragen',
-    intro: 'Du möchtest genau dieses Motiv, eine Variante davon oder erst mehr darüber erfahren? Schick uns deine Anfrage. Jedes Tattoo passen wir an die Person an, die es trägt: Größe, Platzierung und Details stimmt dein Artist mit dir ab, bevor ein Termin entsteht. Die Beratung steht nicht auf der Rechnung, und den Preis kennst du, bevor du einen Termin bestätigst.',
+    intro: 'Du möchtest eine Variante dieses Motivs oder erst mehr darüber erfahren? Schick uns deine Anfrage. Jedes Tattoo passen wir an die Person an, die es trägt: Größe, Platzierung und Details stimmt dein Artist mit dir ab, bevor ein Termin entsteht. Die Beratung steht nicht auf der Rechnung, und den Preis kennst du, bevor du einen Termin bestätigst.',
     want: 'Was möchtest du?',
     wantOptions: [
-      { v: 'Genau dieses Motiv / Exactly this design', label: 'Genau dieses Motiv' },
       { v: 'Eine angepasste Variante / An adapted version', label: 'Eine angepasste Variante' },
       { v: 'Erst Infos und Beratung / Information and a consultation first', label: 'Erst Infos und Beratung' },
     ],
@@ -26,10 +28,9 @@ export const motifRequest = {
   en: {
     btn: 'Request this design',
     title: 'Request this design',
-    intro: 'You want exactly this design, a variation of it, or first want to know more? Send us your request. Every tattoo is adapted to the person who wears it: your artist agrees size, placement and details with you before an appointment is set. The consultation isn\'t on the invoice, and you know the price before you confirm an appointment.',
+    intro: 'You want a variation of this design, or first want to know more? Send us your request. Every tattoo is adapted to the person who wears it: your artist agrees size, placement and details with you before an appointment is set. The consultation isn\'t on the invoice, and you know the price before you confirm an appointment.',
     want: 'What would you like?',
     wantOptions: [
-      { v: 'Genau dieses Motiv / Exactly this design', label: 'Exactly this design' },
       { v: 'Eine angepasste Variante / An adapted version', label: 'An adapted version' },
       { v: 'Erst Infos und Beratung / Information and a consultation first', label: 'Information and a consultation first' },
     ],
