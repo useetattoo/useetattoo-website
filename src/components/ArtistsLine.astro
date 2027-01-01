@@ -1,0 +1,56 @@
+---
+// Homepage artists, version 2 "Names": the four names as one large line of type,
+// each with its small portrait beside it. Nothing to open; hover only colours the
+// portrait and fades the other names a little.
+const { items, title, allHref, allLabel } = Astro.props;
+---
+<section class="al-sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="idx">01</span>
+      <h2>{title}</h2>
+      <a href={allHref}>{allLabel}</a>
+    </div>
+  </div>
+  <ul class="al reveal">
+    {items.map((a, i) => (
+      <li style={`--d:${0.15 + i * 0.12}s`}>
+        <a class="al-item" href={a.href}>
+          <span class="al-top">
+            <span class="al-pic"><img src={a.portrait} alt="" loading="lazy" /></span>
+            <span class="al-name">{a.name}</span>
+          </span>
+          <span class="al-spec">{a.spec}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style is:global>
+.al-sec{background:var(--paper-2)}
+.al{list-style:none;display:flex;justify-content:center;gap:.72em;padding:10px 40px 0;
+  font-size:clamp(44px,6.4vw,96px)}
+.al-item{display:block;text-decoration:none;color:var(--ink);transition:opacity .5s var(--ease)}
+.al-top{display:flex;align-items:center;gap:.17em}
+.al-pic{display:block;flex:none;width:.62em;height:.84em;overflow:hidden;background:#e3ddd1;
+  clip-path:inset(0 100% 0 0);transition:clip-path .9s var(--ease) var(--d)}
+.al.in .al-pic{clip-path:inset(0)}
+.al-pic img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.02);
+  transition:filter .8s var(--ease),transform 1.2s var(--ease)}
+.al-name{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;line-height:1;letter-spacing:-.01em}
+.al-spec{display:block;width:0;min-width:100%;margin-top:18px;font-size:11.5px;line-height:1.7;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--bronze-dk)}
+.al-item:hover .al-pic img,.al-item:focus-visible .al-pic img{filter:none;transform:scale(1.08)}
+.al:hover .al-item:not(:hover){opacity:.38}
+.al-item:focus-visible{outline:1px solid var(--bronze);outline-offset:8px}
+@media(max-width:700px){
+  .al{flex-direction:column;gap:30px;padding:0 24px;font-size:clamp(56px,17vw,76px)}
+  .al:hover .al-item:not(:hover){opacity:1}
+  .al-spec{margin-top:10px;font-size:10.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .al-pic{clip-path:none;transition:none}
+  .al-pic img,.al-item{transition:none}
+}
+</style>

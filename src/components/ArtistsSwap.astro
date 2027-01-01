@@ -1,0 +1,85 @@
+---
+// Homepage artists, version 3 "Portrait and work": four calm tiles. One tile at a
+// time turns from the portrait into one of that artist's works and back; with the
+// mouse on a tile it shows that artist's works one after another.
+const { items, title, allHref, allLabel } = Astro.props;
+---
+<section class="as-sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="idx">01</span>
+      <h2>{title}</h2>
+      <a href={allHref}>{allLabel}</a>
+    </div>
+    <div class="as reveal" data-as>
+      {items.map((a) => (
+        <a class="as-item" href={a.href} data-as-item>
+          <span class="as-ph">
+            <img class="as-img as-face is-on" src={a.portrait} alt={a.name} loading="lazy" />
+            {a.works.map((w) => <img class="as-img" src={w.src} alt="" width="400" height="500" loading="lazy" />)}
+          </span>
+          <span class="as-name">{a.name}</span>
+          <span class="as-spec">{a.spec}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style is:global>
+.as-sec{background:var(--paper-2)}
+.as{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.as-item{display:block;text-decoration:none;color:var(--ink)}
+.as-ph{display:block;position:relative;aspect-ratio:4/5;overflow:hidden;background:#e3ddd1;margin-bottom:20px}
+.as-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s var(--ease)}
+.as-img.is-on{opacity:1}
+.as-face{filter:grayscale(1) contrast(1.02)}
+.as-name{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:28px;line-height:1.1;margin-bottom:8px}
+.as-spec{display:block;font-size:11.5px;line-height:1.7;letter-spacing:.13em;text-transform:uppercase;color:var(--bronze-dk)}
+.as-item:focus-visible{outline:1px solid var(--bronze);outline-offset:6px}
+@media(max-width:860px){
+  .as{grid-template-columns:repeat(2,1fr);gap:30px 16px}
+  .as-ph{margin-bottom:14px}
+  .as-name{font-size:26px;margin-bottom:6px}
+  .as-spec{font-size:10.5px}
+}
+@media(prefers-reduced-motion:reduce){.as-img{transition:none}}
+</style>
+
+<script is:inline>
+(function () {
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('[data-as]').forEach(function (grid) {
+    var items = [].slice.call(grid.querySelectorAll('[data-as-item]')).map(function (el) {
+      return { el: el, imgs: [].slice.call(el.querySelectorAll('.as-img')), next: 1 };
+    });
+    function show(it, n) { it.imgs.forEach(function (im, i) { im.classList.toggle('is-on', i === n); }); }
+    function step(it) { show(it, it.next); it.next = it.next + 1 >= it.imgs.length ? 1 : it.next + 1; }
+    var inView = false, hovered = null, turn = 0, idle = null, back = null, hov = null;
+    // Idle: one tile at a time shows a work for a moment, then the portrait returns.
+    function tick() {
+      if (!inView || hovered || calm.matches || document.hidden) return;
+      var it = items[turn % items.length]; turn++;
+      step(it);
+      back = setTimeout(function () { if (hovered !== it) show(it, 0); }, 2300);
+    }
+    idle = setInterval(tick, 3400);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { inView = e[0].isIntersecting; }, { threshold: 0.35 }).observe(grid);
+    } else { inView = true; }
+    items.forEach(function (it) {
+      it.el.addEventListener('pointerenter', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        hovered = it; clearTimeout(back);
+        items.forEach(function (o) { if (o !== it) show(o, 0); });
+        step(it);
+        if (!calm.matches) hov = setInterval(function () { step(it); }, 1500);
+      });
+      it.el.addEventListener('pointerleave', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        clearInterval(hov); hovered = null; show(it, 0);
+      });
+    });
+  });
+})();
+</script>

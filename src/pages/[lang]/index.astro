@@ -12,8 +12,9 @@ import { guestArtistsActive, guestArtists } from '../../data/guestArtists.js';
 import GuestPast from '../../components/GuestPast.astro';
 import JournalCard from '../../components/JournalCard.astro';
 import { tattooJournal } from '../../data/tattooJournal.js';
-import ArtistsRoster from '../../components/ArtistsRoster.astro';
-import ArtistsDeck from '../../components/ArtistsDeck.astro';
+import ArtistsIndex from '../../components/ArtistsIndex.astro';
+import ArtistsLine from '../../components/ArtistsLine.astro';
+import ArtistsSwap from '../../components/ArtistsSwap.astro';
 import { homeArtists } from '../../lib/homeArtists.js';
 
 export function getStaticPaths() {
@@ -92,11 +93,12 @@ const homeGallery = [
   </section>
 
   <!-- ARTISTS -->
-  <!-- PREVIEW ONLY: two new versions (a, b) next to the current grid (0); ?artists=a|b|0 picks one. -->
-  <script is:inline>(function(){var m=/[?&]artists=([ab0])/.exec(location.search);document.documentElement.setAttribute('data-av',m?m[1]:'a');})();</script>
+  <!-- PREVIEW ONLY: three new versions (1, 2, 3) next to the current grid (0); ?artists=1|2|3|0 picks one. -->
+  <script is:inline>(function(){var m=/[?&]artists=([0-3])/.exec(location.search);document.documentElement.setAttribute('data-av',m?m[1]:'1');})();</script>
   <div id="artists">
-  <div data-av-sec="a"><ArtistsRoster items={hArtists} title={L.artistsTitle} allHref={`${base}/#artists`} allLabel={L.viewAll} goLabel={L.portfolio} /></div>
-  <div data-av-sec="b"><ArtistsDeck items={hArtists} title={L.artistsTitle} allHref={`${base}/#artists`} allLabel={L.viewAll} /></div>
+  <div data-av-sec="1"><ArtistsIndex items={hArtists} title={L.artistsTitle} allHref={`${base}/#artists`} allLabel={L.viewAll} goLabel={L.portfolio} /></div>
+  <div data-av-sec="2"><ArtistsLine items={hArtists} title={L.artistsTitle} allHref={`${base}/#artists`} allLabel={L.viewAll} /></div>
+  <div data-av-sec="3"><ArtistsSwap items={hArtists} title={L.artistsTitle} allHref={`${base}/#artists`} allLabel={L.viewAll} /></div>
   <section class="artists" data-av-sec="0">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -118,14 +120,15 @@ const homeGallery = [
   </div>
   <div class="av-bar" role="navigation" aria-label="Preview">
     <span>Preview</span>
-    <a href="?artists=a#artists" data-av-pick="a">A</a>
-    <a href="?artists=b#artists" data-av-pick="b">B</a>
+    <a href="?artists=1#artists" data-av-pick="1">1</a>
+    <a href="?artists=2#artists" data-av-pick="2">2</a>
+    <a href="?artists=3#artists" data-av-pick="3">3</a>
     <a href="?artists=0#artists" data-av-pick="0">Now</a>
   </div>
   <script is:inline>(function(){var v=document.documentElement.getAttribute('data-av');var a=document.querySelector('[data-av-pick="'+v+'"]');if(a)a.classList.add('on');})();</script>
   <style is:global>
     [data-av-sec]{display:none}
-    html[data-av="a"] [data-av-sec="a"],html[data-av="b"] [data-av-sec="b"]{display:block}
+    html[data-av="1"] [data-av-sec="1"],html[data-av="2"] [data-av-sec="2"],html[data-av="3"] [data-av-sec="3"]{display:block}
     html[data-av="0"] section[data-av-sec="0"]{display:block}
     .av-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:6px;
       background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 16px;font-size:12px;
