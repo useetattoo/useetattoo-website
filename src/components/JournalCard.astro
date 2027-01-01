@@ -10,7 +10,7 @@ const read = lang === 'de' ? 'Lesezeit' : 'Reading time';
 <a class:list={['jc', { 'jc-big': big }]} href={tattooArticlePath(a, lang)}>
   {thumbs.length > 0 && (
     <div class:list={['jc-img', { 'jc-pair': thumbs.length > 1 }]}>
-      {thumbs.map((im) => <img src={im.src} alt={im.alt[lang]} width={im.w} height={im.h} loading="lazy" decoding="async" />)}
+      {thumbs.map((im) => <img src={im.src} alt={im.alt[lang]} width={im.w} height={im.h} style={im.pos ? `object-position:${im.pos}` : undefined} loading="lazy" decoding="async" />)}
     </div>
   )}
   {thumbs.length === 0 && <div class="jc-img jc-type" aria-hidden="true"><span>{a.label[lang]}</span></div>}

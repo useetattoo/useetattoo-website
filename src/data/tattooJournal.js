@@ -43,13 +43,21 @@ export const ARTICLE_INFO = {
   p1: { published: true, date: '2027-01-01' },
   c1: { published: true, date: '2027-01-01' },
   r1: { published: true, date: '2027-01-01' },
-  g1: { published: true, date: '2027-01-01', card: 'pair' },
+  g1: { published: true, date: '2027-01-01' },
 };
-// `card` picks the picture on overview cards. The journal has few photos so far (one portrait,
-// fresh and healed, appears in four articles), so repeats are avoided by hand:
-// 'pair' = the fresh/healed pair side by side, 'inline' = first picture inside the text,
-// 'none' = no photo, the topic is set large instead. Remove an entry when the article gets its own photo.
+// `card` picks the picture on overview cards: 'pair' = the fresh/healed pair side by side,
+// 'inline' = first picture inside the text, 'none' = no photo, the topic is set large instead.
 ARTICLE_INFO.a3.card = 'pair';
+// `cardImg` = a card picture that is NOT in the article. Needed because the journal has one
+// portrait (fresh and healed) that four articles use, so the overview showed the same face four
+// times (Hossein, 1.1.2027). These three are photos already published elsewhere on the site.
+// Remove an entry when the article gets its own distinct photo.
+ARTICLE_INFO.r1.cardImg = { src: '/images/TattooStyle/Portrait/PortraitSample_15.webp', w: 1050, h: 1400, pos: 'center 38%',
+  alt: { de: 'Realistisches Frauenporträt in Black & Grey auf dem Unterarm', en: 'Realistic black and grey portrait of a woman on a forearm' } };
+ARTICLE_INFO.g1.cardImg = { src: '/images/TattooStyle/BlackGrey/BlackGrey_7.webp', w: 933, h: 1400, pos: 'center 32%',
+  alt: { de: 'Leuchtturm in Black & Grey auf dem Unterarm', en: 'Black and grey lighthouse on a forearm' } };
+ARTICLE_INFO.a1.cardImg = { src: '/images/experience/Tattoo_Experience_2.webp', w: 768, h: 1024, pos: 'center 35%',
+  alt: { de: 'Artist prüft die Platzierung auf einem Unterarm', en: "Artist checking the placement on a client's forearm" } };
 
 // Overview groups, in this order. Every article belongs to one through its `series`.
 export const JOURNAL_GROUPS = [
@@ -465,6 +473,7 @@ export const tattooArticlePath = (a, lang) => `/${lang}/journal/${a.slug[lang]}/
 // fresh/healed pair, or none (text-only card). Only pictures that belong to the article are used.
 export const articleThumbs = (a) => {
   const inline = a.body.de.flatMap((b) => b.c).find((c) => c && c.img)?.img;
+  if (a.cardImg) return [a.cardImg];
   if (a.card === 'none') return [];
   if (a.card === 'pair' && a.heroPair) return a.heroPair;
   if (a.card === 'inline' && inline) return [inline];
