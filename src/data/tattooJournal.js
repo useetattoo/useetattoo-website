@@ -43,7 +43,7 @@ export const ARTICLE_INFO = {
   p1: { published: true, date: '2027-01-01' },
   c1: { published: true, date: '2027-01-01' },
   r1: { published: true, date: '2027-01-01' },
-  g1: { published: true, date: '2027-01-01', card: 'none' },
+  g1: { published: true, date: '2027-01-01', card: 'pair' },
 };
 // `card` picks the picture on overview cards. The journal has few photos so far (one portrait,
 // fresh and healed, appears in four articles), so repeats are avoided by hand:
