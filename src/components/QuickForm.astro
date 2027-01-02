@@ -1,6 +1,8 @@
 ---
 import { site } from '../data/site.js';
 const { lang = 'de' } = Astro.props;
+// ND-202 (niloo, 2 Oct 2026): the message is optional on /contact/ and /consultation/. Every other page keeps it required.
+const messageOptional = /\/consultation\/?$/.test(Astro.url.pathname);
 const pageUrl = site.domain + Astro.url.pathname;
 // Optional design-image upload is shown only once Cloudinary is configured in site.js.
 const up = site.cloudinary || {};
@@ -66,7 +68,7 @@ const c = {
             <select name="interest">{c.interests.map((i) => <option value={i}>{i}</option>)}</select>
           </label>
         </div>
-        <label>{c.fMessage}<textarea name="message" rows="4" required></textarea></label>
+        <label>{c.fMessage}<textarea name="message" rows="4" required={!messageOptional}></textarea></label>
         {uploadOn && (
           <div class="qf-up">
             <span class="qf-up-label">{c.uLabel}</span>
